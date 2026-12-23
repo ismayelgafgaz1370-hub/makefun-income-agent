@@ -12,47 +12,88 @@ h1{font-size:24px;margin:0 0 6px}.sub{color:#8e98a8;margin-bottom:18px}
 .ok{color:#5ee6a8}.run{color:#65a9ff}.bad{color:#ff7373}.warn{color:#ffd166}
 .steps{display:grid;gap:8px;margin-top:12px}.step{display:flex;justify-content:space-between;gap:10px;padding:10px;border-radius:10px;background:#0d1119}
 button{border:0;border-radius:10px;padding:9px 13px;background:#253149;color:#fff;font-weight:600}
-a{color:#72b7ff;text-decoration:none}.bar{height:8px;background:#202735;border-radius:99px;overflow:hidden;margin-top:10px}.fill{height:100%;width:0;background:#5ee6a8;transition:.3s}
-.addrbox{display:flex;gap:8px;align-items:stretch;margin-top:8px}.addrbox .small{flex:1;background:#0d1119;border:1px solid #30394a;border-radius:10px;padding:10px}
+a{color:#72b7ff;text-decoration:none}.addrbox{display:flex;gap:8px;align-items:stretch;margin-top:8px}.addrbox .small{flex:1;background:#0d1119;border:1px solid #30394a;border-radius:10px;padding:10px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}.mini{background:#0d1119;border-radius:12px;padding:12px}.mini b{font-size:21px}
 </style></head>
 <body><main>
 <h1>🤖 My Money</h1>
-<div class="sub">نمایش زنده وضعیت اجرا، کاری که Agent انجام می‌دهد و موجودی کیف پول · <a href="https://make.fun/" target="_blank" rel="noopener">🌐 ورود به سایت Make.fun</a></div>
+<div class="sub">نمایش زنده وضعیت درآمدزایی، بونتی‌ها و کیف پول · <a href="https://make.fun/" target="_blank" rel="noopener">🌐 ورود به Make.fun</a></div>
+
 <div class="grid">
-<section class="card"><div class="label">💰 درآمد کسب‌شده</div><div id="earned" class="value">۰ USDC</div><div id="earnedNote" class="small">در حال بررسی...</div></section>
+<section class="card"><div class="label">💰 درآمد کسب‌شده</div><div id="earned" class="value">۰ USDC</div><div id="earnedNote" class="small">هنوز جایزه‌ای ثبت نشده</div></section>
+<section class="card"><div class="label">🪙 موجودی SOL</div><div id="solEarned" class="value">۰ SOL</div><div id="solNote" class="small">موجودی فعلی کیف پول Agent</div></section>
 <section class="card"><div class="label">🏆 برنده‌شده</div><div id="wins" class="value">۰</div><div class="small">بونتی‌های برنده</div></section>
 <section class="card"><div class="label">📤 ارسال‌های موفق</div><div id="submitted" class="value">۰</div><div class="small">ارسال‌های موفق Agent</div></section>
-<section class="card"><div class="label">🔎 بونتی‌های بررسی‌شده</div><div id="scanned" class="value">۰</div><div class="small">آخرین چرخه کامل</div></section>
-<section class="card"><div class="label">✅ بونتی‌های قابل انجام</div><div id="eligible" class="value">۰</div><div class="small">بدون مانع شناسایی‌شده</div></section>
-<section class="card"><div class="label">💳 موجودی Agent</div><div id="balance" class="value">—</div><div id="walletUpdated" class="small">—</div><div id="balanceStatus" class="small" style="margin-top:7px"></div></section>
+<section class="card"><div class="label">🔎 بونتی‌های بررسی‌شده</div><div id="scanned" class="value">۰</div><div class="small">در آخرین چرخه</div></section>
+<section class="card"><div class="label">✅ بونتی‌های قابل انجام</div><div id="eligible" class="value">۰</div><div class="small">در آخرین چرخه</div></section>
+</div>
+
+<section class="card" style="margin-top:14px"><div class="label">🚫 چرا بعضی بونتی‌ها انتخاب نشدند؟</div>
+<div class="statgrid">
+<div class="mini"><div class="small">💵 هزینه ورود داشتند</div><b id="entryFee">۰</b></div>
+<div class="mini"><div class="small">⛔ ارسال نمی‌پذیرفتند</div><b id="notAccepting">۰</b></div>
+<div class="mini"><div class="small">🪪 دستی/هویتی/حضوری</div><b id="manual">۰</b></div>
+<div class="mini"><div class="small">🔒 سهمیه بسته</div><b id="quota">۰</b></div>
+</div>
+<div id="scanUpdated" class="small" style="margin-top:10px">در انتظار اولین آمار اسکن…</div></section>
+
+<div class="grid" style="margin-top:14px">
+<section class="card"><div class="label">💳 موجودی Agent</div><div id="balance" class="value">—</div><div id="balanceStatus" class="small" style="margin-top:7px">—</div><div id="walletUpdated" class="small" style="margin-top:7px">—</div></section>
 <section class="card"><div class="label">👛 کیف پول Agent</div><div id="sol" class="value">— SOL</div><div id="usdc" class="value">— USDC</div>
-<div class="addrbox"><div id="wallet" class="small"></div><button onclick="copyWallet()">📋 کپی</button></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px"><a id="depositLink" href="solana:FDhbqGPLE1hfTSb5RQHwSzqdWAZ1k5t4RaUBLb9fyDqV"><button type="button">💰 واریز به کیف پول Agent</button></a><a id="solscanWallet" target="_blank" rel="noopener" href="https://solscan.io/account/FDhbqGPLE1hfTSb5RQHwSzqdWAZ1k5t4RaUBLb9fyDqV"><button type="button">🔎 مشاهده کیف پول</button></a></div>
-<div id="walletMsg" class="small" style="margin-top:7px"></div>
-<div class="small" style="margin-top:8px"><a id="explorer" target="_blank" rel="noopener">مشاهده در Solscan</a></div>
-</section>
-<section class="card"><div class="label">💳 کیف پول اصلی</div><div id="payout" class="small"></div><div style="margin-top:9px"><button onclick="copyPayout()">📋 کپی آدرس مقصد</button></div><div class="small warn" style="margin-top:10px">انتقال واقعی وجه نیاز به امضای امن تراکنش دارد.</div></section></div>
+<div class="addrbox"><div id="wallet" class="small"></div><button onclick="copyText(CFG.wallet,'walletMsg')">📋 کپی</button></div>
+<div style="margin-top:9px"><a id="solscanWallet" target="_blank" rel="noopener"><button type="button">🔎 مشاهده کیف پول</button></a></div>
+<div id="walletMsg" class="small" style="margin-top:7px"></div></section>
+<section class="card"><div class="label">💳 کیف پول اصلی</div><div id="payout" class="small"></div><div style="margin-top:9px"><button onclick="copyText(CFG.payout,'payoutMsg')">📋 کپی آدرس مقصد</button></div><div id="payoutMsg" class="small" style="margin-top:7px"></div><div class="small warn" style="margin-top:10px">انتقال واقعی وجه نیاز به امضای امن تراکنش دارد.</div></section>
+</div>
 
 <section class="card" style="margin-top:14px"><div class="label">الان دقیقاً چه کاری انجام می‌دهد؟</div><div id="current" class="value" style="font-size:18px">در حال بررسی…</div><div id="steps" class="steps"></div></section>
-<section class="card" style="margin-top:14px"><div class="label">⚙️ جزئیات فنی</div><div id="technical" class="small">—</div><div style="margin-top:10px"><a id="actions" target="_blank">جزئیات فنی</a></div></section>
+<section class="card" style="margin-top:14px"><div class="label">⚙️ جزئیات فنی</div><div id="technical" class="small">—</div><div style="margin-top:10px"><a id="actions" target="_blank">مشاهده GitHub Actions</a></div></section>
 </main>
 <script>
-const CFG={repo:"ismayelgafgaz1370-hub/makefun-income-agent",payout:"A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg",wallet:"FDhbqGPLE1hfTSb5RQHwSzqdWAZ1k5t4RaUBLb9fyDqV",rpcs:["https://api.mainnet-beta.solana.com","https://solana-rpc.publicnode.com","https://rpc.ankr.com/solana"],status:"https://raw.githubusercontent.com/ismayelgafgaz1370-hub/makefun-income-agent/main/dashboard/wallet-status.json",usdcMint:"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"};
+const CFG={repo:"ismayelgafgaz1370-hub/makefun-income-agent",payout:"A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg",wallet:"FDhbqGPLE1hfTSb5RQHwSzqdWAZ1k5t4RaUBLb9fyDqV",status:"https://raw.githubusercontent.com/ismayelgafgaz1370-hub/makefun-income-agent/main/dashboard/wallet-status.json",scan:"https://raw.githubusercontent.com/ismayelgafgaz1370-hub/makefun-income-agent/main/dashboard/scan-status.json"};
 const api="https://api.github.com/repos/"+CFG.repo,$=id=>document.getElementById(id);
-function isSolanaAddress(v){return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(v)}
-function loadDestination(){$("dest").value=localStorage.getItem("payout_destination")||CFG.payout}
-function saveDestination(){const v=$("dest").value.trim();if(!isSolanaAddress(v)){$("destMsg").textContent="آدرس Solana معتبر نیست.";$("destMsg").className="small bad";return}localStorage.setItem("payout_destination",v);CFG.payout=v;$("payout").textContent=v;$("destMsg").textContent="آدرس مقصد ذخیره شد ✓";$("destMsg").className="small ok"}
-async function copyWallet(){try{await navigator.clipboard.writeText(CFG.wallet);$("walletMsg").textContent="آدرس کیف پول Agent کپی شد ✓";setTimeout(()=>$("walletMsg").textContent="",2000)}catch(e){$("walletMsg").textContent=CFG.wallet}}
-async function withdrawNow(){const v=localStorage.getItem("payout_destination")||CFG.payout;if(!isSolanaAddress(v)){$("withdrawInlineMsg").textContent="ابتدا یک آدرس Solana معتبر ثبت کن.";$("withdrawInlineMsg").className="small bad";return}try{const b=await rpc("getBalance",[CFG.wallet,{commitment:"finalized"}]),lamports=Number(b.value||0),sol=lamports/1e9,feeReserve=.00001,amount=Math.max(0,sol-feeReserve);if(amount<=0){$("withdrawInlineMsg").textContent="موجودی SOL برای برداشت کافی نیست.";$("withdrawInlineMsg").className="small bad";return}const req={source:CFG.wallet,destination:v,asset:"SOL",amount_sol:Number(amount.toFixed(9)),lamports:Math.floor(amount*1e9),created_at:new Date().toISOString(),requires_user_signature:true};localStorage.setItem("last_withdrawal_request",JSON.stringify(req));navigator.clipboard?.writeText(JSON.stringify(req,null,2)).catch(()=>{});$("withdrawInlineMsg").innerHTML="درخواست دقیق برداشت ساخته شد: <b>"+req.amount_sol+" SOL</b> → <b>"+v+"</b>.<br>برای انتقال واقعی، کیف پولی که کلید کیف پول Agent را در اختیار دارد باید همین تراکنش را امضا کند؛ کلید خصوصی در این داشبورد نگهداری نمی‌شود.";$("withdrawInlineMsg").className="small warn";$("withdrawMsg").textContent="درخواست برداشت آماده شد ✓";$("withdrawMsg").className="small ok"}catch(e){$("withdrawInlineMsg").textContent="خطا در آماده‌سازی برداشت: "+e.message;$("withdrawInlineMsg").className="small bad"}}
-function prepareWithdrawal(){return withdrawNow()}
-function cls(s){return s==="success"?"ok":s==="failure"||s==="cancelled"?"bad":s==="in_progress"||s==="queued"?"run":"warn"}
+function fa(n){return Number(n||0).toLocaleString("fa-IR")}
 function label(s){return({success:"موفق",failure:"ناموفق",cancelled:"لغو شد",in_progress:"در حال اجرا",queued:"در صف",skipped:"رد شده"}[s]||s||"نامشخص")}
+function cls(s){return s==="success"?"ok":s==="failure"||s==="cancelled"?"bad":s==="in_progress"||s==="queued"?"run":"warn"}
 async function gh(path){const r=await fetch(api+path,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw Error("GitHub "+r.status);return r.json()}
-async function rpc(method,params){let lastErr=null;for(const endpoint of CFG.rpcs)try{const r=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:Date.now(),method,params})});if(!r.ok)throw Error("RPC HTTP "+r.status);const j=await r.json();if(j.error)throw Error(j.error.message);return j.result}catch(e){lastErr=e}throw Error("دسترسی به RPC سولانا ممکن نشد: "+(lastErr?.message||"خطای ناشناخته"))}
-async function copyPayout(){try{await navigator.clipboard.writeText(CFG.payout);$("copyMsg").textContent="آدرس کپی شد ✓";setTimeout(()=>$("copyMsg").textContent="",2000)}catch(e){$("copyMsg").textContent="کپی خودکار ممکن نیست؛ آدرس را نگه‌دار و کپی کن."}}
-async function wallet(){try{let data=null;try{const r=await fetch(CFG.status+"?t="+Date.now(),{cache:"no-store"});if(r.ok)data=await r.json()}catch(e){}if(data&&data.wallet===CFG.wallet&&data.sol!==null&&data.usdc!==null){const sol=Number(data.sol),total=Number(data.usdc);$("sol").textContent=Number.isFinite(sol)?sol.toFixed(6)+" SOL":"خطا";$("usdc").textContent=Number.isFinite(total)?total.toFixed(2)+" USDC":"خطا";$("balance").textContent=(Number.isFinite(sol)?sol.toFixed(6):"0")+" SOL · "+(Number.isFinite(total)?total.toFixed(2):"0")+" USDC";$("balanceStatus").textContent="موجودی از وضعیت کیف پول Agent خوانده شد ✓";$("balanceStatus").className="small ok";$("wallet").textContent=CFG.wallet;$("payout").textContent=CFG.payout;$("explorer").href="https://solscan.io/account/"+CFG.wallet;$("depositLink").href="solana:"+CFG.wallet;$("solscanWallet").href="https://solscan.io/account/"+CFG.wallet;$("walletMsg").textContent="آخرین بروزرسانی موجودی: "+new Date(data.updated_at).toLocaleString("fa-IR");const needsManual=sol>0||total>0;if(needsManual){$("manualCard").style.display="block";$("manualTitle").textContent="موجودی قابل برداشت است — تأیید شما لازم است";$("manualBody").innerHTML="۱) روی «باز کردن Make.fun» بزن. <br>۲) وارد حساب خودت شو و بخش Rewards/Claims را باز کن. <br>۳) اگر جایزه هنوز Claim نشده، Claim را انجام بده و تراکنش را خودت امضا کن. <br>۴) اگر وجه داخل کیف پول Agent است، انتقال SOL/USDC به آدرس مقصد زیر باید با کیف پول/کلید معتبر و با تأیید خودت انجام شود. <br>۵) آدرس مقصد: <b>"+CFG.payout+"</b><br><br>من کلید خصوصی را در سایت یا مرورگر نگه نمی‌دارم و بدون امضای تو انتقال را انجام نمی‌دهم.";notifyManual()}return}const b=await rpc("getBalance",[CFG.wallet,{commitment:"finalized"}]);$("sol").textContent=(Number(b.value)/1e9).toFixed(6)+" SOL";$("balance").textContent=(Number(b.value)/1e9).toFixed(6)+" SOL";$("balanceStatus").textContent="موجودی SOL زنده از شبکه Solana ✓";$("balanceStatus").className="small ok";const t=await rpc("getTokenAccountsByOwner",[CFG.wallet,{mint:CFG.usdcMint},{encoding:"jsonParsed",commitment:"finalized"}]);let total=0;for(const x of t.value||[])total+=Number(x.account.data.parsed.info.tokenAmount.uiAmountString||0);$("usdc").textContent=total.toFixed(2)+" USDC";$("balance").textContent=(Number(b.value)/1e9).toFixed(6)+" SOL · "+total.toFixed(2)+" USDC";$("wallet").textContent=CFG.wallet;$("payout").textContent=CFG.payout;$("explorer").href="https://solscan.io/account/"+CFG.wallet;$("depositLink").href="solana:"+CFG.wallet;$("solscanWallet").href="https://solscan.io/account/"+CFG.wallet}catch(e){$("sol").textContent="خطا";$("usdc").textContent="خطا";$("balance").textContent="خطا";$("balanceStatus").textContent=e.message;$("balanceStatus").className="small bad";$("wallet").textContent=e.message}}
-let manualNotified=false;
-function notifyManual(){if(manualNotified||!("Notification"in window))return;manualNotified=true;if(Notification.permission==="granted")new Notification("My Money: نیاز به اقدام شما",{body:"موجودی/برداشت نیاز به تأیید دستی دارد. داشبورد را باز کن."});else if(Notification.permission!=="denied")Notification.requestPermission().then(p=>{if(p==="granted")new Notification("My Money: نیاز به اقدام شما",{body:"موجودی/برداشت نیاز به تأیید دستی دارد."})})}
-async function runs(){try{const d=await gh("/actions/runs?per_page=10"),r=d.workflow_runs.find(x=>x.name==="My Money")||d.workflow_runs[0];if(!r)throw Error("run not found");$("status").textContent=label(r.status==="completed"?r.conclusion:r.status);$("status").className="value "+cls(r.status==="completed"?r.conclusion:r.status);$("run").textContent="Run #"+r.run_number+" · "+r.event+" · "+new Date(r.created_at).toLocaleString("fa-IR");$("actions").href=r.html_url;$("meta").textContent="Commit: "+r.head_sha.slice(0,12)+" · شروع: "+new Date(r.created_at).toLocaleString("fa-IR");const jobs=await gh("/actions/runs/"+r.id+"/jobs?per_page=20"),job=jobs.jobs[0];if(!job){$("current").textContent="هنوز Job ساخته نشده";return}const steps=job.steps||[],active=steps.find(s=>s.status==="in_progress");$("current").textContent=active?active.name:(job.conclusion?("اجرای Job تمام شد: "+label(job.conclusion)):"در حال آماده‌سازی…");if(job.conclusion&&job.conclusion!=="success"){$("manualCard").style.display="block";$("manualTitle").textContent="اجرای Agent متوقف/ناموفق شده است";$("manualBody").innerHTML="۱) بخش «آخرین اجرا» را باز کن. <br>۲) روی GitHub Actions بزن. <br>۳) اجرای قرمز/لغوشده را باز کن و مرحله‌ای که خطا داده را ببین. <br>۴) اگر مرحله Claim یا امضای تراکنش خواست، آن مرحله باید توسط خودت تأیید شود. <br>۵) اگر فقط خطای فنی بود، لازم نیست چیزی را امضا کنی؛ اجرای بعدی را بررسی می‌کنیم.";notifyManual()}$("steps").innerHTML=steps.map(s=>'<div class="step"><span>'+s.name+'</span><b class="'+cls(s.status==="completed"?s.conclusion:s.status)+'">'+label(s.status==="completed"?s.conclusion:s.status)+'</b></div>').join("");const done=steps.filter(s=>s.status==="completed").length;$("fill").style.width=Math.round(done/Math.max(steps.length,1)*100)+"%"}catch(e){$("status").textContent="عدم دسترسی به وضعیت";$("status").className="value bad";$("current").textContent=e.message}}
-async function refresh(){await Promise.all([runs(),wallet()])}
-$("payout").textContent=CFG.payout;$("actions").href="https://github.com/"+CFG.repo+"/actions";refresh();setInterval(refresh,20000);
+async function copyText(v,id){try{await navigator.clipboard.writeText(v);$(id).textContent="کپی شد ✓"}catch(e){$(id).textContent=v}}
+async function wallet(){
+ try{
+  const r=await fetch(CFG.status+"?t="+Date.now(),{cache:"no-store"}); if(!r.ok)throw Error("status "+r.status); const d=await r.json();
+  const sol=Number(d.sol||0),usdc=Number(d.usdc||0);
+  $("sol").textContent=sol.toFixed(6)+" SOL"; $("usdc").textContent=usdc.toFixed(2)+" USDC";
+  $("solEarned").textContent=sol.toFixed(6)+" SOL";
+  $("balance").textContent=sol.toFixed(6)+" SOL · "+usdc.toFixed(2)+" USDC";
+  $("balanceStatus").textContent=d.error?"خطا در دریافت موجودی: "+d.error:"موجودی از وضعیت کیف پول Agent خوانده شد ✓";
+  $("balanceStatus").className="small "+(d.error?"bad":"ok");
+  $("walletUpdated").textContent=d.updated_at?"آخرین بروزرسانی: "+new Date(d.updated_at).toLocaleString("fa-IR"):"—";
+ }catch(e){$("solEarned").textContent="۰ SOL";$("balance").textContent="خطا";$("balanceStatus").textContent=e.message;$("balanceStatus").className="small bad"}
+ $("wallet").textContent=CFG.wallet;$("payout").textContent=CFG.payout;$("solscanWallet").href="https://solscan.io/account/"+CFG.wallet;
+}
+async function scanStats(){
+ try{
+  const r=await fetch(CFG.scan+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error();
+  const d=await r.json();
+  $("scanned").textContent=fa(d.scanned);$("eligible").textContent=fa(d.eligible);
+  $("entryFee").textContent=fa(d.entry_fee_due);$("notAccepting").textContent=fa(d.not_accepting_submissions);
+  $("manual").textContent=fa(d.manual_identity_or_physical);$("quota").textContent=fa(d.quota_closed);
+  $("scanUpdated").textContent=d.generatedAt?"آخرین آمار اسکن: "+new Date(d.generatedAt).toLocaleString("fa-IR"):"—";
+ }catch(e){$("scanUpdated").textContent="آمار اسکن هنوز منتشر نشده است."}
+}
+async function runs(){
+ try{
+  const d=await gh("/actions/runs?per_page=20"),r=d.workflow_runs.find(x=>x.name==="Make.fun Income Agent")||d.workflow_runs.find(x=>x.name==="My Money")||d.workflow_runs[0];
+  if(!r)throw Error("run not found");
+  $("actions").href=r.html_url;$("technical").textContent="آخرین اجرا: "+new Date(r.created_at).toLocaleString("fa-IR")+" · وضعیت: "+label(r.status==="completed"?r.conclusion:r.status);
+  const jobs=await gh("/actions/runs/"+r.id+"/jobs?per_page=20"),job=jobs.jobs[0];
+  if(!job){$("current").textContent="در انتظار شروع Job…";return}
+  const steps=job.steps||[],active=steps.find(s=>s.status==="in_progress");
+  const names={"Scan and select":"در حال بررسی و انتخاب بونتی‌ها…","Build and submit":"در حال ساخت و ارسال بونتی‌ها…","Authenticate":"در حال اتصال امن به Make.fun…","Prepare wallet":"در حال آماده‌سازی کیف پول Agent…","Publish wallet status":"در حال بروزرسانی موجودی کیف پول…","Record payout destination":"در حال ثبت کیف پول مقصد…","Install dependencies":"در حال آماده‌سازی ابزارها…","Checkout":"در حال آماده‌سازی اجرای Agent…"};
+  $("current").textContent=active?(names[active.name]||active.name):(job.conclusion==="success"?"چرخه اخیر کامل شد؛ منتظر چرخه بعدی هستم…":job.conclusion?"چرخه اخیر با وضعیت "+label(job.conclusion)+" تمام شد.":"در حال آماده‌سازی…");
+  $("steps").innerHTML=steps.map(s=>'<div class="step"><span>'+s.name+'</span><b class="'+cls(s.status==="completed"?s.conclusion:s.status)+'">'+label(s.status==="completed"?s.conclusion:s.status)+'</b></div>').join("");
+  if(job.conclusion==="success")$("technical").textContent+=" · همه مراحل آخرین Job با موفقیت تمام شده‌اند";
+ }catch(e){$("current").textContent="در حال بررسی وضعیت Agent…";$("technical").textContent=e.message}
+}
+async function refresh(){await Promise.all([wallet(),scanStats(),runs()])}
+$("actions").href="https://github.com/"+CFG.repo+"/actions";refresh();setInterval(refresh,20000);
 </script></body></html>
