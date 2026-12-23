@@ -46,12 +46,17 @@ Hard rules:
 
 Finish by reporting files changed, tests run, commit SHA, and any blocker.`;
 
-const agent = process.env.AGENT_HARNESS ?? "claude";
+const agent = process.env.AGENT_HARNESS ?? "gemini";
 const recorder = resolve(kitDir, "cli/makefun.mjs");
-const recordArgs = ["record", "--competition", slug, "--source", work, "--", agent === "codex" ? "codex" : "claude"];
+const recordArgs = ["record", "--competition", slug, "--source", work, "--"];
 
-if (agent === "codex") recordArgs.push("exec", "--sandbox", "workspace-write", task);
-else recordArgs.push("-p", task, "--permission-mode", "acceptEdits");
+if (agent === "codex") {
+  recordArgs.push("codex", "exec", "--sandbox", "workspace-write", task);
+} else if (agent === "gemini") {
+  recordArgs.push("gemini", "-p", task, "--approval-mode", "yolo", "--skip-trust");
+} else {
+  recordArgs.push("claude", "-p", task, "--permission-mode", "acceptEdits");
+}
 
 run("node", [recorder, ...recordArgs], { cwd: kitDir, env: process.env });
 
