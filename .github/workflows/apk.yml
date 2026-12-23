@@ -1,4 +1,5 @@
 name: Build Android APK
+# Triggered build: mobile APK
 
 on:
   push:
