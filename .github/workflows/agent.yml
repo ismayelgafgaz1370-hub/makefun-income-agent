@@ -65,18 +65,22 @@ jobs:
           cat selected.json
       - name: Build and submit
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          AGENT_HARNESS: claude
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AGENT_HARNESS: gemini
           GIT_USER_NAME: ismayelgafgaz1370-hub
           GIT_USER_EMAIL: 363692475+ismayelgafgaz1370-hub@users.noreply.github.com
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
         run: |
           HAS=$(node -e 'const x=require("./selected.json"); process.stdout.write(x.chosen ? "true" : "false")')
           if [ "$HAS" != "true" ]; then
             echo "No eligible bounty selected."
             exit 0
           fi
-          test -n "$ANTHROPIC_API_KEY"
-          npm install -g @anthropic-ai/claude-code --no-audit --no-fund
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "GEMINI_API_KEY is not configured. Anthropic is no longer required."
+            exit 1
+          fi
+          npm install -g @google/gemini-cli --no-audit --no-fund
           node scripts/run-all.mjs
       - name: Record payout destination
         if: always()
