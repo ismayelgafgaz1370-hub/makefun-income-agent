@@ -44,8 +44,9 @@ a{color:#72b7ff;text-decoration:none}
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
 <button onclick="saveDestination()">💾 ثبت آدرس مقصد</button>
 <button onclick="copyPayout()">📋 کپی آدرس</button>
+<button onclick="withdrawNow()">💸 برداشت</button>
 </div>
-<div id="copyMsg" class="small" style="margin-top:8px"></div><div id="payout" class="small" style="margin-top:8px"></div>
+<div id="copyMsg" class="small" style="margin-top:8px"></div><div id="withdrawInlineMsg" class="small" style="margin-top:8px"></div><div id="payout" class="small" style="margin-top:8px"></div>
 </section>
 </div>
 <section id="manualCard" class="card" style="margin-top:14px;border-color:#8a6d1d;display:none">
@@ -94,14 +95,26 @@ function saveDestination(){
  localStorage.setItem("payout_destination",v); CFG.payout=v; $("payout").textContent=v;
  $("destMsg").textContent="آدرس مقصد ذخیره شد ✓"; $("destMsg").className="small ok";
 }
-function prepareWithdrawal(){
+async function withdrawNow(){
  const v=localStorage.getItem("payout_destination")||CFG.payout;
- if(!isSolanaAddress(v)){ $("withdrawMsg").textContent="ابتدا یک آدرس مقصد معتبر ثبت کن."; $("withdrawMsg").className="small bad"; return; }
- const req={agent_wallet:CFG.wallet,destination:v,created_at:new Date().toISOString(),note:"manual confirmation required"};
- localStorage.setItem("last_withdrawal_request",JSON.stringify(req));
- navigator.clipboard?.writeText(JSON.stringify(req,null,2)).catch(()=>{});
- $("withdrawMsg").textContent="درخواست برداشت آماده و در کلیپ‌بورد کپی شد ✓"; $("withdrawMsg").className="small ok";
+ if(!isSolanaAddress(v)){ $("withdrawInlineMsg").textContent="ابتدا یک آدرس Solana معتبر ثبت کن."; $("withdrawInlineMsg").className="small bad"; return; }
+ try{
+  const b=await rpc("getBalance",[CFG.wallet,{commitment:"finalized"}]);
+  const lamports=Number(b.value||0);
+  const sol=lamports/1e9;
+  const feeReserve=0.00001;
+  const amount=Math.max(0,sol-feeReserve);
+  if(amount<=0){ $("withdrawInlineMsg").textContent="موجودی SOL برای برداشت کافی نیست."; $("withdrawInlineMsg").className="small bad"; return; }
+  const req={source:CFG.wallet,destination:v,asset:"SOL",amount_sol:Number(amount.toFixed(9)),lamports:Math.floor(amount*1e9),created_at:new Date().toISOString(),requires_user_signature:true};
+  localStorage.setItem("last_withdrawal_request",JSON.stringify(req));
+  navigator.clipboard?.writeText(JSON.stringify(req,null,2)).catch(()=>{});
+  $("withdrawInlineMsg").innerHTML="درخواست دقیق برداشت ساخته شد: <b>"+req.amount_sol+" SOL</b> → <b>"+v+"</b>.<br>برای انتقال واقعی، کیف پولی که کلید کیف پول Agent را در اختیار دارد باید همین تراکنش را امضا کند؛ کلید خصوصی در این داشبورد نگهداری نمی‌شود.";
+  $("withdrawInlineMsg").className="small warn";
+  $("withdrawMsg").textContent="درخواست برداشت آماده شد ✓";
+  $("withdrawMsg").className="small ok";
+ }catch(e){ $("withdrawInlineMsg").textContent="خطا در آماده‌سازی برداشت: "+e.message; $("withdrawInlineMsg").className="small bad"; }
 }
+function prepareWithdrawal(){ return withdrawNow(); }
 function cls(s){return s==="success"?"ok":s==="failure"||s==="cancelled"?"bad":s==="in_progress"||s==="queued"?"run":"warn"}
 function label(s){return ({success:"موفق",failure:"ناموفق",cancelled:"لغو شد",in_progress:"در حال اجرا",queued:"در صف",skipped:"رد شده"}[s]||s||"نامشخص")}
 async function gh(path){const r=await fetch(api+path,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw Error("GitHub "+r.status);return r.json()}
