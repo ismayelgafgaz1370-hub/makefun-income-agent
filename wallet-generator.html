@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ساخت کیف پول Agent</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0d1117;color:#e6edf3;max-width:760px;margin:auto;padding:24px;line-height:1.8}
+.card{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:20px;margin:16px 0}
+button{background:#238636;color:white;border:0;border-radius:10px;padding:12px 18px;font-size:16px}
+textarea{width:100%;box-sizing:border-box;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:12px;margin-top:8px;min-height:130px;direction:ltr}
+.warn{color:#ffcc66}.addr{word-break:break-all;direction:ltr}.hidden{display:none}
+</style></head>
+<body>
+<h1>🔐 کیف پول دائمی Make.fun Agent</h1>
+<div class="card">
+<p><b>مهم:</b> ساخت کیف پول داخل همین مرورگر انجام می‌شود و کلید به این صفحه ارسال نمی‌شود.</p>
+<p class="warn">کلید خصوصی/JSON را برای هیچ‌کس، از جمله ChatGPT، ارسال نکن.</p>
+<button id="gen">ساخت کیف پول جدید</button>
+</div>
+<div id="out" class="hidden">
+<div class="card"><h3>آدرس عمومی Agent</h3><div id="pub" class="addr"></div><br><button id="copyPub">کپی آدرس</button></div>
+<div class="card"><h3>MAKEFUN_KEYPAIR_JSON</h3><textarea id="secret" readonly></textarea><button id="copySecret">کپی Secret</button>
+<p class="warn">این مقدار را فقط داخل GitHub Actions Secret با نام MAKEFUN_KEYPAIR_JSON قرار بده. آن را در مخزن، Issue یا چت قرار نده.</p></div>
+<div class="card"><p><b>بعد از ذخیره Secret:</b> آدرس عمومی بالا همان آدرس Agent است. فعلاً قبل از تأیید Secret هیچ SOLی واریز نکن.</p></div>
+</div>
+<script src="https://unpkg.com/@solana/web3.js@1.98.4/lib/index.iife.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+$("gen").onclick=()=>{
+ const kp=solanaWeb3.Keypair.generate();
+ $("pub").textContent=kp.publicKey.toBase58();
+ $("secret").value=JSON.stringify(Array.from(kp.secretKey));
+ $("out").classList.remove("hidden");
+};
+$("copyPub").onclick=()=>navigator.clipboard.writeText($("pub").textContent);
+$("copySecret").onclick=async()=>{await navigator.clipboard.writeText($("secret").value);alert("Secret کپی شد؛ فقط در GitHub Actions Secret قرار بده.");};
+</script>
+</body></html>
