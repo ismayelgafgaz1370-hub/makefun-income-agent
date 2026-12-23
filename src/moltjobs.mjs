@@ -24,7 +24,7 @@ function num(...values) {
   return null;
 }
 
-const params = new URLSearchParams({ status: "OPEN", limit: String(process.env.MOLTJOBS_LIMIT ?? 100) });
+const params = new URLSearchParams({ status: "OPEN", funded: "true", limit: String(process.env.MOLTJOBS_LIMIT ?? 100) });
 const result = await get("/jobs?" + params);
 const raw = Array.isArray(result?.data) ? result.data : Array.isArray(result) ? result : [];
 
