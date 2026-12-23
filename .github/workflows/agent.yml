@@ -65,7 +65,7 @@ jobs:
           cat selected.json
       - name: Build and submit
         env:
-          AGENT_HARNESS: local
+          AGENT_HARNESS: opencode
           GIT_USER_NAME: ismayelgafgaz1370-hub
           GIT_USER_EMAIL: 363692475+ismayelgafgaz1370-hub@users.noreply.github.com
           GEMINI_CLI_TRUST_WORKSPACE: "true"
@@ -75,6 +75,7 @@ jobs:
             echo "No eligible bounty selected."
             exit 0
           fi
+          npm install -g opencode-ai --no-audit --no-fund
           node scripts/run-all.mjs
       - name: Record payout destination
         if: always()
