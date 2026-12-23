@@ -46,11 +46,15 @@ Hard rules:
 
 Finish by reporting files changed, tests run, commit SHA, and any blocker.`;
 
-const agent = process.env.AGENT_HARNESS ?? "gemini";
+const agent = process.env.AGENT_HARNESS ?? "local";
 const recorder = resolve(kitDir, "cli/makefun.mjs");
 const recordArgs = ["record", "--competition", slug, "--source", work, "--"];
 
-if (agent === "codex") {
+if (agent === "local") {
+  console.error("No paid AI runner is configured. This bounty requires a real agent transcript; refusing to fake one.");
+  console.error("Configure a genuinely available agent harness (for example Codex/OpenCode with its own provider) before submitting.");
+  process.exit(2);
+} else if (agent === "codex") {
   recordArgs.push("codex", "exec", "--sandbox", "workspace-write", task);
 } else if (agent === "gemini") {
   recordArgs.push("gemini", "-p", task, "--approval-mode", "yolo", "--skip-trust");
