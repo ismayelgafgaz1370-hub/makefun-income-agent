@@ -18,26 +18,24 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "22.21.0"
-
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-
       - name: Prepare wallet
         env:
           MAKEFUN_KEYPAIR_JSON: ${{ secrets.MAKEFUN_KEYPAIR_JSON }}
         run: |
-          if [ -n "$MAKEFUN_KEYPAIR_JSON" ]; then
-            printf '%s' "$MAKEFUN_KEYPAIR_JSON" > makefun-keypair.json
-          else
-            node scripts/generate-keypair.mjs
+          if [ -z "$MAKEFUN_KEYPAIR_JSON" ]; then
+            echo "MAKEFUN_KEYPAIR_JSON is not configured."
+            echo "No temporary wallet will be generated. Configure the persistent wallet secret before funding the Agent."
+            exit 1
           fi
+          printf '%s' "$MAKEFUN_KEYPAIR_JSON" > makefun-keypair.json
           chmod 600 makefun-keypair.json
-
+          MAKEFUN_KEYPAIR="$GITHUB_WORKSPACE/makefun-keypair.json" node scripts/print-wallet.mjs
       - name: Authenticate
         env:
           MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
@@ -50,7 +48,6 @@ jobs:
           API_KEY=$(node -e 'const fs=require("fs"); const c=JSON.parse(fs.readFileSync(process.env.MAKEFUN_CREDENTIALS,"utf8")); process.stdout.write(c.keys["https://make.fun"].key)')
           echo "::add-mask::$API_KEY"
           echo "MAKEFUN_API_KEY=$API_KEY" >> "$GITHUB_ENV"
-
       - name: Scan and select
         env:
           MIN_PRIZE_USD: "1"
@@ -59,7 +56,6 @@ jobs:
           npm run scan --silent > scan.json
           npm run select --silent > selected.json
           cat selected.json
-
       - name: Build and submit
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -75,14 +71,12 @@ jobs:
           test -n "$ANTHROPIC_API_KEY"
           npm install -g @anthropic-ai/claude-code --no-audit --no-fund
           node scripts/run-all.mjs
-
       - name: Record payout destination
         if: always()
         env:
           PAYOUT_WALLET: "A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg"
         run: |
           printf '{"payout_wallet":"%s","note":"Destination recorded for tracking/preparation only; no automatic transfer is performed."}\n' "$PAYOUT_WALLET" > payout-destination.json
-
       - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@v4
