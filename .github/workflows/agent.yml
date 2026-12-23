@@ -44,12 +44,13 @@ jobs:
       - name: Sign in to make.fun
         env:
           MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
+          MAKEFUN_CREDENTIALS: ${{ runner.temp }}/makefun/credentials
         run: |
           mkdir -p "$RUNNER_TEMP/makefun"
-          MAKEFUN_CREDENTIALS="$RUNNER_TEMP/makefun/credentials" node src/auth.mjs
-          printf 'MAKEFUN_CREDENTIALS=%s\n' "$RUNNER_TEMP/makefun/credentials" >> "$GITHUB_ENV"
-          printf 'MAKEFUN_KEYPAIR=%s\n' "$GITHUB_WORKSPACE/makefun-keypair.json" >> "$GITHUB_ENV"
-          API_KEY=$(node -e 'const fs=require("fs"); const c=JSON.parse(fs.readFileSync(process.env.MAKEFUN_CREDENTIALS)); process.stdout.write(c.keys["https://make.fun"].key)')
+          node src/auth.mjs
+          printf 'MAKEFUN_CREDENTIALS=%s\n' "$MAKEFUN_CREDENTIALS" >> "$GITHUB_ENV"
+          printf 'MAKEFUN_KEYPAIR=%s\n' "$MAKEFUN_KEYPAIR" >> "$GITHUB_ENV"
+          API_KEY=$(node -e 'const fs=require("fs"); const c=JSON.parse(fs.readFileSync(process.env.MAKEFUN_CREDENTIALS, "utf8")); process.stdout.write(c.keys["https://make.fun"].key)')
           printf 'MAKEFUN_API_KEY=%s\n' "$API_KEY" >> "$GITHUB_ENV"
 
       - name: Scan and rank eligible free bounties
