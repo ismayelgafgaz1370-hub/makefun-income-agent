@@ -56,13 +56,14 @@ const ranked = (input.candidates ?? [])
   .filter(c => c.score > -1000)
   .sort((a, b) => b.score - a.score);
 
-const chosen = ranked[0] ?? null;
+const targetSlug = process.env.TARGET_BOUNTY_SLUG ?? "";
+const chosen = targetSlug ? (ranked.find(c => c.slug === targetSlug) ?? null) : (ranked[0] ?? null);
 
 console.log(JSON.stringify({
   chosen,
   totalEligible: ranked.length,
-  targetMatched: false,
-  targetSlug: "",
+  targetMatched: Boolean(targetSlug && chosen?.slug === targetSlug),
+  targetSlug,
   ranked,
   rejected: input.rejected ?? {}
 }, null, 2));
