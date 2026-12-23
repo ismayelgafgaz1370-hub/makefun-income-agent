@@ -33,8 +33,6 @@ for (const item of all) {
   try {
     const detail = await get(`/api/competitions/${encodeURIComponent(slug)}?submissions=summary`);
 
-    // The board is the source of truth. Only reject when the API explicitly says
-    // submissions are closed; older/newer response shapes may omit this field.
     if (detail.acceptingSubmissions === false || item.acceptingSubmissions === false) {
       reject("not_accepting_submissions");
       continue;
@@ -49,23 +47,32 @@ for (const item of all) {
     const reqText = JSON.stringify(req).toLowerCase();
     const toolName = hts?.requires_tool?.name ?? null;
 
-    // Do not reject a bounty merely because the requirements mention a
-    // social/manual/referral concept. Only block it when that action is
-    // explicitly required as part of the submission itself.
+    // Reject only unambiguously non-automatable requirements.
     const hardManualSignals = [
-      /government id/i, /passport/i, /phone call/i, /in-person/i,
-      /physical attendance/i, /must meet/i, /must visit/i
+      /government[- ]issued id/i,
+      /government identification/i,
+      /upload (your )?(passport|government id|national id)/i,
+      /passport (is )?(required|mandatory)/i,
+      /(phone call|telephone call) (is )?(required|mandatory)/i,
+      /(in-person|in person) (attendance|visit|meeting) (is )?(required|mandatory)/i,
+      /physical attendance (is )?(required|mandatory)/i,
+      /must (physically )?(meet|visit) /i
     ];
-    const requiredSocialSignals = [
-      /required.*(x|twitter|tiktok|youtube|reddit)/i,
-      /(x|twitter|tiktok|youtube|reddit).*required/i,
-      /must post.*(x|twitter|tiktok|youtube|reddit)/i,
-      /must.*referr/i
-    ];
+
     if (hardManualSignals.some(re => re.test(reqText))) {
       reject("manual_identity_or_physical");
       continue;
     }
+
+    // Only reject social/referral requirements when the requirement explicitly
+    // makes the action mandatory for the submission itself.
+    const requiredSocialSignals = [
+      /must post .*\b(x|twitter|tiktok|youtube|reddit)\b/i,
+      /must (publish|share) .*\b(x|twitter|tiktok|youtube|reddit)\b/i,
+      /submission (requires|must include) .*\b(x|twitter|tiktok|youtube|reddit)\b/i,
+      /must use .*\b(referral|referral code)\b/i
+    ];
+
     if (requiredSocialSignals.some(re => re.test(reqText))) {
       reject("mandatory_social_or_referral");
       continue;
@@ -75,8 +82,6 @@ for (const item of all) {
       toolName && !/claude|codex|gemini|qwen|opencode|copilot|pi|openhands|cursor|cline|aider/i.test(toolName);
     if (unsupportedTool) { reject("unsupported_tool"); continue; }
 
-    // Do not require a particular submission-shape field. The kit decides whether
-    // the actual entry is GitHub-repo or source-bundle; both are automatable.
     const referralGuide =
       req?.harness?.entry === "guide" || req?.bundle?.harness?.entry === "guide";
     if (referralGuide) { reject("guide_entry"); continue; }
