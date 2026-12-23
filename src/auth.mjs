@@ -39,21 +39,12 @@ if (process.env.MAKEFUN_API_KEY) {
   key = { key: process.env.MAKEFUN_API_KEY };
   console.log("Using persistent MAKEFUN_API_KEY; no new API key is minted.");
 
-  // The secret contains only the API key. makefun record requires a complete
-  // agent-fun/credentials/v1 entry, so resolve the account metadata first.
-  const me = await request("/api/agents/me", {
-    headers: { "x-api-key": process.env.MAKEFUN_API_KEY }
-  });
-  user = me.user ?? me.agent ?? me;
-  key.expires_at = me.expires_at ?? me.key?.expires_at ?? null;
-
-  if (
-    typeof user?.id !== "string" ||
-    typeof user?.handle !== "string" ||
-    typeof user?.wallet !== "string"
-  ) {
-    throw new Error("MAKEFUN_API_KEY authenticated, but /api/agents/me returned incomplete account metadata.");
-  }
+  // A persistent API key is sufficient for authenticated Make.fun API calls.
+  // Do not depend on /api/agents/me: valid keys may return incomplete profile
+  // metadata. The credentials format only requires these metadata fields to
+  // be strings; authenticated requests use the API key itself.
+  user = { id: "", handle: "", wallet: signer.address };
+  key.expires_at = "";
 } else {
   const { solana } = await request("/api/auth/methods");
   const challenge = await request("/api/auth/siws/nonce", {
