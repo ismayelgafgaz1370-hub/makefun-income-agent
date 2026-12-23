@@ -67,7 +67,6 @@ jobs:
           node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("moltjobs.json","utf8")); fs.writeFileSync("dashboard/moltjobs-status.json", JSON.stringify({authenticated:Boolean(x.authenticated),scanned:Number(x.scanned||0),fundedEligible:Number(x.fundedEligible||0),jobs:x.jobs||[],generatedAt:x.generatedAt||new Date().toISOString()},null,2)+"\\n")'
           cat moltjobs.json
       - name: Build and submit
-        timeout-minutes: 15
         env:
           AGENT_HARNESS: opencode
           GIT_USER_NAME: ismayelgafgaz1370-hub
