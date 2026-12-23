@@ -23,7 +23,46 @@ textarea{width:100%;box-sizing:border-box;background:#0d1117;color:#e6edf3;borde
 <p class="warn">این مقدار را فقط داخل GitHub Actions Secret با نام MAKEFUN_KEYPAIR_JSON قرار بده. آن را در مخزن، Issue یا چت قرار نده.</p></div>
 <div class="card"><p><b>بعد از ذخیره Secret:</b> آدرس عمومی بالا همان آدرس Agent است. فعلاً قبل از تأیید Secret هیچ SOLی واریز نکن.</p></div>
 </div>
-<script src="https://unpkg.com/@solana/web3.js@1.98.4/lib/index.iife.min.js" onload="readyWallet()" onerror="fallbackWallet()"></script>
+<script>
+const $=id=>document.getElementById(id);
+function readyWallet(){ $("gen").disabled=false; $("status").textContent="آماده است."; }
+function b58(bytes){
+ const alphabet="123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+ let digits=[0];
+ for(const byte of bytes){
+   let carry=byte;
+   for(let i=0;i<digits.length;i++){ const x=digits[i]*256+carry; digits[i]=x%58; carry=Math.floor(x/58); }
+   while(carry){ digits.push(carry%58); carry=Math.floor(carry/58); }
+ }
+ let out="";
+ for(let i=0;i<bytes.length&&bytes[i]===0;i++) out+="1";
+ for(let i=digits.length-1;i>=0;i--) out+=alphabet[digits[i]];
+ return out;
+}
+async function generateSolanaWallet(){
+ const kp=await crypto.subtle.generateKey({name:"Ed25519"},true,["sign","verify"]);
+ const pub=new Uint8Array(await crypto.subtle.exportKey("raw",kp.publicKey));
+ const pkcs8=new Uint8Array(await crypto.subtle.exportKey("pkcs8",kp.privateKey));
+ const seed=pkcs8.slice(-32);
+ const secret=new Uint8Array(64); secret.set(seed); secret.set(pub,32);
+ return {pub,secret};
+}
+readyWallet();
+$("gen").onclick=async()=>{
+ $("gen").disabled=true; $("status").textContent="در حال ساخت کیف پول روی همین گوشی…";
+ try{
+   const w=await generateSolanaWallet();
+   $("pub").textContent=b58(w.pub);
+   $("secret").value=JSON.stringify(Array.from(w.secret));
+   $("out").classList.remove("hidden");
+   $("status").textContent="کیف پول با موفقیت ساخته شد.";
+ }catch(e){
+   $("status").textContent="ساخت کیف پول در این مرورگر پشتیبانی نمی‌شود. Chrome/Firefox را به‌روز کن.";
+ }finally{$("gen").disabled=false;}
+};
+$("copyPub").onclick=async()=>{try{await navigator.clipboard.writeText($("pub").textContent);alert("آدرس کپی شد.");}catch(e){alert("کپی خودکار نشد؛ آدرس را دستی کپی کن.");}};
+$("copySecret").onclick=async()=>{try{await navigator.clipboard.writeText($("secret").value);alert("Secret کپی شد؛ فقط در GitHub Actions Secret قرار بده.");}catch(e){alert("کپی خودکار نشد؛ Secret را فقط داخل GitHub Actions Secret وارد کن.");}};
+</script>
 <script>
 const $=id=>document.getElementById(id);
 function readyWallet(){ $("gen").disabled=false; $("status").textContent="آماده است."; }
