@@ -48,6 +48,15 @@ a{color:#72b7ff;text-decoration:none}
 <div id="copyMsg" class="small" style="margin-top:8px"></div>
 </section>
 </div>
+<section id="manualCard" class="card" style="margin-top:14px;border-color:#8a6d1d;display:none">
+<div class="label">⚠️ نیاز به اقدام شما</div>
+<div id="manualTitle" class="value" style="font-size:18px">یک مرحله دستی لازم است</div>
+<div id="manualBody" class="small" style="margin-top:8px;line-height:1.9"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<a id="manualMakeFun" href="https://make.fun/" target="_blank" rel="noopener"><button>🌐 باز کردن Make.fun</button></a>
+<button onclick="copyPayout()">📋 کپی آدرس مقصد</button>
+</div>
+</section>
 <section class="card" style="margin-top:14px">
 <div class="label">برداشت از کیف پول Agent</div>
 <div class="small">این صفحه آدرس مقصد را نگه می‌دارد و درخواست برداشت را آماده می‌کند؛ کلید خصوصی یا Seed در مرورگر ذخیره نمی‌شود و انتقال بدون امضای امن انجام نمی‌شود.</div>
@@ -108,7 +117,22 @@ async function wallet(){
   const t=await rpc("getTokenAccountsByOwner",[CFG.wallet,{mint:CFG.usdcMint},{encoding:"jsonParsed",commitment:"finalized"}]);
   let total=0;for(const x of t.value||[])total+=Number(x.account.data.parsed.info.tokenAmount.uiAmountString||0);
   $("usdc").textContent=total.toFixed(2)+" USDC";$("wallet").textContent=CFG.wallet;$("payout").textContent=CFG.payout;$("explorer").href="https://solscan.io/account/"+CFG.wallet;
+  const sol=Number(b.value)/1e9;
+  const needsManual=sol>0 || total>0;
+  if(needsManual){
+    $("manualCard").style.display="block";
+    $("manualTitle").textContent="موجودی قابل برداشت است — تأیید شما لازم است";
+    $("manualBody").innerHTML="۱) روی «باز کردن Make.fun» بزن. <br>۲) وارد حساب خودت شو و بخش Rewards/Claims را باز کن. <br>۳) اگر جایزه هنوز Claim نشده، Claim را انجام بده و تراکنش را خودت امضا کن. <br>۴) اگر وجه داخل کیف پول Agent است، انتقال SOL/USDC به آدرس مقصد زیر باید با کیف پول/کلید معتبر و با تأیید خودت انجام شود. <br>۵) آدرس مقصد: <b>"+CFG.payout+"</b><br><br>من کلید خصوصی را در سایت یا مرورگر نگه نمی‌دارم و بدون امضای تو انتقال را انجام نمی‌دهم.";
+    notifyManual();
+  }
  }catch(e){$("sol").textContent="خطا";$("usdc").textContent="خطا";$("wallet").textContent=e.message}
+}
+let manualNotified=false;
+function notifyManual(){
+ if(manualNotified || !("Notification" in window)) return;
+ manualNotified=true;
+ if(Notification.permission==="granted") new Notification("Make.fun Agent: نیاز به اقدام شما",{body:"موجودی/برداشت نیاز به تأیید دستی دارد. داشبورد را باز کن."});
+ else if(Notification.permission!=="denied") Notification.requestPermission().then(p=>{if(p==="granted") new Notification("Make.fun Agent: نیاز به اقدام شما",{body:"موجودی/برداشت نیاز به تأیید دستی دارد."})});
 }
 async function runs(){
  try{
@@ -118,6 +142,12 @@ async function runs(){
   const jobs=await gh("/actions/runs/"+r.id+"/jobs?per_page=20"),job=jobs.jobs[0];if(!job){$("current").textContent="هنوز Job ساخته نشده";return}
   const steps=job.steps||[],active=steps.find(s=>s.status==="in_progress");
   $("current").textContent=active?active.name:(job.conclusion?("اجرای Job تمام شد: "+label(job.conclusion)):"در حال آماده‌سازی…");
+  if(job.conclusion && job.conclusion!=="success"){
+    $("manualCard").style.display="block";
+    $("manualTitle").textContent="اجرای Agent متوقف/ناموفق شده است";
+    $("manualBody").innerHTML="۱) بخش «آخرین اجرا» را باز کن. <br>۲) روی GitHub Actions بزن. <br>۳) اجرای قرمز/لغوشده را باز کن و مرحله‌ای که خطا داده را ببین. <br>۴) اگر مرحله Claim یا امضای تراکنش خواست، آن مرحله باید توسط خودت تأیید شود. <br>۵) اگر فقط خطای فنی بود، لازم نیست چیزی را امضا کنی؛ اجرای بعدی را بررسی می‌کنیم.";
+    notifyManual();
+  }
   $("steps").innerHTML=steps.map(s=>'<div class="step"><span>'+s.name+'</span><b class="'+cls(s.status==="completed"?s.conclusion:s.status)+'">'+label(s.status==="completed"?s.conclusion:s.status)+'</b></div>').join("");
   const done=steps.filter(s=>s.status==="completed").length;$("fill").style.width=Math.round(done/Math.max(steps.length,1)*100)+"%";
  }catch(e){$("status").textContent="عدم دسترسی به وضعیت";$("status").className="value bad";$("current").textContent=e.message}
