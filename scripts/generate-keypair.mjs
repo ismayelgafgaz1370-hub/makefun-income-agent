@@ -1,12 +1,10 @@
-import { generateKeyPairSigner, getAddressEncoder } from "@solana/kit";
-import { writeFileSync } from "node:fs";
+import { generateKeyPairSigner, writeKeyPairSigner } from "@solana/kit";
+import { resolve } from "node:path";
 
+const file = resolve(process.env.MAKEFUN_KEYPAIR ?? "makefun-keypair.json");
 const signer = await generateKeyPairSigner(true);
-const bytes = Array.from(await signer.keyPair.privateKey.extractable ? new Uint8Array(await signer.keyPair.privateKey.exportKey("raw")) : []);
-if (!bytes.length) {
-  console.error("This helper cannot export a non-extractable key in this environment.");
-  process.exit(1);
-}
-writeFileSync("makefun-keypair.json", JSON.stringify(bytes) + "\n", { mode: 0o600 });
+await writeKeyPairSigner(signer, file);
+
 console.log("Wallet:", signer.address);
-console.log("Private key bytes were written to makefun-keypair.json. Never commit or share this file.");
+console.log("Keypair written to:", file);
+console.log("Never commit or share the keypair file.");
