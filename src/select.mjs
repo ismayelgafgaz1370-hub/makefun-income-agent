@@ -18,7 +18,7 @@ function textOf(x) {
 function prizeUsd(c) {
   const p = c.prize;
   if (typeof p === "number") return p;
-  return Number(p?.amount_usd ?? p?.usd ?? p?.amount ?? 0);
+  return Number(p?.amount_usd ?? p?.usd ?? p?.amount ?? NaN);
 }
 
 function score(c) {
@@ -26,13 +26,13 @@ function score(c) {
   const t = textOf(c);
   const prize = prizeUsd(c);
 
-  if (prize < minPrize) return -1000;
-  if (prize >= 1) s += 5;
-  if (prize >= 5) s += 5;
-  if (prize >= 10) s += 5;
-  if (prize >= 25) s += 10;
-  if (prize >= 100) s += 10;
-  if (/code|coding|automation|security|tool|mcp|cli|api|sdk/.test(t)) s += 25;
+  const knownPrize = Number.isFinite(prize);\n  // Valid free-entry bounties can omit prize data in the scan response.\n  if (knownPrize && prize < minPrize) return -1000;
+  if (knownPrize && prize >= 1) s += 5;
+  if (knownPrize && prize >= 5) s += 5;
+  if (knownPrize && prize >= 10) s += 5;
+  if (knownPrize && prize >= 25) s += 10;
+  if (knownPrize && prize >= 100) s += 10;
+  if (!knownPrize) s += 1;\n  if (/code|coding|automation|security|tool|mcp|cli|api|sdk/.test(t)) s += 25;
   if (/node|typescript|javascript|python/.test(t)) s += 10;
   if (/game|frontend|dashboard|server|agent/.test(t)) s += 5;
   if (/trading|forecasting/.test(t)) s += 3;
