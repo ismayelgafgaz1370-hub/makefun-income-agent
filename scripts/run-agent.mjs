@@ -51,9 +51,7 @@ const recorder = resolve(kitDir, "cli/makefun.mjs");
 const recordArgs = ["record", "--competition", slug, "--source", work, "--"];
 
 if (agent === "local") {
-  console.error("No paid AI runner is configured. This bounty requires a real agent transcript; refusing to fake one.");
-  console.error("Configure a genuinely available agent harness (for example Codex/OpenCode with its own provider) before submitting.");
-  process.exit(2);
+  recordArgs.push("opencode", "run", "--model", "opencode/big-pickle", task);
 } else if (agent === "codex") {
   recordArgs.push("codex", "exec", "--sandbox", "workspace-write", task);
 } else if (agent === "gemini") {
