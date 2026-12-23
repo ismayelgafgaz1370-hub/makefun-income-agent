@@ -27,6 +27,10 @@ try {
       env: process.env
     });
 
+    if (build.status === 2) {
+      results.push({ slug: chosen.slug, status: "skipped_no_free_agent", exitCode: build.status });
+      continue;
+    }
     if (build.status !== 0) {
       failed++;
       results.push({ slug: chosen.slug, status: "build_failed", exitCode: build.status });
@@ -61,4 +65,4 @@ writeFileSync("all-submissions.json", JSON.stringify({
 
 console.log(JSON.stringify({ totalEligible: ranked.length, completed, failed }, null, 2));
 
-if (completed === 0 && ranked.length > 0) process.exitCode = 1;
+if (completed === 0 && failed > 0 && ranked.length > 0) process.exitCode = 1;
