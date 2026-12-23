@@ -25,7 +25,11 @@ function score(c) {
   const t = textOf(c);
   const prize = prizeUsd(c);
 
-  if (prize >= minPrize) s += 20;
+  if (prize < minPrize) return -1000;
+  if (prize >= 1) s += 5;
+  if (prize >= 5) s += 5;
+  if (prize >= 10) s += 5;
+  if (prize >= 25) s += 10;
   if (prize >= 100) s += 10;
   if (/code|coding|automation|security|tool|mcp|cli|api|sdk/.test(t)) s += 25;
   if (/node|typescript|javascript|python/.test(t)) s += 10;
