@@ -57,7 +57,8 @@ jobs:
           echo "MAKEFUN_API_KEY=$API_KEY" >> "$GITHUB_ENV"
       - name: Scan Make.fun paid work
         env:
-          MIN_PRIZE_USD: "100"
+          MIN_PRIZE_USD: "1"
+          TARGET_BOUNTY_SLUG: "u-luna-dev-empty-mug-3-pm-one-text-160-characters-0d011255"
           PAYOUT_WALLET: "A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg"
         run: |
           npm run scan --silent > scan.json
