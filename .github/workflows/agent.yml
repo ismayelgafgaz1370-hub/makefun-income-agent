@@ -73,9 +73,14 @@ jobs:
           GIT_USER_EMAIL: 363692475+ismayelgafgaz1370-hub@users.noreply.github.com
           GEMINI_CLI_TRUST_WORKSPACE: "true"
         run: |
+          MOLT=$(node -e 'const x=require("./moltjobs.json"); process.stdout.write(String(x.fundedEligible||0))')
+          if [ "$MOLT" != "0" ]; then
+            echo "Funded MoltJobs work found ($MOLT). MoltJobs is prioritized; Make.fun bounty execution is skipped."
+            exit 0
+          fi
           HAS=$(node -e 'const x=require("./selected.json"); process.stdout.write(x.chosen ? "true" : "false")')
           if [ "$HAS" != "true" ]; then
-            echo "No eligible bounty selected."
+            echo "No funded MoltJobs work and no eligible Make.fun bounty."
             exit 0
           fi
           npm install -g opencode-ai --no-audit --no-fund
