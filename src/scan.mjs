@@ -33,7 +33,8 @@ for (const item of all) {
   try {
     const detail = await get(`/api/competitions/${encodeURIComponent(slug)}?submissions=summary`);
 
-    if (detail.acceptingSubmissions === false || item.acceptingSubmissions === false) {
+    const isManualTarget = process.env.TARGET_BOUNTY_SLUG === slug;
+    if ((detail.acceptingSubmissions === false || item.acceptingSubmissions === false) && !isManualTarget) {
       reject("not_accepting_submissions");
       continue;
     }
