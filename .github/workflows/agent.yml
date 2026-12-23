@@ -5,6 +5,8 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
 
 jobs:
   scan-build-submit:
@@ -47,7 +49,8 @@ jobs:
 
       - name: Scan and select
         env:
-          MIN_PRIZE_USD: "25"
+          MIN_PRIZE_USD: "10"
+          PAYOUT_WALLET: "A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg"
         run: |
           npm run scan --silent > scan.json
           npm run select --silent > selected.json
@@ -70,6 +73,13 @@ jobs:
           node scripts/run-agent.mjs
           node scripts/submit.mjs
 
+      - name: Record payout destination
+        if: always()
+        env:
+          PAYOUT_WALLET: "A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg"
+        run: |
+          printf '{"payout_wallet":"%s","note":"Destination recorded for tracking/preparation only; no automatic transfer is performed."}\n' "$PAYOUT_WALLET" > payout-destination.json
+
       - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -79,5 +89,6 @@ jobs:
             scan.json
             selected.json
             selected-commit.txt
+            payout-destination.json
             work/**/README.md
           if-no-files-found: ignore
