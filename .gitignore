@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.key
+*.pem
+makefun-keypair.json
+makefun-credentials.json
+credentials/
+runs/
+work/
+artifacts/
+*.tar.gz
+*.bundle
