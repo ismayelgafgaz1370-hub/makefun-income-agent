@@ -62,12 +62,15 @@ const target = targetSlug
   : null;
 
 if (target) {
+  // When a target bounty is explicitly configured, it is the only bounty
+  // this agent is allowed to select.
   target.score += 100000;
-  ranked.sort((a, b) => b.score - a.score);
 }
 
+const chosen = target ?? null;
+
 console.log(JSON.stringify({
-  chosen: ranked[0] ?? null,
+  chosen,
   totalEligible: ranked.length,
   targetMatched: Boolean(target),
   targetSlug,
