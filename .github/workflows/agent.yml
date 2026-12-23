@@ -35,7 +35,6 @@ jobs:
         run: |
           if [ -z "$MAKEFUN_KEYPAIR_JSON" ]; then
             echo "MAKEFUN_KEYPAIR_JSON is not configured."
-            echo "No temporary wallet will be generated. Configure the persistent wallet secret before funding the Agent."
             exit 1
           fi
           printf '%s' "$MAKEFUN_KEYPAIR_JSON" > makefun-keypair.json
@@ -45,6 +44,7 @@ jobs:
         env:
           MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
           MAKEFUN_CREDENTIALS: ${{ runner.temp }}/makefun/credentials
+          MAKEFUN_API_KEY: ${{ secrets.MAKEFUN_API_KEY }}
         run: |
           mkdir -p "$RUNNER_TEMP/makefun"
           node src/auth.mjs
@@ -56,11 +56,12 @@ jobs:
       - name: Scan and select
         env:
           MIN_PRIZE_USD: "1"
+          TARGET_BOUNTY_SLUG: "u-bryanphan-solana-1h-bar-paper-8d67937f"
           PAYOUT_WALLET: "A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg"
         run: |
           npm run scan --silent > scan.json
           npm run select --silent > selected.json
-          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("scan.json","utf8")); const r=x.rejected||{}; fs.writeFileSync("dashboard/scan-status.json", JSON.stringify({scanned:Number(x.scanned||0),eligible:Number(x.eligibleWindow||0),entry_fee_due:Number(r.entry_fee_due||0),not_accepting_submissions:Number(r.not_accepting_submissions||0),manual_identity_or_physical:Number(r.manual_identity_or_physical||0),mandatory_social_or_referral:Number(r.mandatory_social_or_referral||0),quota_closed:Number(r.quota_closed||0),generatedAt:x.generatedAt||new Date().toISOString()},null,2)+"\\n")'
+          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("scan.json","utf8")); const r=x.rejected||{}; fs.writeFileSync("dashboard/scan-status.json", JSON.stringify({scanned:Number(x.scanned||0),eligible:Number(x.eligibleWindow||0),entry_fee_due:Number(r.entry_fee_due||0),not_accepting_submissions:Number(r.not_accepting_submissions||0),manual_identity_or_physical:Number(r.manual_identity_or_physical||0),mandatory_social_or_referral:Number(r.mandatory_social_or_referral||0),quota_closed:Number(r.quota_closed||0),generatedAt:x.generatedAt||new Date().toISOString()},null,2)+"\n")'
           cat selected.json
       - name: Build and submit
         env:
@@ -130,6 +131,7 @@ jobs:
             echo "Wallet status unchanged."
           else
             git commit -m "chore: update wallet status"
+            git pull --rebase origin main
             git push
           fi
       - name: Upload diagnostics
