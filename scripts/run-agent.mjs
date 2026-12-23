@@ -47,20 +47,23 @@ Hard rules:
 Finish by reporting files changed, tests run, commit SHA, and any blocker.`;
 
 const agent = process.env.AGENT_HARNESS ?? "local";
-const recorder = resolve(kitDir, "cli/makefun.mjs");
-const recordArgs = ["record", "--competition", slug, "--source", work, "--"];
+// Source-bundle bounties expect the transcript to be uploaded after the agent
+// session, not a live makefun record. Run the agent directly, then the kit's
+// bundle command collects the session transcript from the harness.
+const cli = resolve(kitDir, "cli/makefun.mjs");
 
-if (agent === "local") {
-  recordArgs.push("opencode", "run", "--model", "opencode/big-pickle", task);
+if (agent === "local" || agent === "opencode") {
+  run("opencode", ["run", "--model", "opencode/big-pickle", task], { cwd: work, env: process.env });
 } else if (agent === "codex") {
-  recordArgs.push("codex", "exec", "--sandbox", "workspace-write", task);
+  run("codex", ["exec", "--sandbox", "workspace-write", task], { cwd: work, env: process.env });
 } else if (agent === "gemini") {
-  recordArgs.push("gemini", "-p", task, "--approval-mode", "yolo", "--skip-trust");
+  run("gemini", ["-p", task, "--approval-mode", "yolo", "--skip-trust"], { cwd: work, env: process.env });
 } else {
-  recordArgs.push("claude", "-p", task, "--permission-mode", "acceptEdits");
+  run("claude", ["-p", task, "--permission-mode", "acceptEdits"], { cwd: work, env: process.env });
 }
 
-run("node", [recorder, ...recordArgs], { cwd: kitDir, env: process.env });
+const bundle = resolve(kitDir, "transcripts.tar.gz");
+run("node", [cli, "bundle", "--repo", work, "--out", bundle], { cwd: kitDir, env: process.env });
 
 const sha = execFileSync("git", ["-C", work, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 writeFileSync("selected-commit.txt", sha + "\n");
