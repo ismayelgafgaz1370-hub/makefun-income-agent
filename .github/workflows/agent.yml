@@ -4,9 +4,14 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "dashboard/wallet-status.json"
   workflow_dispatch:
   schedule:
     - cron: "*/10 * * * *"
+
+permissions:
+  contents: write
 
 concurrency:
   group: makefun-income-agent
@@ -77,6 +82,76 @@ jobs:
           PAYOUT_WALLET: "A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg"
         run: |
           printf '{"payout_wallet":"%s","note":"Destination recorded for tracking/preparation only; no automatic transfer is performed."}\n' "$PAYOUT_WALLET" > payout-destination.json
+      - name: Publish wallet status
+        if: always()
+        env:
+          MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const { Keypair } = require("@solana/web3.js");
+          const endpoints = [
+            "https://api.mainnet-beta.solana.com",
+            "https://solana-rpc.publicnode.com",
+            "https://rpc.ankr.com/solana"
+          ];
+          const mint = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+          const raw = JSON.parse(fs.readFileSync(process.env.MAKEFUN_KEYPAIR));
+          const bytes = Array.isArray(raw) ? Uint8Array.from(raw) : Uint8Array.from(raw.secretKey || raw);
+          const wallet = Keypair.fromSecretKey(bytes).publicKey.toBase58();
+          async function call(endpoint, method, params) {
+            const r = await fetch(endpoint, {
+              method: "POST",
+              headers: {"content-type":"application/json"},
+              body: JSON.stringify({jsonrpc:"2.0",id:1,method,params})
+            });
+            if (!r.ok) throw new Error("RPC HTTP "+r.status);
+            const j = await r.json();
+            if (j.error) throw new Error(j.error.message);
+            return j.result;
+          }
+          let lastError = null;
+          let sol = null;
+          let usdc = null;
+          let rpc = null;
+          for (const endpoint of endpoints) {
+            try {
+              const b = await call(endpoint, "getBalance", [wallet, {commitment:"finalized"}]);
+              const t = await call(endpoint, "getTokenAccountsByOwner", [
+                wallet,
+                {mint},
+                {encoding:"jsonParsed", commitment:"finalized"}
+              ]);
+              sol = Number(b.value || 0) / 1e9;
+              usdc = (t.value || []).reduce((sum, x) =>
+                sum + Number(x.account.data.parsed.info.tokenAmount.uiAmountString || 0), 0);
+              rpc = endpoint;
+              break;
+            } catch (e) {
+              lastError = e;
+            }
+          }
+          const out = {
+            wallet,
+            sol,
+            usdc,
+            rpc,
+            updated_at: new Date().toISOString(),
+            error: sol === null ? (lastError?.message || "RPC unavailable") : null
+          };
+          fs.mkdirSync("dashboard", {recursive:true});
+          fs.writeFileSync("dashboard/wallet-status.json", JSON.stringify(out, null, 2)+"\n");
+          NODE
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dashboard/wallet-status.json
+          if git diff --cached --quiet; then
+            echo "Wallet status unchanged."
+          else
+            git commit -m "chore: update wallet status"
+            git push
+          fi
+
       - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@v4
