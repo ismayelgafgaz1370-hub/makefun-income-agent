@@ -15,7 +15,7 @@ textarea{width:100%;box-sizing:border-box;background:#0d1117;color:#e6edf3;borde
 <div class="card">
 <p><b>مهم:</b> ساخت کیف پول داخل همین مرورگر انجام می‌شود و کلید به این صفحه ارسال نمی‌شود.</p>
 <p class="warn">کلید خصوصی/JSON را برای هیچ‌کس، از جمله ChatGPT، ارسال نکن.</p>
-<button id="gen">ساخت کیف پول جدید</button>
+<button id="gen" disabled>ساخت کیف پول جدید</button><div id="status" class="warn">در حال آماده‌سازی موتور کیف پول…</div>
 </div>
 <div id="out" class="hidden">
 <div class="card"><h3>آدرس عمومی Agent</h3><div id="pub" class="addr"></div><br><button id="copyPub">کپی آدرس</button></div>
@@ -23,9 +23,17 @@ textarea{width:100%;box-sizing:border-box;background:#0d1117;color:#e6edf3;borde
 <p class="warn">این مقدار را فقط داخل GitHub Actions Secret با نام MAKEFUN_KEYPAIR_JSON قرار بده. آن را در مخزن، Issue یا چت قرار نده.</p></div>
 <div class="card"><p><b>بعد از ذخیره Secret:</b> آدرس عمومی بالا همان آدرس Agent است. فعلاً قبل از تأیید Secret هیچ SOLی واریز نکن.</p></div>
 </div>
-<script src="https://unpkg.com/@solana/web3.js@1.98.4/lib/index.iife.min.js"></script>
+<script src="https://unpkg.com/@solana/web3.js@1.98.4/lib/index.iife.min.js" onload="readyWallet()" onerror="fallbackWallet()"></script>
 <script>
 const $=id=>document.getElementById(id);
+function readyWallet(){ $("gen").disabled=false; $("status").textContent="آماده است."; }
+function fallbackWallet(){
+  const s=document.createElement("script");
+  s.src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.98.4/lib/index.iife.min.js";
+  s.onload=readyWallet;
+  s.onerror=()=>$("status").textContent="کتابخانه Solana بارگذاری نشد؛ اینترنت را بررسی و صفحه را دوباره باز کن.";
+  document.head.appendChild(s);
+}
 $("gen").onclick=()=>{
  const kp=solanaWeb3.Keypair.generate();
  $("pub").textContent=kp.publicKey.toBase58();
