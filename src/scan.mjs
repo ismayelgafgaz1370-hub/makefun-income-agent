@@ -22,7 +22,6 @@ for (let page = 0; page < 20; page++) {
   if (!cursor) break;
 }
 
-const now = Date.now();
 const candidates = [];
 for (const item of all) {
   const slug = item.slug;
@@ -30,9 +29,27 @@ for (const item of all) {
   try {
     const detail = await get(`/api/competitions/${encodeURIComponent(slug)}?submissions=summary`);
     if (!detail.acceptingSubmissions) continue;
+
     const quota = await get(`/api/competitions/${encodeURIComponent(slug)}/quota`);
-    const entryFeeDue = quota?.entry_fee?.due === true;
-    if (entryFeeDue || quota?.can_submit === false) continue;
+    if (quota?.entry_fee?.due === true || quota?.can_submit === false) continue;
+
+    const req = await get(`/api/competitions/${encodeURIComponent(slug)}/requirements`);
+    const hts = req?.how_to_submit ?? {};
+    const reqText = JSON.stringify(req).toLowerCase();
+    const toolName = hts?.requires_tool?.name ?? null;
+
+    const manualSignals = [
+      "act_claim", "platform.*x", "platform.*tiktok", "platform.*youtube",
+      "platform.*reddit", "roblox studio", "government id", "passport",
+      "phone call", "in-person"
+    ];
+    const manual = manualSignals.some(pattern => new RegExp(pattern, "i").test(reqText));
+    const unsupportedTool = toolName && !/claude|codex|gemini|qwen|opencode|copilot|pi|openhands/i.test(toolName);
+    const referralGuide = req?.harness?.entry === "guide" || req?.bundle?.harness?.entry === "guide";
+    const sourceBundleAllowed = hts?.source_bundle != null;
+
+    if (manual || unsupportedTool || referralGuide || !sourceBundleAllowed || hts?.act_claim) continue;
+
     candidates.push({
       slug,
       title: item.title ?? detail.title ?? slug,
@@ -40,12 +57,24 @@ for (const item of all) {
       prize: item.prize ?? detail.prize ?? null,
       deadline: item.deadline ?? detail.deadline ?? detail.deadlines?.entries_close ?? null,
       acceptingSubmissions: true,
-      quota
+      sourceBundleAllowed: true,
+      quota,
+      requirements: {
+        sourceBundle: hts.source_bundle,
+        strictTranscripts: Boolean(hts.strict_transcripts),
+        requiresTool: toolName,
+        resolution: detail.resolution?.method ?? null,
+        buildMeter: detail.bundle?.build_meter ?? null
+      }
     });
   } catch {
-    // A single malformed/closed bounty must not stop the board scan.
+    // One bad/closed competition must never stop the full board scan.
   }
 }
 
-const output = { scanned: all.length, eligibleWindow: candidates.length, generatedAt: new Date().toISOString(), candidates };
-console.log(JSON.stringify(output, null, 2));
+console.log(JSON.stringify({
+  scanned: all.length,
+  eligibleWindow: candidates.length,
+  generatedAt: new Date().toISOString(),
+  candidates
+}, null, 2));
