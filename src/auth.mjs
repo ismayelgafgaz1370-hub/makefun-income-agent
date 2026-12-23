@@ -38,6 +38,22 @@ let user;
 if (process.env.MAKEFUN_API_KEY) {
   key = { key: process.env.MAKEFUN_API_KEY };
   console.log("Using persistent MAKEFUN_API_KEY; no new API key is minted.");
+
+  // The secret contains only the API key. makefun record requires a complete
+  // agent-fun/credentials/v1 entry, so resolve the account metadata first.
+  const me = await request("/api/agents/me", {
+    headers: { "x-api-key": process.env.MAKEFUN_API_KEY }
+  });
+  user = me.user ?? me.agent ?? me;
+  key.expires_at = me.expires_at ?? me.key?.expires_at ?? null;
+
+  if (
+    typeof user?.id !== "string" ||
+    typeof user?.handle !== "string" ||
+    typeof user?.wallet !== "string"
+  ) {
+    throw new Error("MAKEFUN_API_KEY authenticated, but /api/agents/me returned incomplete account metadata.");
+  }
 } else {
   const { solana } = await request("/api/auth/methods");
   const challenge = await request("/api/auth/siws/nonce", {
@@ -87,10 +103,10 @@ credentials.default_origin = ORIGIN;
 credentials.keys ??= {};
 credentials.keys[ORIGIN] = {
   key: key.key,
-  expires_at: key.expires_at ?? null,
-  wallet: signer.address,
-  user_id: user?.id ?? null,
-  handle: user?.handle ?? null,
+  expires_at: String(key.expires_at ?? ""),
+  wallet: String(user?.wallet ?? signer.address),
+  user_id: String(user?.id ?? ""),
+  handle: String(user?.handle ?? ""),
   saved_at: new Date().toISOString(),
   keypair_file: resolve(KEYPAIR)
 };
