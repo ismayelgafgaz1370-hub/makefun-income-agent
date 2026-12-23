@@ -51,15 +51,16 @@ jobs:
           printf 'MAKEFUN_CREDENTIALS=%s\n' "$MAKEFUN_CREDENTIALS" >> "$GITHUB_ENV"
           printf 'MAKEFUN_KEYPAIR=%s\n' "$MAKEFUN_KEYPAIR" >> "$GITHUB_ENV"
           API_KEY=$(node -e 'const fs=require("fs"); const c=JSON.parse(fs.readFileSync(process.env.MAKEFUN_CREDENTIALS, "utf8")); process.stdout.write(c.keys["https://make.fun"].key)')
-          printf 'MAKEFUN_API_KEY=%s\n' "$API_KEY" >> "$GITHUB_ENV"
+          echo "::add-mask::$API_KEY"
+printf 'MAKEFUN_API_KEY=%s\n' "$API_KEY" >> "$GITHUB_ENV"
 
       - name: Scan and rank eligible free bounties
         id: choose
         env:
           MIN_PRIZE_USD: "25"
         run: |
-          npm run scan > scan.json
-          npm run select > selected.json
+          npm run scan --silent > scan.json
+          npm run select --silent > selected.json
           cat selected.json
           HAS=$(node -e 'const x=require("./selected.json"); process.stdout.write(x.chosen ? "true" : "false")')
           echo "has_candidate=$HAS" >> "$GITHUB_OUTPUT"
