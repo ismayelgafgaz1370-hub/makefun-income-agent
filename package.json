@@ -1,0 +1,16 @@
+{
+  "name": "makefun-income-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.21.0 <23" },
+  "scripts": {
+    "scan": "node src/scan.mjs",
+    "auth": "node src/auth.mjs",
+    "select": "node src/select.mjs",
+    "health": "node src/health.mjs"
+  },
+  "dependencies": {
+    "@solana/kit": "8.5.0"
+  }
+}
