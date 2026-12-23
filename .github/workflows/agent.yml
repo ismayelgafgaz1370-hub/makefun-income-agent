@@ -64,7 +64,6 @@ jobs:
           node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("scan.json","utf8")); const r=x.rejected||{}; fs.writeFileSync("dashboard/scan-status.json", JSON.stringify({scanned:Number(x.scanned||0),eligible:Number(x.eligibleWindow||0),entry_fee_due:Number(r.entry_fee_due||0),not_accepting_submissions:Number(r.not_accepting_submissions||0),manual_identity_or_physical:Number(r.manual_identity_or_physical||0),mandatory_social_or_referral:Number(r.mandatory_social_or_referral||0),quota_closed:Number(r.quota_closed||0),generatedAt:x.generatedAt||new Date().toISOString()},null,2)+"\n")'
           cat selected.json
       - name: Scan MoltJobs funded work
-        if: ${{ secrets.MOLTJOBS_API_KEY != '' }}
         env:
           MOLTJOBS_API_KEY: ${{ secrets.MOLTJOBS_API_KEY }}
         run: |
