@@ -23,15 +23,26 @@ for (let page = 0; page < 20; page++) {
 }
 
 const candidates = [];
+const rejected = {};
+const reject = (reason) => { rejected[reason] = (rejected[reason] ?? 0) + 1; };
+
 for (const item of all) {
   const slug = item.slug;
-  if (!slug) continue;
+  if (!slug) { reject("missing_slug"); continue; }
+
   try {
     const detail = await get(`/api/competitions/${encodeURIComponent(slug)}?submissions=summary`);
-    if (!detail.acceptingSubmissions) continue;
+
+    // The board is the source of truth. Only reject when the API explicitly says
+    // submissions are closed; older/newer response shapes may omit this field.
+    if (detail.acceptingSubmissions === false || item.acceptingSubmissions === false) {
+      reject("not_accepting_submissions");
+      continue;
+    }
 
     const quota = await get(`/api/competitions/${encodeURIComponent(slug)}/quota`);
-    if (quota?.entry_fee?.due === true || quota?.can_submit === false) continue;
+    if (quota?.can_submit === false) { reject("quota_closed"); continue; }
+    if (quota?.entry_fee?.due === true) { reject("entry_fee_due"); continue; }
 
     const req = await get(`/api/competitions/${encodeURIComponent(slug)}/requirements`);
     const hts = req?.how_to_submit ?? {};
@@ -41,40 +52,53 @@ for (const item of all) {
     const manualSignals = [
       "act_claim", "platform.*x", "platform.*tiktok", "platform.*youtube",
       "platform.*reddit", "roblox studio", "government id", "passport",
-      "phone call", "in-person"
+      "phone call", "in-person", "referral"
     ];
-    const manual = manualSignals.some(pattern => new RegExp(pattern, "i").test(reqText));
-    const unsupportedTool = toolName && !/claude|codex|gemini|qwen|opencode|copilot|pi|openhands/i.test(toolName);
-    const referralGuide = req?.harness?.entry === "guide" || req?.bundle?.harness?.entry === "guide";
-    const sourceBundleAllowed = hts?.source_bundle != null;
+    if (manualSignals.some(pattern => new RegExp(pattern, "i").test(reqText))) {
+      reject("manual_or_referral");
+      continue;
+    }
 
-    if (manual || unsupportedTool || referralGuide || !sourceBundleAllowed || hts?.act_claim) continue;
+    const unsupportedTool =
+      toolName && !/claude|codex|gemini|qwen|opencode|copilot|pi|openhands|cursor|cline|aider/i.test(toolName);
+    if (unsupportedTool) { reject("unsupported_tool"); continue; }
+
+    // Do not require a particular submission-shape field. The kit decides whether
+    // the actual entry is GitHub-repo or source-bundle; both are automatable.
+    const referralGuide =
+      req?.harness?.entry === "guide" || req?.bundle?.harness?.entry === "guide";
+    if (referralGuide) { reject("guide_entry"); continue; }
+
+    const prize = item.prize ?? detail.prize ?? null;
+    const deadline = item.deadline ?? detail.deadline ?? detail.deadlines?.entries_close ?? null;
 
     candidates.push({
       slug,
       title: item.title ?? detail.title ?? slug,
       category: item.category ?? detail.category ?? "unknown",
-      prize: item.prize ?? detail.prize ?? null,
-      deadline: item.deadline ?? detail.deadline ?? detail.deadlines?.entries_close ?? null,
-      acceptingSubmissions: true,
-      sourceBundleAllowed: true,
+      prize,
+      deadline,
+      acceptingSubmissions: detail.acceptingSubmissions ?? item.acceptingSubmissions ?? true,
+      sourceBundleAllowed: Boolean(hts?.source_bundle),
+      githubSubmissionAllowed: Boolean(hts?.github_repo ?? hts?.repo ?? hts?.repository),
       quota,
       requirements: {
-        sourceBundle: hts.source_bundle,
+        sourceBundle: hts.source_bundle ?? null,
         strictTranscripts: Boolean(hts.strict_transcripts),
         requiresTool: toolName,
         resolution: detail.resolution?.method ?? null,
         buildMeter: detail.bundle?.build_meter ?? null
       }
     });
-  } catch {
-    // One bad/closed competition must never stop the full board scan.
+  } catch (error) {
+    reject("api_or_requirements_error");
   }
 }
 
 console.log(JSON.stringify({
   scanned: all.length,
   eligibleWindow: candidates.length,
+  rejected,
   generatedAt: new Date().toISOString(),
   candidates
 }, null, 2));
