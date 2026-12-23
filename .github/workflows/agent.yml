@@ -121,7 +121,7 @@ jobs:
             "https://solana-rpc.publicnode.com",
             "https://rpc.ankr.com/solana"
           ];
-          const mint = "EPjFWdd5AufTSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+          const mint = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
           const raw = JSON.parse(fs.readFileSync(process.env.MAKEFUN_KEYPAIR));
           const bytes = Array.isArray(raw) ? Uint8Array.from(raw) : Uint8Array.from(raw.secretKey || raw);
           const wallet = Keypair.fromSecretKey(bytes).publicKey.toBase58();
