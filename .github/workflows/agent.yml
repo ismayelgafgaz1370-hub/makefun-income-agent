@@ -87,7 +87,7 @@ jobs:
         env:
           MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
         run: |
-          node <<'NODE'
+          node --input-type=commonjs <<'NODE'
           const fs = require("node:fs");
           const { Keypair } = require("@solana/web3.js");
           const endpoints = [
