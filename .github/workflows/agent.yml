@@ -32,8 +32,13 @@ jobs:
         env:
           MAKEFUN_KEYPAIR_JSON: ${{ secrets.MAKEFUN_KEYPAIR_JSON }}
         run: |
-          test -n "$MAKEFUN_KEYPAIR_JSON"
-          printf '%s' "$MAKEFUN_KEYPAIR_JSON" > makefun-keypair.json
+          if [ -n "$MAKEFUN_KEYPAIR_JSON" ]; then
+            printf '%s' "$MAKEFUN_KEYPAIR_JSON" > makefun-keypair.json
+            echo "Using configured dedicated agent wallet."
+          else
+            echo "::warning::MAKEFUN_KEYPAIR_JSON is not configured; generating a temporary agent wallet for this run."
+            node scripts/generate-keypair.mjs
+          fi
           chmod 600 makefun-keypair.json
 
       - name: Sign in to make.fun
