@@ -70,49 +70,31 @@ function label(s){return ({success:"موفق",failure:"ناموفق",cancelled:"
 async function gh(path){const r=await fetch(api+path,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw Error("GitHub "+r.status);return r.json()}
 async function rpc(method,params){const r=await fetch(CFG.rpc,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});const j=await r.json();if(j.error)throw Error(j.error.message);return j.result}
 async function copyPayout(){
- try{
-  await navigator.clipboard.writeText(CFG.payout);
-  $("copyMsg").textContent="آدرس کپی شد ✓";
-  setTimeout(()=>$("copyMsg").textContent="",2000);
- }catch(e){
-  $("copyMsg").textContent="کپی خودکار ممکن نیست؛ آدرس را نگه‌دار و کپی کن.";
- }
+ try{await navigator.clipboard.writeText(CFG.payout);$("copyMsg").textContent="آدرس کپی شد ✓";setTimeout(()=>$("copyMsg").textContent="",2000)}
+ catch(e){$("copyMsg").textContent="کپی خودکار ممکن نیست؛ آدرس را نگه‌دار و کپی کن."}
 }
 async function wallet(){
  try{
   const b=await rpc("getBalance",[CFG.wallet,{commitment:"finalized"}]);
   $("sol").textContent=(Number(b.value)/1e9).toFixed(6)+" SOL";
   const t=await rpc("getTokenAccountsByOwner",[CFG.wallet,{mint:CFG.usdcMint},{encoding:"jsonParsed",commitment:"finalized"}]);
-  let total=0; for(const x of t.value||[]){total+=Number(x.account.data.parsed.info.tokenAmount.uiAmountString||0)}
-  $("usdc").textContent=total.toFixed(2)+" USDC";
-  $("wallet").textContent=CFG.wallet;
-  $("payout").textContent=CFG.payout;
-  $("explorer").href="https://solscan.io/account/"+CFG.wallet;
+  let total=0;for(const x of t.value||[])total+=Number(x.account.data.parsed.info.tokenAmount.uiAmountString||0);
+  $("usdc").textContent=total.toFixed(2)+" USDC";$("wallet").textContent=CFG.wallet;$("payout").textContent=CFG.payout;$("explorer").href="https://solscan.io/account/"+CFG.wallet;
  }catch(e){$("sol").textContent="خطا";$("usdc").textContent="خطا";$("wallet").textContent=e.message}
 }
 async function runs(){
  try{
-  const d=await gh("/actions/runs?per_page=10");
-  const r=d.workflow_runs.find(x=>x.name==="Make.fun Income Agent")||d.workflow_runs[0];
-  if(!r)throw Error("run not found");
-  $("status").textContent=label(r.status==="completed"?r.conclusion:r.status);
-  $("status").className="value "+cls(r.status==="completed"?r.conclusion:r.status);
-  $("run").textContent="Run #"+r.run_number+" · "+r.event+" · "+new Date(r.created_at).toLocaleString("fa-IR");
-  $("actions").href=r.html_url;
-  $("meta").textContent="Commit: "+r.head_sha.slice(0,12)+" · شروع: "+new Date(r.created_at).toLocaleString("fa-IR");
-  const jobs=await gh("/actions/runs/"+r.id+"/jobs?per_page=20");
-  const job=jobs.jobs[0];
-  if(!job){$("current").textContent="هنوز Job ساخته نشده";return}
-  const steps=job.steps||[];
-  const active=steps.find(s=>s.status==="in_progress")||steps.find(s=>s.conclusion==="success"&&false);
+  const d=await gh("/actions/runs?per_page=10");const r=d.workflow_runs.find(x=>x.name==="Make.fun Income Agent")||d.workflow_runs[0];if(!r)throw Error("run not found");
+  $("status").textContent=label(r.status==="completed"?r.conclusion:r.status);$("status").className="value "+cls(r.status==="completed"?r.conclusion:r.status);
+  $("run").textContent="Run #"+r.run_number+" · "+r.event+" · "+new Date(r.created_at).toLocaleString("fa-IR");$("actions").href=r.html_url;$("meta").textContent="Commit: "+r.head_sha.slice(0,12)+" · شروع: "+new Date(r.created_at).toLocaleString("fa-IR");
+  const jobs=await gh("/actions/runs/"+r.id+"/jobs?per_page=20"),job=jobs.jobs[0];if(!job){$("current").textContent="هنوز Job ساخته نشده";return}
+  const steps=job.steps||[],active=steps.find(s=>s.status==="in_progress");
   $("current").textContent=active?active.name:(job.conclusion?("اجرای Job تمام شد: "+label(job.conclusion)):"در حال آماده‌سازی…");
   $("steps").innerHTML=steps.map(s=>'<div class="step"><span>'+s.name+'</span><b class="'+cls(s.status==="completed"?s.conclusion:s.status)+'">'+label(s.status==="completed"?s.conclusion:s.status)+'</b></div>').join("");
-  const done=steps.filter(s=>s.status==="completed").length;
-  $("fill").style.width=Math.round(done/Math.max(steps.length,1)*100)+"%";
+  const done=steps.filter(s=>s.status==="completed").length;$("fill").style.width=Math.round(done/Math.max(steps.length,1)*100)+"%";
  }catch(e){$("status").textContent="عدم دسترسی به وضعیت";$("status").className="value bad";$("current").textContent=e.message}
 }
 async function refresh(){await Promise.all([runs(),wallet()])}
-$("actions").href="https://github.com/"+CFG.repo+"/actions";
-refresh();setInterval(refresh,20000);
+$("actions").href="https://github.com/"+CFG.repo+"/actions";refresh();setInterval(refresh,20000);
 </script>
 </body></html>
