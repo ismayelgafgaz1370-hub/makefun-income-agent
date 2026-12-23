@@ -131,7 +131,7 @@ jobs:
             echo "Wallet status unchanged."
           else
             git commit -m "chore: update wallet status"
-            git pull --rebase origin main
+            git pull --rebase -X theirs origin main
             git push
           fi
       - name: Upload diagnostics
