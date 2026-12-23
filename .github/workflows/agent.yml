@@ -8,6 +8,10 @@ on:
   schedule:
     - cron: "*/10 * * * *"
 
+concurrency:
+  group: makefun-income-agent
+  cancel-in-progress: false
+
 jobs:
   scan-build-submit:
     runs-on: ubuntu-latest
