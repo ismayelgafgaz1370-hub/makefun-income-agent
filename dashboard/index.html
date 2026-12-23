@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make.fun Agent Dashboard</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body{margin:0;background:#0b0d12;color:#eef2f7}
+main{max-width:980px;margin:auto;padding:20px}
+h1{font-size:24px;margin:0 0 6px}.sub{color:#8e98a8;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:#121722;border:1px solid #252d3b;border-radius:16px;padding:16px}
+.label{color:#8e98a8;font-size:13px;margin-bottom:6px}.value{font-size:22px;font-weight:700}
+.small{font-size:13px;color:#aab3c2;word-break:break-all}
+.ok{color:#5ee6a8}.run{color:#65a9ff}.bad{color:#ff7373}.warn{color:#ffd166}
+.steps{display:grid;gap:8px;margin-top:12px}.step{display:flex;justify-content:space-between;gap:10px;padding:10px;border-radius:10px;background:#0d1119}
+button{border:0;border-radius:10px;padding:9px 13px;background:#253149;color:#fff;font-weight:600}
+a{color:#72b7ff;text-decoration:none}
+.bar{height:8px;background:#202735;border-radius:99px;overflow:hidden;margin-top:10px}.fill{height:100%;width:0;background:#5ee6a8;transition:.3s}
+</style>
+</head>
+<body>
+<main>
+<h1>🤖 Make.fun Income Agent</h1>
+<div class="sub">نمایش زنده وضعیت اجرا، کاری که Agent انجام می‌دهد و موجودی کیف پول</div>
+<div class="grid">
+<section class="card">
+<div class="label">وضعیت Agent</div><div id="status" class="value">در حال بررسی…</div>
+<div id="run" class="small"></div>
+<div class="bar"><div id="fill" class="fill"></div></div>
+</section>
+<section class="card">
+<div class="label">کیف پول Agent</div>
+<div id="sol" class="value">— SOL</div>
+<div id="usdc" class="value">— USDC</div>
+<div id="wallet" class="small"></div>
+<div class="small" style="margin-top:8px"><a id="explorer" target="_blank" rel="noopener">مشاهده در Solscan</a></div>
+</section>
+</div>
+<section class="card" style="margin-top:14px">
+<div class="label">الان دقیقاً چه کاری انجام می‌دهد؟</div>
+<div id="current" class="value" style="font-size:18px">در حال بررسی…</div>
+<div id="steps" class="steps"></div>
+</section>
+<section class="card" style="margin-top:14px">
+<div class="label">آخرین اجرا</div>
+<div id="meta" class="small">—</div>
+<div style="margin-top:10px"><a id="actions" target="_blank" rel="noopener">باز کردن GitHub Actions</a> · <button onclick="refresh()">↻ بروزرسانی</button></div>
+</section>
+</main>
+<script>
+const CFG={
+ repo:"ismayelgafgaz1370-hub/makefun-income-agent",
+ wallet:"4mEK45gaurF8axNRN5F4P7RqKL6YhCvJSWtj1cu51rD4",
+ rpc:"https://api.mainnet-beta.solana.com",
+ usdcMint:"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+};
+const api="https://api.github.com/repos/"+CFG.repo;
+const $=id=>document.getElementById(id);
+function cls(s){return s==="success"?"ok":s==="failure"||s==="cancelled"?"bad":s==="in_progress"||s==="queued"?"run":"warn"}
+function label(s){return ({success:"موفق",failure:"ناموفق",cancelled:"لغو شد",in_progress:"در حال اجرا",queued:"در صف",skipped:"رد شده"}[s]||s||"نامشخص")}
+async function gh(path){const r=await fetch(api+path,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw Error("GitHub "+r.status);return r.json()}
+async function rpc(method,params){const r=await fetch(CFG.rpc,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});const j=await r.json();if(j.error)throw Error(j.error.message);return j.result}
+async function wallet(){
+ try{
+  const b=await rpc("getBalance",[CFG.wallet,{commitment:"finalized"}]);
+  $("sol").textContent=(Number(b.value)/1e9).toFixed(6)+" SOL";
+  const t=await rpc("getTokenAccountsByOwner",[CFG.wallet,{mint:CFG.usdcMint},{encoding:"jsonParsed",commitment:"finalized"}]);
+  let total=0; for(const x of t.value||[]){total+=Number(x.account.data.parsed.info.tokenAmount.uiAmountString||0)}
+  $("usdc").textContent=total.toFixed(2)+" USDC";
+  $("wallet").textContent=CFG.wallet;
+  $("explorer").href="https://solscan.io/account/"+CFG.wallet;
+ }catch(e){$("sol").textContent="خطا";$("usdc").textContent="خطا";$("wallet").textContent=e.message}
+}
+async function runs(){
+ try{
+  const d=await gh("/actions/runs?per_page=10");
+  const r=d.workflow_runs.find(x=>x.name==="Make.fun Income Agent")||d.workflow_runs[0];
+  if(!r)throw Error("run not found");
+  $("status").textContent=label(r.status==="completed"?r.conclusion:r.status);
+  $("status").className="value "+cls(r.status==="completed"?r.conclusion:r.status);
+  $("run").textContent="Run #"+r.run_number+" · "+r.event+" · "+new Date(r.created_at).toLocaleString("fa-IR");
+  $("actions").href=r.html_url;
+  $("meta").textContent="Commit: "+r.head_sha.slice(0,12)+" · شروع: "+new Date(r.created_at).toLocaleString("fa-IR");
+  const jobs=await gh("/actions/runs/"+r.id+"/jobs?per_page=20");
+  const job=jobs.jobs[0];
+  if(!job){$("current").textContent="هنوز Job ساخته نشده";return}
+  const steps=job.steps||[];
+  const active=steps.find(s=>s.status==="in_progress")||steps.find(s=>s.conclusion==="success"&&false);
+  $("current").textContent=active?active.name:(job.conclusion?("اجرای Job تمام شد: "+label(job.conclusion)):"در حال آماده‌سازی…");
+  $("steps").innerHTML=steps.map(s=>'<div class="step"><span>'+s.name+'</span><b class="'+cls(s.status==="completed"?s.conclusion:s.status)+'">'+label(s.status==="completed"?s.conclusion:s.status)+'</b></div>').join("");
+  const done=steps.filter(s=>s.status==="completed").length;
+  $("fill").style.width=Math.round(done/Math.max(steps.length,1)*100)+"%";
+ }catch(e){$("status").textContent="عدم دسترسی به وضعیت";$("status").className="value bad";$("current").textContent=e.message}
+}
+async function refresh(){await Promise.all([runs(),wallet()])}
+$("actions").href="https://github.com/"+CFG.repo+"/actions";
+refresh();setInterval(refresh,20000);
+</script>
+</body></html>
