@@ -88,6 +88,7 @@ jobs:
           MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
         run: |
           node --input-type=commonjs <<'NODE'
+          (async () => {
           const fs = require("node:fs");
           const { Keypair } = require("@solana/web3.js");
           const endpoints = [
@@ -141,6 +142,10 @@ jobs:
           };
           fs.mkdirSync("dashboard", {recursive:true});
           fs.writeFileSync("dashboard/wallet-status.json", JSON.stringify(out, null, 2)+"\n");
+          })().catch((error) => {
+            console.error(error);
+            process.exitCode = 1;
+          });
           NODE
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
