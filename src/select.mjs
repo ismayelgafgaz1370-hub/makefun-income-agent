@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 
 const input = JSON.parse(readFileSync(process.env.SCAN_FILE ?? "scan.json", "utf8"));
-const minPrize = Number(process.env.MIN_PRIZE_USD ?? "25");
+const minPrize = Number(process.env.MIN_PRIZE_USD ?? "1");
 
 const blockedText = [
   "entry fee", "deposit", "stake", "capital",
@@ -50,11 +50,12 @@ function score(c) {
 
 const ranked = (input.candidates ?? [])
   .map(c => ({ ...c, score: score(c) }))
+  .filter(c => c.score > -1000)
   .sort((a, b) => b.score - a.score);
 
-const chosen = ranked.find(c => c.score >= 20) ?? ranked[0] ?? null;
 console.log(JSON.stringify({
-  chosen,
-  ranked: ranked.slice(0, 20),
+  chosen: ranked[0] ?? null,
+  totalEligible: ranked.length,
+  ranked,
   rejected: input.rejected ?? {}
 }, null, 2));
