@@ -13,10 +13,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: makefun-income-agent
-  cancel-in-progress: false
-
 jobs:
   scan-build-submit:
     runs-on: ubuntu-latest
