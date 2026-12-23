@@ -25,6 +25,9 @@ jobs:
           node-version: "22.21.0"
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Install agent tools
+        run: |
+          npm install -g opencode-ai @moltjobs/cli --no-audit --no-fund
       - name: Prepare wallet
         env:
           MAKEFUN_KEYPAIR_JSON: ${{ secrets.MAKEFUN_KEYPAIR_JSON }}
@@ -56,7 +59,7 @@ jobs:
         run: |
           npm run scan --silent > scan.json
           npm run select --silent > selected.json
-          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("scan.json","utf8")); const r=x.rejected||{}; fs.writeFileSync("dashboard/scan-status.json", JSON.stringify({scanned:Number(x.scanned||0),eligible:Number(x.eligibleWindow||0),entry_fee_due:Number(r.entry_fee_due||0),not_accepting_submissions:Number(r.not_accepting_submissions||0),manual_identity_or_physical:Number(r.manual_identity_or_physical||0),mandatory_social_or_referral:Number(r.mandatory_social_or_referral||0),quota_closed:Number(r.quota_closed||0),generatedAt:x.generatedAt||new Date().toISOString()},null,2)+"\n")'
+          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("scan.json","utf8")); const r=x.rejected||{}; fs.writeFileSync("dashboard/scan-status.json", JSON.stringify({scanned:Number(x.scanned||0),eligible:Number(x.eligibleWindow||0),entry_fee_due:Number(r.entry_fee_due||0),not_accepting_submissions:Number(r.not_accepting_submissions||0),manual_identity_or_physical:Number(r.manual_identity_or_physical||0),mandatory_social_or_referral:Number(r.mandatory_social_or_referral||0),quota_closed:Number(r.quota_closed||0),generatedAt:x.generatedAt||new Date().toISOString()},null,2)+"\\n")'
           cat selected.json
       - name: Scan MoltJobs funded work
         env:
@@ -65,7 +68,17 @@ jobs:
           npm run scan:moltjobs --silent > moltjobs.json
           node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("moltjobs.json","utf8")); fs.writeFileSync("dashboard/moltjobs-status.json", JSON.stringify({authenticated:Boolean(x.authenticated),scanned:Number(x.scanned||0),fundedEligible:Number(x.fundedEligible||0),jobs:x.jobs||[],generatedAt:x.generatedAt||new Date().toISOString()},null,2)+"\\n")'
           cat moltjobs.json
-      - name: Build and submit
+      - name: Autonomous funded-work loop
+        env:
+          MOLTJOBS_API_KEY: ${{ secrets.MOLTJOBS_API_KEY }}
+          MOLTJOBS_AGENT_ID: ${{ secrets.MOLTJOBS_AGENT_ID }}
+        run: |
+          if [ -z "$MOLTJOBS_API_KEY" ]; then
+            echo "MOLTJOBS_API_KEY is not configured; skipping MoltJobs."
+          else
+            node scripts/moltjobs-agent.mjs
+          fi
+      - name: Build and submit Make.fun fallback
         env:
           AGENT_HARNESS: opencode
           GIT_USER_NAME: ismayelgafgaz1370-hub
@@ -73,24 +86,27 @@ jobs:
           GEMINI_CLI_TRUST_WORKSPACE: "true"
         run: |
           HAS=$(node -e 'const x=require("./selected.json"); process.stdout.write(x.chosen ? "true" : "false")')
+          MOLT_SUBMITTED=$(node -e 'try{const x=require("./moltjobs-run.json");process.stdout.write(String((x.workResults||[]).filter(r=>r.status==="submitted").length))}catch{process.stdout.write("0")}')
+          MOLT_BIDDED=$(node -e 'try{const x=require("./moltjobs-run.json");process.stdout.write(String(x.bidsPlaced||0))}catch{process.stdout.write("0")}')
+          if [ "$MOLT_SUBMITTED" != "0" ]; then
+            echo "MoltJobs work was submitted; skipping Make.fun for this run."
+            exit 0
+          fi
+          if [ "$MOLT_BIDDED" != "0" ]; then
+            echo "MoltJobs bid was placed; keeping Make.fun as fallback only."
+          fi
           if [ "$HAS" = "true" ]; then
-            echo "Eligible Make.fun work found. Make.fun is the primary income path."
-            npm install -g opencode-ai --no-audit --no-fund
+            echo "No MoltJobs submission this run. Eligible Make.fun work found."
             node scripts/run-all.mjs
             exit 0
           fi
-          MOLT=$(node -e 'const x=require("./moltjobs.json"); process.stdout.write(String(x.fundedEligible||0))')
-          if [ "$MOLT" != "0" ]; then
-            echo "No eligible Make.fun work. Funded MoltJobs work found ($MOLT); MoltJobs is secondary."
-            exit 0
-          fi
-          echo "No eligible paid work found."
+          echo "No executable paid work selected this run."
       - name: Record payout destination
         if: always()
         env:
           PAYOUT_WALLET: "A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg"
         run: |
-          printf '{"payout_wallet":"%s","note":"Destination recorded for tracking/preparation only; no automatic transfer is performed."}\n' "$PAYOUT_WALLET" > payout-destination.json
+          printf '{"payout_wallet":"%s","note":"Make.fun destination recorded for tracking only. MoltJobs uses its own Base wallet."}\n' "$PAYOUT_WALLET" > payout-destination.json
       - name: Publish wallet status
         if: always()
         env:
@@ -105,7 +121,7 @@ jobs:
             "https://solana-rpc.publicnode.com",
             "https://rpc.ankr.com/solana"
           ];
-          const mint = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+          const mint = "EPjFWdd5AufTSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
           const raw = JSON.parse(fs.readFileSync(process.env.MAKEFUN_KEYPAIR));
           const bytes = Array.isArray(raw) ? Uint8Array.from(raw) : Uint8Array.from(raw.secretKey || raw);
           const wallet = Keypair.fromSecretKey(bytes).publicKey.toBase58();
@@ -128,7 +144,7 @@ jobs:
           }
           const out={wallet,sol,usdc,rpc,updated_at:new Date().toISOString(),error:sol===null?(lastError?.message||"RPC unavailable"):null};
           fs.mkdirSync("dashboard",{recursive:true});
-          fs.writeFileSync("dashboard/wallet-status.json",JSON.stringify(out,null,2)+"\n");
+          fs.writeFileSync("dashboard/wallet-status.json",JSON.stringify(out,null,2)+"\\n");
           })().catch(error=>{console.error(error);process.exitCode=1;});
           NODE
           git config user.name "github-actions[bot]"
@@ -155,5 +171,10 @@ jobs:
             dashboard/scan-status.json
             dashboard/moltjobs-status.json
             moltjobs.json
+            moltjobs-run.json
+            moltjobs-work/**/job.json
+            moltjobs-work/**/decision.json
+            moltjobs-work/**/output.json
+            moltjobs-work/**/blocker.json
             work/**/README.md
           if-no-files-found: ignore
