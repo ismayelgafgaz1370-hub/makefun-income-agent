@@ -11,7 +11,8 @@
     "auth": "node src/auth.mjs",
     "select": "node src/select.mjs",
     "health": "node src/health.mjs",
-    "scan:moltjobs": "node src/moltjobs.mjs"
+    "scan:moltjobs": "node src/moltjobs.mjs",
+    "run:moltjobs": "node scripts/moltjobs-agent.mjs"
   },
   "dependencies": {
     "@solana/kit": "8.5.0",
