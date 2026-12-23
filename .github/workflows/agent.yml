@@ -1,21 +1,14 @@
 name: Make.fun Income Agent
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
-  schedule:
-    - cron: "17 */6 * * *"
-
-permissions:
-  contents: read
-
-concurrency:
-  group: makefun-income-agent
-  cancel-in-progress: false
 
 jobs:
   scan-build-submit:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
     steps:
       - name: Checkout orchestrator
         uses: actions/checkout@v4
