@@ -38,7 +38,7 @@ a{color:#72b7ff;text-decoration:none}.bar{height:8px;background:#202735;border-r
 <section class="card" style="margin-top:14px"><div class="label">آخرین اجرا</div><div id="meta" class="small">—</div><div style="margin-top:10px"><a id="actions" target="_blank" rel="noopener">باز کردن GitHub Actions</a> · <button onclick="refresh()">↻ بروزرسانی</button></div></section>
 </main>
 <script>
-const CFG={repo:"ismayelgafgaz1370-hub/makefun-income-agent",payout:"A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg",wallet:"FDhbqGPLE1hfTSb5RQHwSzqdWAZ1k5t4RaUBLb9fyDqV",rpcs:["https://api.mainnet-beta.solana.com","https://solana-rpc.publicnode.com","https://rpc.ankr.com/solana"],status:"https://ismayelgafgaz1370-hub.github.io/makefun-income-agent/wallet-status.json",usdcMint:"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"};
+const CFG={repo:"ismayelgafgaz1370-hub/makefun-income-agent",payout:"A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg",wallet:"FDhbqGPLE1hfTSb5RQHwSzqdWAZ1k5t4RaUBLb9fyDqV",rpcs:["https://api.mainnet-beta.solana.com","https://solana-rpc.publicnode.com","https://rpc.ankr.com/solana"],status:"https://raw.githubusercontent.com/ismayelgafgaz1370-hub/makefun-income-agent/main/dashboard/wallet-status.json",usdcMint:"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"};
 const api="https://api.github.com/repos/"+CFG.repo,$=id=>document.getElementById(id);
 function isSolanaAddress(v){return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(v)}
 function loadDestination(){$("dest").value=localStorage.getItem("payout_destination")||CFG.payout}
