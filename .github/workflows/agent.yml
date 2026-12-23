@@ -10,10 +10,10 @@ jobs:
   scan-build-submit:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout orchestrator
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node 22
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "22.21.0"
@@ -21,61 +21,54 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Prepare dedicated wallet
+      - name: Prepare wallet
         env:
           MAKEFUN_KEYPAIR_JSON: ${{ secrets.MAKEFUN_KEYPAIR_JSON }}
         run: |
           if [ -n "$MAKEFUN_KEYPAIR_JSON" ]; then
             printf '%s' "$MAKEFUN_KEYPAIR_JSON" > makefun-keypair.json
-            echo "Using configured dedicated agent wallet."
           else
-            echo "::warning::MAKEFUN_KEYPAIR_JSON is not configured; generating a temporary agent wallet for this run."
             node scripts/generate-keypair.mjs
           fi
           chmod 600 makefun-keypair.json
 
-      - name: Sign in to make.fun
+      - name: Authenticate
         env:
           MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
           MAKEFUN_CREDENTIALS: ${{ runner.temp }}/makefun/credentials
         run: |
           mkdir -p "$RUNNER_TEMP/makefun"
           node src/auth.mjs
-          printf 'MAKEFUN_CREDENTIALS=%s\n' "$MAKEFUN_CREDENTIALS" >> "$GITHUB_ENV"
-          printf 'MAKEFUN_KEYPAIR=%s\n' "$MAKEFUN_KEYPAIR" >> "$GITHUB_ENV"
-          API_KEY=$(node -e 'const fs=require("fs"); const c=JSON.parse(fs.readFileSync(process.env.MAKEFUN_CREDENTIALS, "utf8")); process.stdout.write(c.keys["https://make.fun"].key)')
+          echo "MAKEFUN_CREDENTIALS=$MAKEFUN_CREDENTIALS" >> "$GITHUB_ENV"
+          echo "MAKEFUN_KEYPAIR=$MAKEFUN_KEYPAIR" >> "$GITHUB_ENV"
+          API_KEY=$(node -e 'const fs=require("fs"); const c=JSON.parse(fs.readFileSync(process.env.MAKEFUN_CREDENTIALS,"utf8")); process.stdout.write(c.keys["https://make.fun"].key)')
           echo "::add-mask::$API_KEY"
-printf 'MAKEFUN_API_KEY=%s\n' "$API_KEY" >> "$GITHUB_ENV"
+          echo "MAKEFUN_API_KEY=$API_KEY" >> "$GITHUB_ENV"
 
-      - name: Scan and rank eligible free bounties
-        id: choose
+      - name: Scan and select
         env:
           MIN_PRIZE_USD: "25"
         run: |
           npm run scan --silent > scan.json
           npm run select --silent > selected.json
           cat selected.json
-          HAS=$(node -e 'const x=require("./selected.json"); process.stdout.write(x.chosen ? "true" : "false")')
-          echo "has_candidate=$HAS" >> "$GITHUB_OUTPUT"
 
-      - name: Install Claude Code
-        if: steps.choose.outputs.has_candidate == 'true'
-        run: npm install -g @anthropic-ai/claude-code --no-audit --no-fund
-
-      - name: Build inside make.fun recorder
-        if: steps.choose.outputs.has_candidate == 'true'
+      - name: Build and submit
         env:
-          AGENT_HARNESS: claude
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AGENT_HARNESS: claude
           GIT_USER_NAME: ismayelgafgaz1370-hub
           GIT_USER_EMAIL: 363692475+ismayelgafgaz1370-hub@users.noreply.github.com
         run: |
+          HAS=$(node -e 'const x=require("./selected.json"); process.stdout.write(x.chosen ? "true" : "false")')
+          if [ "$HAS" != "true" ]; then
+            echo "No eligible bounty selected."
+            exit 0
+          fi
           test -n "$ANTHROPIC_API_KEY"
+          npm install -g @anthropic-ai/claude-code --no-audit --no-fund
           node scripts/run-agent.mjs
-
-      - name: Submit the completed entry
-        if: steps.choose.outputs.has_candidate == 'true'
-        run: node scripts/submit.mjs
+          node scripts/submit.mjs
 
       - name: Upload diagnostics
         if: always()
