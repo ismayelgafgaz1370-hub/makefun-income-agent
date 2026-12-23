@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 
 const input = JSON.parse(readFileSync(process.env.SCAN_FILE ?? "scan.json", "utf8"));
 const minPrize = Number(process.env.MIN_PRIZE_USD ?? "1");
-const targetSlug = process.env.TARGET_BOUNTY_SLUG ?? "";
 
 const blockedText = [
   "entry fee", "deposit", "stake", "capital",
@@ -57,23 +56,13 @@ const ranked = (input.candidates ?? [])
   .filter(c => c.score > -1000)
   .sort((a, b) => b.score - a.score);
 
-const target = targetSlug
-  ? ranked.find(c => c.slug === targetSlug || c.id === targetSlug)
-  : null;
-
-if (target) {
-  // When a target bounty is explicitly configured, it is the only bounty
-  // this agent is allowed to select.
-  target.score += 100000;
-}
-
-const chosen = target ?? null;
+const chosen = ranked[0] ?? null;
 
 console.log(JSON.stringify({
   chosen,
   totalEligible: ranked.length,
-  targetMatched: Boolean(target),
-  targetSlug,
+  targetMatched: false,
+  targetSlug: "",
   ranked,
   rejected: input.rejected ?? {}
 }, null, 2));
