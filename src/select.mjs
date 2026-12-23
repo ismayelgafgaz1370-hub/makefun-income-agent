@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 
 const input = JSON.parse(readFileSync(process.env.SCAN_FILE ?? "scan.json", "utf8"));
 const minPrize = Number(process.env.MIN_PRIZE_USD ?? "1");
+const targetSlug = process.env.TARGET_BOUNTY_SLUG ?? "";
 
 const blockedText = [
   "entry fee", "deposit", "stake", "capital",
@@ -53,9 +54,20 @@ const ranked = (input.candidates ?? [])
   .filter(c => c.score > -1000)
   .sort((a, b) => b.score - a.score);
 
+const target = targetSlug
+  ? ranked.find(c => c.slug === targetSlug || c.id === targetSlug)
+  : null;
+
+if (target) {
+  target.score += 100000;
+  ranked.sort((a, b) => b.score - a.score);
+}
+
 console.log(JSON.stringify({
   chosen: ranked[0] ?? null,
   totalEligible: ranked.length,
+  targetMatched: Boolean(target),
+  targetSlug,
   ranked,
   rejected: input.rejected ?? {}
 }, null, 2));
