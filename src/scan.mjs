@@ -49,13 +49,25 @@ for (const item of all) {
     const reqText = JSON.stringify(req).toLowerCase();
     const toolName = hts?.requires_tool?.name ?? null;
 
-    const manualSignals = [
-      "act_claim", "platform.*x", "platform.*tiktok", "platform.*youtube",
-      "platform.*reddit", "roblox studio", "government id", "passport",
-      "phone call", "in-person", "referral"
+    // Do not reject a bounty merely because the requirements mention a
+    // social/manual/referral concept. Only block it when that action is
+    // explicitly required as part of the submission itself.
+    const hardManualSignals = [
+      /government id/i, /passport/i, /phone call/i, /in-person/i,
+      /physical attendance/i, /must meet/i, /must visit/i
     ];
-    if (manualSignals.some(pattern => new RegExp(pattern, "i").test(reqText))) {
-      reject("manual_or_referral");
+    const requiredSocialSignals = [
+      /required.*(x|twitter|tiktok|youtube|reddit)/i,
+      /(x|twitter|tiktok|youtube|reddit).*required/i,
+      /must post.*(x|twitter|tiktok|youtube|reddit)/i,
+      /must.*referr/i
+    ];
+    if (hardManualSignals.some(re => re.test(reqText))) {
+      reject("manual_identity_or_physical");
+      continue;
+    }
+    if (requiredSocialSignals.some(re => re.test(reqText))) {
+      reject("mandatory_social_or_referral");
       continue;
     }
 
