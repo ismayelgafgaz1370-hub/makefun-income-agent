@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  scan-build-submit-claim:
+  scan-build-submit:
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
@@ -24,10 +24,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22.21.0"
-          cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Prepare dedicated wallet
         env:
@@ -48,47 +47,35 @@ jobs:
           API_KEY=$(node -e 'const fs=require("fs"); const c=JSON.parse(fs.readFileSync(process.env.MAKEFUN_CREDENTIALS)); process.stdout.write(c.keys["https://make.fun"].key)')
           printf 'MAKEFUN_API_KEY=%s\n' "$API_KEY" >> "$GITHUB_ENV"
 
-      - name: Scan and rank free bounties
+      - name: Scan and rank eligible free bounties
+        id: choose
         env:
           MIN_PRIZE_USD: "25"
         run: |
           npm run scan > scan.json
           npm run select > selected.json
           cat selected.json
+          HAS=$(node -e 'const x=require("./selected.json"); process.stdout.write(x.chosen ? "true" : "false")')
+          echo "has_candidate=$HAS" >> "$GITHUB_OUTPUT"
 
-      - name: Stop if nothing safe is available
-        run: |
-          node -e 'const x=require("./selected.json"); if(!x.chosen) { console.log("No eligible free bounty."); process.exit(0); }'
-
-      - name: Install coding agent
-        if: ${{ hashFiles('selected.json') != '' }}
-        run: |
-          if [ "${AGENT_HARNESS:-claude}" = "codex" ]; then
-            npm install -g @openai/codex
-          else
-            npm install -g @anthropic-ai/claude-code
-          fi
-        env:
-          AGENT_HARNESS: claude
+      - name: Install Claude Code
+        if: steps.choose.outputs.has_candidate == 'true'
+        run: npm install -g @anthropic-ai/claude-code --no-audit --no-fund
 
       - name: Build inside make.fun recorder
+        if: steps.choose.outputs.has_candidate == 'true'
         env:
           AGENT_HARNESS: claude
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          GH_TOKEN: ${{ secrets.GH_PAT }}
-          GIT_USER_NAME: ${{ secrets.GIT_USER_NAME }}
-          GIT_USER_EMAIL: ${{ secrets.GIT_USER_EMAIL }}
+          GIT_USER_NAME: ismayelgafgaz1370-hub
+          GIT_USER_EMAIL: 363692475+ismayelgafgaz1370-hub@users.noreply.github.com
         run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "Missing ANTHROPIC_API_KEY secret."
-            exit 1
-          fi
+          test -n "$ANTHROPIC_API_KEY"
           node scripts/run-agent.mjs
 
-      - name: Show build result
-        run: |
-          test -f selected-commit.txt
-          cat selected-commit.txt
+      - name: Submit the completed entry
+        if: steps.choose.outputs.has_candidate == 'true'
+        run: node scripts/submit.mjs
 
       - name: Upload diagnostics
         if: always()
