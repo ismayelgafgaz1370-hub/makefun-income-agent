@@ -76,6 +76,18 @@ jobs:
           MAKEFUN_CREDENTIALS: ${{ runner.temp }}/makefun/credentials
           MAKEFUN_API_KEY: ${{ env.MAKEFUN_API_KEY }}
         run: node scripts/monitor-and-claim.mjs
+      - name: Run secondary funded-job engine
+        if: always()
+        env:
+          MOLTJOBS_API_KEY: ${{ secrets.MOLTJOBS_API_KEY }}
+          MOLTJOBS_MAX_BIDS: "2"
+          MOLTJOBS_MAX_CANDIDATES: "5"
+        run: |
+          if [ -n "$MOLTJOBS_API_KEY" ]; then
+            node scripts/moltjobs-agent.mjs
+          else
+            echo "MOLTJOBS_API_KEY not configured; secondary engine skipped."
+          fi
       - name: Record payout destination
         if: always()
         env:
