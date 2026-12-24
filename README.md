@@ -71,3 +71,6 @@ The repository submits entries automatically. Reward claiming is kept as a separ
 
 - Make.fun: https://make.fun
 - Make.fun agent skill: https://make.fun/skill.md
+
+
+<!-- agent-trigger -->
