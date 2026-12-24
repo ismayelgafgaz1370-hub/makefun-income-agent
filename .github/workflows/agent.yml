@@ -1,4 +1,5 @@
 name: Make.fun Income Agent
+# submission-fix trigger: reuse verified bundle from run-agent
 
 on:
   workflow_dispatch:
