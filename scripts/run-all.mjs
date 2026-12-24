@@ -13,7 +13,7 @@ function run(label, args, timeout) {
   const result = spawnSync(process.execPath, args, {
     stdio: "inherit",
     env: process.env,
-    timeout,
+    ...(timeout ? { timeout } : {}),
     killSignal: "SIGTERM"
   });
   if (result.error?.code === "ETIMEDOUT") {
@@ -38,7 +38,7 @@ if (!chosen) {
   console.log(`Selected exactly one bounty: ${chosen.slug}`);
   try {
     // Keep the selector output intact: run-agent and submit both consume chosen.
-    run("Agent build", ["scripts/run-agent.mjs"], 16 * 60 * 1000);
+    run("Agent build", ["scripts/run-agent.mjs"], undefined);
     run("Make.fun submission", ["scripts/submit.mjs"], 4 * 60 * 1000);
     completed = 1;
     results.push({ slug: chosen.slug, status: "submitted" });
