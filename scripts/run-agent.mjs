@@ -15,7 +15,7 @@ const kitTar = resolve("work", `${slug}-kit.tar.gz`);
 const kitDir = resolve("work", `${slug}-kit`);
 
 function run(cmd, args, opts = {}) {
-  const timeout = opts.timeout ?? 120000;
+  const timeout = opts.timeout === undefined ? 120000 : opts.timeout;
   const options = { stdio: "inherit", ...opts, timeout, killSignal: "SIGTERM" };
   delete options.timeoutLabel;
   const r = spawnSync(cmd, args, options);
@@ -60,7 +60,7 @@ if (agent === "local" || agent === "opencode") {
   run("opencode", ["run", "--model", "opencode/big-pickle", task], {
     cwd: work,
     env: { ...process.env, CI: "1", OPENCODE_NONINTERACTIVE: "1" },
-    timeout: Number(process.env.AGENT_TIMEOUT_MS ?? 960000)
+    timeout: 0
   });
 } else if (agent === "codex") {
   run("codex", ["exec", "--sandbox", "workspace-write", task], {
