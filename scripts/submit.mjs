@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const selected = JSON.parse(readFileSync("selected.json", "utf8")).chosen;
@@ -9,15 +9,13 @@ const slug = selected.slug;
 const work = resolve("work", slug);
 const kit = resolve("work", `${slug}-kit`);
 const cli = resolve(kit, "cli/makefun.mjs");
-const promptFile = resolve("work", "scheduled-prompt.txt");
-writeFileSync(promptFile, `Automatically selected and built one eligible free make.fun coding bounty in GitHub Actions. Competition: ${slug}.\n`);
 
 function run(args) {
   const r = spawnSync("node", [cli, ...args], {
     cwd: kit,
     stdio: "inherit",
     env: process.env,
-    timeout: 4 * 60 * 1000,
+    timeout: 10 * 60 * 1000,
     killSignal: "SIGTERM"
   });
   if (r.error?.code === "ETIMEDOUT") throw new Error(`make.fun CLI timed out: ${args[0]}`);
@@ -25,18 +23,10 @@ function run(args) {
   if (r.status !== 0) throw new Error(`make.fun CLI failed with ${r.status ?? "unknown"}: ${args.join(" ")}`);
 }
 
-run([
-  "check", "--kit", ".", "--repo", work,
-  "--prompt-file", promptFile, "--prompt-origin", "scheduled",
-  "--prompt-via", "GitHub Actions", "--mcp", "none"
-]);
-
+// run-agent.mjs already performs the authoritative bundle + local check.
+// Reuse that verified bundle instead of invoking the incompatible legacy
+// check/bundle interface here.
 const bundle = resolve(kit, "transcripts.tar.gz");
-run([
-  "bundle", "--repo", work, "--out", bundle,
-  "--prompt-file", promptFile, "--prompt-origin", "scheduled",
-  "--prompt-via", "GitHub Actions", "--mcp", "none"
-]);
 
 const title = (selected.title ?? slug).replace(/[<>]/g, "").slice(0, 180);
 run([
