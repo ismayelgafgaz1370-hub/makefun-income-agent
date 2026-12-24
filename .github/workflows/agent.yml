@@ -54,14 +54,8 @@ jobs:
         run: |
           npm run scan --silent > scan.json
           npm run select --silent > selected.json
-          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("scan.json","utf8")); const r=x.rejected||{}; fs.writeFileSync("dashboard/scan-status.json", JSON.stringify({scanned:Number(x.scanned||0),eligible:Number(x.eligibleWindow||0),rejected:r,generatedAt:x.generatedAt||new Date().toISOString()},null,2)+"\n")'
-          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("selected.json","utf8")); const b=x.chosen||null; fs.writeFileSync("dashboard/agent-status.json",JSON.stringify({run_id:process.env.GITHUB_RUN_ID,stage:b?"selected":"no_eligible_bounty",stage_fa:b?"بونتی انتخاب شد؛ آماده‌سازی و ساخت راه‌حل":"هیچ بونتی واجد شرایط نبود",bounty_slug:b?.slug??null,bounty_title:b?.title??b?.name??b?.slug??null,score:b?.score??null,eligible:x.totalEligible??0,selected_at:new Date().toISOString()},null,2)); console.log(JSON.stringify({chosen:b?.slug??null,score:b?.score??null,eligible:x.totalEligible??0},null,2))'
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dashboard/agent-status.json
-          git commit -m "chore: publish selected bounty status" || true
-          git pull --rebase -X theirs origin main
-          git push
+          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("scan.json","utf8")); const r=x.rejected||{}; fs.mkdirSync("dashboard",{recursive:true}); fs.writeFileSync("dashboard/scan-status.json", JSON.stringify({scanned:Number(x.scanned||0),eligible:Number(x.eligibleWindow||0),rejected:r,generatedAt:x.generatedAt||new Date().toISOString()},null,2)+"\n")'
+          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("selected.json","utf8")); const b=x.chosen||null; fs.mkdirSync("dashboard",{recursive:true}); fs.writeFileSync("dashboard/agent-status.json",JSON.stringify({run_id:process.env.GITHUB_RUN_ID,stage:b?"selected":"no_eligible_bounty",stage_fa:b?"بونتی انتخاب شد؛ آماده‌سازی و ساخت راه‌حل":"هیچ بونتی واجد شرایط نبود",bounty_slug:b?.slug??null,bounty_title:b?.title??b?.name??b?.slug??null,score:b?.score??null,eligible:x.totalEligible??0,selected_at:new Date().toISOString()},null,2)); console.log(JSON.stringify({chosen:b?.slug??null,score:b?.score??null,eligible:x.totalEligible??0},null,2))'
       - name: Build, QA and submit one best bounty
         env:
           AGENT_HARNESS: opencode
@@ -80,6 +74,7 @@ jobs:
         run: node scripts/monitor-and-claim.mjs
       - name: Run secondary funded-job engine
         if: always()
+        continue-on-error: true
         env:
           MOLTJOBS_API_KEY: ${{ secrets.MOLTJOBS_API_KEY }}
           MOLTJOBS_MAX_BIDS: "2"
@@ -97,6 +92,7 @@ jobs:
         run: printf '{"payout_wallet":"%s","updated_at":"%s"}\n' "$PAYOUT_WALLET" "$(date -u +%FT%TZ)" > payout-destination.json
       - name: Publish wallet status
         if: always()
+        continue-on-error: true
         env:
           MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
         run: |
@@ -116,10 +112,22 @@ jobs:
             fs.writeFileSync("dashboard/wallet-status.json",JSON.stringify({wallet,sol,usdc,rpc,updated_at:new Date().toISOString(),error:sol===null?(lastError?.message||"RPC unavailable"):null},null,2)+"\n");
           })().catch(e=>{console.error(e);process.exitCode=1;});
           NODE
+      - name: Publish dashboard
+        if: always()
+        continue-on-error: true
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dashboard/wallet-status.json dashboard/scan-status.json
-          if git diff --cached --quiet; then echo "Dashboard unchanged."; else git commit -m "chore: update agent dashboard"; git pull --rebase -X theirs origin main; git push; fi
+          git add dashboard/*.json payout-destination.json
+          if git diff --cached --quiet; then
+            echo "Dashboard unchanged."
+            exit 0
+          fi
+          git commit -m "chore: update agent dashboard" || true
+          git fetch origin main
+          git reset --soft origin/main
+          git commit -m "chore: update agent dashboard" || true
+          git push origin HEAD:main
       - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@v4
