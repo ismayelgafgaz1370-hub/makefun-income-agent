@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: makefun-income-agent-v2
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   scan-build-submit:
