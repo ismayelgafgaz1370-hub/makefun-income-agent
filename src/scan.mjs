@@ -89,6 +89,18 @@ for (const item of all) {
 
     const prize = item.prize ?? detail.prize ?? null;
     const deadline = item.deadline ?? detail.deadline ?? detail.deadlines?.entries_close ?? null;
+    const prizePlaces = item.paidPlaces ?? item.places ?? detail.paidPlaces ?? detail.places ?? detail.prizes?.length ?? 1;
+    const entryFee = detail.entry_fee ?? detail.entryFee ?? quota?.entry_fee ?? null;
+    const submissions = detail.submissions ?? detail.submission_count ?? detail.entries_count ?? null;
+    const metric = detail.metric ?? detail.scoring?.metric ?? detail.rules?.metric ?? null;
+    const complexityText = reqText;
+    const complexityScore = [
+      /hidden test|hidden tests/i.test(complexityText) ? 2 : 0,
+      /browser|playwright|selenium/i.test(complexityText) ? 2 : 0,
+      /image|video|audio/i.test(complexityText) ? 2 : 0,
+      /deploy|production|external service/i.test(complexityText) ? 2 : 0,
+      /social|x\.com|twitter|tiktok|youtube/i.test(complexityText) ? 3 : 0
+    ].reduce((a,b)=>a+b,0);
 
     candidates.push({
       slug,
@@ -96,6 +108,11 @@ for (const item of all) {
       category: item.category ?? detail.category ?? "unknown",
       prize,
       deadline,
+      paidPlaces: Number(prizePlaces) || 1,
+      entryFee,
+      submissions,
+      metric,
+      complexityScore,
       acceptingSubmissions: detail.acceptingSubmissions ?? item.acceptingSubmissions ?? true,
       sourceBundleAllowed: Boolean(hts?.source_bundle),
       githubSubmissionAllowed: Boolean(hts?.github_repo ?? hts?.repo ?? hts?.repository),
