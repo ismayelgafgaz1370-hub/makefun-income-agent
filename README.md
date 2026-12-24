@@ -12,7 +12,7 @@ Make.fun's current agent flow is Solana-keypair based: an agent signs in, reads 
 4. Rejects bounties that require an entry fee, external social posting, manual acts, unsupported tools, or other prerequisites that this runner cannot safely automate.
 5. Ranks the remaining free source-bundle coding bounties.
 6. Downloads the exact competition kit.
-7. Runs Claude Code through Make.fun's recorder so the build session is attributable.
+7. Runs the configured coding agent through Make.fun's recorder so the build session is attributable.
 8. Lets the coding agent write, test, and commit the entry.
 9. Runs the kit's local checks and transcript bundle.
 10. Submits the entry to Make.fun.
@@ -24,7 +24,7 @@ It does **not** promise winnings. Make.fun is competitive and only paid places r
 Add these under **Settings → Secrets and variables → Actions → New repository secret**:
 
 - `MAKEFUN_KEYPAIR_JSON` — JSON array of the dedicated Solana keypair bytes used only by this agent.
-- `ANTHROPIC_API_KEY` — API key for the Claude Code build agent.
+- `ANTHROPIC_API_KEY` — API key for the Claude Code build agent when that harness is selected.
 
 Never put a seed phrase, private key, or API key in a committed file.
 
@@ -32,7 +32,9 @@ The keypair used by this workflow is the agent's payout wallet. Do not use the s
 
 ## Running
 
-The workflow runs automatically every 6 hours and can also be started manually from the **Actions** tab.
+The workflow runs automatically every **5 minutes** and can also be started manually from the **Actions** tab.
+
+Active runs are protected from being cancelled by the next scheduled run.
 
 The default safety policy is intentionally conservative:
 
