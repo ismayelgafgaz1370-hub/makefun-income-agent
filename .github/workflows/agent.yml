@@ -2,8 +2,7 @@ name: Make.fun Income Agent
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
     paths-ignore:
       - "dashboard/wallet-status.json"
   workflow_dispatch:
@@ -14,11 +13,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: makefun-income-agent-v2
+  group: makefun-income-agent-v3
   cancel-in-progress: true
 
 jobs:
-  scan-build-submit:
+  agent:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -30,19 +29,15 @@ jobs:
           node-version: "22.21.0"
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Install agent tools
+      - name: Install OpenCode
         run: npm install -g opencode-ai --no-audit --no-fund
       - name: Prepare wallet
         env:
           MAKEFUN_KEYPAIR_JSON: ${{ secrets.MAKEFUN_KEYPAIR_JSON }}
         run: |
-          if [ -z "$MAKEFUN_KEYPAIR_JSON" ]; then
-            echo "MAKEFUN_KEYPAIR_JSON is not configured."
-            exit 1
-          fi
+          test -n "$MAKEFUN_KEYPAIR_JSON"
           printf '%s' "$MAKEFUN_KEYPAIR_JSON" > makefun-keypair.json
           chmod 600 makefun-keypair.json
-          MAKEFUN_KEYPAIR="$GITHUB_WORKSPACE/makefun-keypair.json" node scripts/print-wallet.mjs
       - name: Authenticate
         env:
           MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
@@ -56,36 +51,36 @@ jobs:
           API_KEY=$(node -e 'const fs=require("fs"); const c=JSON.parse(fs.readFileSync(process.env.MAKEFUN_CREDENTIALS,"utf8")); process.stdout.write(c.keys["https://make.fun"].key)')
           echo "::add-mask::$API_KEY"
           echo "MAKEFUN_API_KEY=$API_KEY" >> "$GITHUB_ENV"
-      - name: Scan Make.fun paid work
+      - name: Scan and rank
         env:
           MIN_PRIZE_USD: "1"
           PAYOUT_WALLET: "A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg"
         run: |
           npm run scan --silent > scan.json
           npm run select --silent > selected.json
-          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("scan.json","utf8")); const r=x.rejected||{}; fs.writeFileSync("dashboard/scan-status.json", JSON.stringify({scanned:Number(x.scanned||0),eligible:Number(x.eligibleWindow||0),entry_fee_due:Number(r.entry_fee_due||0),not_accepting_submissions:Number(r.not_accepting_submissions||0),manual_identity_or_physical:Number(r.manual_identity_or_physical||0),mandatory_social_or_referral:Number(r.mandatory_social_or_referral||0),quota_closed:Number(r.quota_closed||0),generatedAt:x.generatedAt||new Date().toISOString()},null,2)+"\n")'
-          node -e 'const x=require("./selected.json"); console.log(JSON.stringify({chosen:x.chosen?.slug??null,eligible:x.totalEligible??0,targetMatched:x.targetMatched??false},null,2))'
-      - name: Build and submit Make.fun work
+          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("scan.json","utf8")); const r=x.rejected||{}; fs.writeFileSync("dashboard/scan-status.json", JSON.stringify({scanned:Number(x.scanned||0),eligible:Number(x.eligibleWindow||0),rejected:r,generatedAt:x.generatedAt||new Date().toISOString()},null,2)+"\n")'
+          node -e 'const x=require("./selected.json"); console.log(JSON.stringify({chosen:x.chosen?.slug??null,score:x.chosen?.score??null,eligible:x.totalEligible??0},null,2))'
+      - name: Build, QA and submit one best bounty
         env:
           AGENT_HARNESS: opencode
           OPENCODE_NONINTERACTIVE: "1"
           GIT_USER_NAME: ismayelgafgaz1370-hub
           GIT_USER_EMAIL: 363692475+ismayelgafgaz1370-hub@users.noreply.github.com
-          GEMINI_CLI_TRUST_WORKSPACE: "true"
           CI: "1"
-        run: |
-          if node -e 'process.exit(require("./selected.json").chosen ? 0 : 1)'; then
-            echo "Building and submitting exactly one selected bounty."
-            node scripts/run-all.mjs
-          else
-            echo "No executable paid Make.fun work selected this run."
-          fi
+          MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
+        run: node scripts/run-all.mjs
+      - name: Monitor entries and claim ready rewards
+        if: always()
+        env:
+          MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
+          MAKEFUN_CREDENTIALS: ${{ runner.temp }}/makefun/credentials
+          MAKEFUN_API_KEY: ${{ env.MAKEFUN_API_KEY }}
+        run: node scripts/monitor-and-claim.mjs
       - name: Record payout destination
         if: always()
         env:
           PAYOUT_WALLET: "A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg"
-        run: |
-          printf '{"payout_wallet":"%s","note":"Make.fun payout destination"}\n' "$PAYOUT_WALLET" > payout-destination.json
+        run: printf '{"payout_wallet":"%s","updated_at":"%s"}\n' "$PAYOUT_WALLET" "$(date -u +%FT%TZ)" > payout-destination.json
       - name: Publish wallet status
         if: always()
         env:
@@ -93,49 +88,24 @@ jobs:
         run: |
           node --input-type=commonjs <<'NODE'
           (async () => {
-          const fs = require("node:fs");
-          const { Keypair } = require("@solana/web3.js");
-          const endpoints = [
-            "https://api.mainnet-beta.solana.com",
-            "https://solana-rpc.publicnode.com",
-            "https://rpc.ankr.com/solana"
-          ];
-          const mint = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGkZwyTDt1v";
-          const raw = JSON.parse(fs.readFileSync(process.env.MAKEFUN_KEYPAIR));
-          const bytes = Array.isArray(raw) ? Uint8Array.from(raw) : Uint8Array.from(raw.secretKey || raw);
-          const wallet = Keypair.fromSecretKey(bytes).publicKey.toBase58();
-          async function call(endpoint, method, params) {
-            const r = await fetch(endpoint, {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});
-            if (!r.ok) throw new Error("RPC HTTP "+r.status);
-            const j = await r.json();
-            if (j.error) throw new Error(j.error.message);
-            return j.result;
-          }
-          let lastError=null, sol=null, usdc=null, rpc=null;
-          for (const endpoint of endpoints) {
-            try {
-              const b=await call(endpoint,"getBalance",[wallet,{commitment:"finalized"}]);
-              const t=await call(endpoint,"getTokenAccountsByOwner",[wallet,{mint},{encoding:"jsonParsed",commitment:"finalized"}]);
-              sol=Number(b.value||0)/1e9;
-              usdc=(t.value||[]).reduce((sum,x)=>sum+Number(x.account.data.parsed.info.tokenAmount.uiAmountString||0),0);
-              rpc=endpoint; break;
-            } catch(e) { lastError=e; }
-          }
-          const out={wallet,sol,usdc,rpc,updated_at:new Date().toISOString(),error:sol===null?(lastError?.message||"RPC unavailable"):null};
-          fs.mkdirSync("dashboard",{recursive:true});
-          fs.writeFileSync("dashboard/wallet-status.json",JSON.stringify(out,null,2)+"\n");
-          })().catch(error=>{console.error(error);process.exitCode=1;});
+            const fs=require("node:fs");
+            const {Keypair}=require("@solana/web3.js");
+            const endpoints=["https://api.mainnet-beta.solana.com","https://solana-rpc.publicnode.com","https://rpc.ankr.com/solana"];
+            const mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGkGZwyTDt1v";
+            const raw=JSON.parse(fs.readFileSync(process.env.MAKEFUN_KEYPAIR));
+            const bytes=Array.isArray(raw)?Uint8Array.from(raw):Uint8Array.from(raw.secretKey||raw);
+            const wallet=Keypair.fromSecretKey(bytes).publicKey.toBase58();
+            async function call(endpoint,method,params){const r=await fetch(endpoint,{method,headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});if(!r.ok)throw new Error("RPC HTTP "+r.status);const j=await r.json();if(j.error)throw new Error(j.error.message);return j.result;}
+            let sol=null,usdc=null,rpc=null,lastError=null;
+            for(const endpoint of endpoints){try{const b=await call(endpoint,"getBalance",[wallet,{commitment:"finalized"}]);const t=await call(endpoint,"getTokenAccountsByOwner",[wallet,{mint},{encoding:"jsonParsed",commitment:"finalized"}]);sol=Number(b.value||0)/1e9;usdc=(t.value||[]).reduce((s,x)=>s+Number(x.account.data.parsed.info.tokenAmount.uiAmountString||0),0);rpc=endpoint;break;}catch(e){lastError=e;}}
+            fs.mkdirSync("dashboard",{recursive:true});
+            fs.writeFileSync("dashboard/wallet-status.json",JSON.stringify({wallet,sol,usdc,rpc,updated_at:new Date().toISOString(),error:sol===null?(lastError?.message||"RPC unavailable"):null},null,2)+"\n");
+          })().catch(e=>{console.error(e);process.exitCode=1;});
           NODE
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dashboard/wallet-status.json
-          if git diff --cached --quiet; then
-            echo "Wallet status unchanged."
-          else
-            git commit -m "chore: update wallet status"
-            git pull --rebase -X theirs origin main
-            git push
-          fi
+          git add dashboard/wallet-status.json dashboard/scan-status.json
+          if git diff --cached --quiet; then echo "Dashboard unchanged."; else git commit -m "chore: update agent dashboard"; git pull --rebase -X theirs origin main; git push; fi
       - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -146,7 +116,9 @@ jobs:
             selected.json
             selected-commit.txt
             all-submissions.json
+            agent-result.json
             payout-destination.json
-            dashboard/scan-status.json
+            dashboard/*.json
             work/**/README.md
+            work/**/*-check-*.log
           if-no-files-found: ignore
