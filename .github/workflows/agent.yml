@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths-ignore:
-      - "dashboard/wallet-status.json"
+      - "dashboard/**"
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: makefun-income-agent-v3
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   agent:
