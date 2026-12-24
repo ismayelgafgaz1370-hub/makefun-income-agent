@@ -1,4 +1,4 @@
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { Keypair } from "@solana/web3.js";
 
@@ -21,7 +21,7 @@ function runCli(cliPath, args) {
 }
 
 function walletAddress() {
-  const raw = JSON.parse(require("node:fs").readFileSync(keypair, "utf8"));
+  const raw = JSON.parse(readFileSync(keypair, "utf8"));
   const bytes = Array.isArray(raw) ? Uint8Array.from(raw) : Uint8Array.from(raw.secretKey || raw);
   return Keypair.fromSecretKey(bytes).publicKey.toBase58();
 }
