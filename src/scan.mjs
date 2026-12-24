@@ -113,6 +113,44 @@ for (const item of all) {
   }
 }
 
+if (process.env.TARGET_BOUNTY_SLUG && !candidates.some(c => c.slug === process.env.TARGET_BOUNTY_SLUG)) {
+  const slug = process.env.TARGET_BOUNTY_SLUG;
+  try {
+    const detail = await get(`/api/competitions/${encodeURIComponent(slug)}?submissions=summary`);
+    const quota = await get(`/api/competitions/${encodeURIComponent(slug)}/quota`);
+    const req = await get(`/api/competitions/${encodeURIComponent(slug)}/requirements`);
+    const hts = req?.how_to_submit ?? {};
+    const reqText = JSON.stringify(req).toLowerCase();
+    const free = quota?.can_submit !== false && quota?.entry_fee?.due !== true;
+    const noManual = !/government[- ]issued id|government identification|passport (is )?(required|mandatory)|phone call.*(required|mandatory)|in-person.*(required|mandatory)|physical attendance.*(required|mandatory)/i.test(reqText);
+    const noSocial = !/must (post|publish|share).*(x|twitter|tiktok|youtube|reddit)|submission (requires|must include).*(x|twitter|tiktok|youtube|reddit)|must use .*referral/i.test(reqText);
+    if (free && noManual && noSocial) {
+      candidates.push({
+        slug,
+        title: detail.title ?? slug,
+        category: detail.category ?? "unknown",
+        prize: detail.prize ?? null,
+        deadline: detail.deadline ?? detail.deadlines?.entries_close ?? null,
+        acceptingSubmissions: detail.acceptingSubmissions ?? true,
+        sourceBundleAllowed: Boolean(hts?.source_bundle),
+        githubSubmissionAllowed: Boolean(hts?.github_repo ?? hts?.repo ?? hts?.repository),
+        quota,
+        requirements: {
+          sourceBundle: hts.source_bundle ?? null,
+          strictTranscripts: Boolean(hts.strict_transcripts),
+          requiresTool: hts?.requires_tool?.name ?? null,
+          resolution: detail.resolution?.method ?? null,
+          buildMeter: detail.bundle?.build_meter ?? null
+        }
+      });
+    } else {
+      reject("target_not_executable");
+    }
+  } catch (error) {
+    reject("target_direct_lookup_error");
+  }
+}
+
 console.log(JSON.stringify({
   scanned: all.length,
   eligibleWindow: candidates.length,

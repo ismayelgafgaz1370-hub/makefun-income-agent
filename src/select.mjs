@@ -4,6 +4,7 @@ const input = JSON.parse(readFileSync(process.env.SCAN_FILE ?? "scan.json", "utf
 const minPrize = Number(process.env.MIN_PRIZE_USD ?? "1");
 
 const blockedText = [
+  "trading", "solana trading", "paper trading", "betting", "gambling", "casino",
   "entry fee", "deposit", "stake", "capital",
   "kyc", "know your customer", "government id", "passport",
   "x post", "twitter post", "tiktok", "youtube upload", "reddit post",
@@ -57,11 +58,14 @@ const ranked = (input.candidates ?? [])
   .sort((a, b) => b.score - a.score);
 
 const targetSlug = process.env.TARGET_BOUNTY_SLUG ?? "";
-const chosen = targetSlug ? (ranked.find(c => c.slug === targetSlug) ?? null) : (ranked[0] ?? null);
+
+// Never select financial-trading or gambling work for autonomous execution.
+const safeRanked = ranked.filter(c => !/trading|gambling|betting|casino|financial/i.test(textOf(c)));
+const chosen = targetSlug ? (safeRanked.find(c => c.slug === targetSlug) ?? null) : (safeRanked[0] ?? null);
 
 console.log(JSON.stringify({
   chosen,
-  totalEligible: ranked.length,
+  totalEligible: safeRanked.length,
   targetMatched: Boolean(targetSlug && chosen?.slug === targetSlug),
   targetSlug,
   ranked,

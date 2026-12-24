@@ -8,18 +8,19 @@ on:
       - "dashboard/wallet-status.json"
   workflow_dispatch:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/30 * * * *"
 
 permissions:
   contents: write
 
 concurrency:
-  group: makefun-income-agent-main
+  group: makefun-income-agent-v2
   cancel-in-progress: false
 
 jobs:
   scan-build-submit:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -68,6 +69,7 @@ jobs:
       - name: Build and submit Make.fun work
         env:
           AGENT_HARNESS: opencode
+          OPENCODE_NONINTERACTIVE: "1"
           GIT_USER_NAME: ismayelgafgaz1370-hub
           GIT_USER_EMAIL: 363692475+ismayelgafgaz1370-hub@users.noreply.github.com
           GEMINI_CLI_TRUST_WORKSPACE: "true"
