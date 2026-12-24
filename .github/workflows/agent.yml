@@ -1,5 +1,5 @@
 name: Make.fun Income Agent
-# wallet switch: use the user's new public payout wallet
+# payout wallet is derived from the same signing key used by the agent
 
 on:
   workflow_dispatch:
@@ -40,6 +40,8 @@ jobs:
           test -n "$MAKEFUN_KEYPAIR_JSON"
           printf '%s' "$MAKEFUN_KEYPAIR_JSON" > makefun-keypair.json
           chmod 600 makefun-keypair.json
+          WALLET=$(node --input-type=module -e 'import fs from "node:fs"; import {Keypair} from "@solana/web3.js"; const raw=JSON.parse(fs.readFileSync("makefun-keypair.json","utf8")); const bytes=Array.isArray(raw)?Uint8Array.from(raw):Uint8Array.from(raw.secretKey||raw); process.stdout.write(Keypair.fromSecretKey(bytes).publicKey.toBase58())')
+          echo "PAYOUT_WALLET=$WALLET" >> "$GITHUB_ENV"
       - name: Authenticate
         env:
           MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
@@ -56,7 +58,7 @@ jobs:
       - name: Scan and rank
         env:
           MIN_PRIZE_USD: "1"
-          PAYOUT_WALLET: "F9Wq93VCuLhk8vKWhHvwx5RDX5G5a4E1QJztiAVv4T2x"
+          PAYOUT_WALLET: ${{ env.PAYOUT_WALLET }}
         run: |
           npm run scan --silent > scan.json
           npm run select --silent > selected.json
@@ -94,7 +96,7 @@ jobs:
       - name: Record payout destination
         if: always()
         env:
-          PAYOUT_WALLET: "F9Wq93VCuLhk8vKWhHvwx5RDX5G5a4E1QJztiAVv4T2x"
+          PAYOUT_WALLET: ${{ env.PAYOUT_WALLET }}
         run: printf '{"payout_wallet":"%s","updated_at":"%s"}\n' "$PAYOUT_WALLET" "$(date -u +%FT%TZ)" > payout-destination.json
       - name: Publish wallet status
         if: always()
