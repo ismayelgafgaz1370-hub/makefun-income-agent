@@ -20,7 +20,7 @@ concurrency:
 jobs:
   scan-build-submit:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -69,7 +69,6 @@ jobs:
         env:
           AGENT_HARNESS: opencode
           OPENCODE_NONINTERACTIVE: "1"
-          AGENT_TIMEOUT_MS: "960000"
           GIT_USER_NAME: ismayelgafgaz1370-hub
           GIT_USER_EMAIL: 363692475+ismayelgafgaz1370-hub@users.noreply.github.com
           GEMINI_CLI_TRUST_WORKSPACE: "true"
