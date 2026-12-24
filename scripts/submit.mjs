@@ -10,7 +10,7 @@ const work = resolve("work", slug);
 const kit = resolve("work", `${slug}-kit`);
 const cli = resolve(kit, "cli/makefun.mjs");
 
-function run(args, options = {}) {
+function run(args) {
   const r = spawnSync("node", [cli, ...args], {
     cwd: kit,
     stdio: "inherit",
@@ -20,19 +20,12 @@ function run(args, options = {}) {
   });
   if (r.error?.code === "ETIMEDOUT") throw new Error(`make.fun CLI timed out: ${args[0]}`);
   if (r.error) throw r.error;
-  if (r.status !== 0 && !options.allowFailure) {
-    throw new Error(`make.fun CLI failed with ${r.status ?? "unknown"}: ${args.join(" ")}`);
-  }
-  return r.status;
+  if (r.status !== 0) throw new Error(`make.fun CLI failed with ${r.status ?? "unknown"}: ${args.join(" ")}`);
 }
 
-// If this keypair already owns a separate make.fun account, merge that
-// account into the authenticated account before submitting. The merge is
-// signed by the same keypair; no private key leaves the runner.
-run(["merge", "--keypair", process.env.MAKEFUN_KEYPAIR], { allowFailure: true });
-
 // run-agent.mjs already performs the authoritative bundle + local check.
-// Reuse that verified bundle for submission.
+// Reuse that verified bundle instead of invoking the incompatible legacy
+// check/bundle interface here.
 const bundle = resolve(kit, "transcripts.tar.gz");
 
 const title = (selected.title ?? slug).replace(/[<>]/g, "").slice(0, 180);
