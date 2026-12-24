@@ -1,5 +1,5 @@
 name: Make.fun Income Agent
-# submission-fix trigger: reuse verified bundle from run-agent
+# wallet switch: use the user's new public payout wallet
 
 on:
   workflow_dispatch:
@@ -56,7 +56,7 @@ jobs:
       - name: Scan and rank
         env:
           MIN_PRIZE_USD: "1"
-          PAYOUT_WALLET: "A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg"
+          PAYOUT_WALLET: "F9Wq93VCuLhk8vKWhHvwx5RDX5G5a4E1QJztiAVv4T2x"
         run: |
           npm run scan --silent > scan.json
           npm run select --silent > selected.json
@@ -94,7 +94,7 @@ jobs:
       - name: Record payout destination
         if: always()
         env:
-          PAYOUT_WALLET: "A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg"
+          PAYOUT_WALLET: "F9Wq93VCuLhk8vKWhHvwx5RDX5G5a4E1QJztiAVv4T2x"
         run: printf '{"payout_wallet":"%s","updated_at":"%s"}\n' "$PAYOUT_WALLET" "$(date -u +%FT%TZ)" > payout-destination.json
       - name: Publish wallet status
         if: always()
