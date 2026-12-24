@@ -20,7 +20,7 @@ concurrency:
 jobs:
   scan-build-submit:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -59,28 +59,28 @@ jobs:
       - name: Scan Make.fun paid work
         env:
           MIN_PRIZE_USD: "1"
-          TARGET_BOUNTY_SLUG: "u-luna-dev-empty-mug-3-pm-one-text-160-characters-0d011255"
           PAYOUT_WALLET: "A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg"
         run: |
           npm run scan --silent > scan.json
           npm run select --silent > selected.json
           node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("scan.json","utf8")); const r=x.rejected||{}; fs.writeFileSync("dashboard/scan-status.json", JSON.stringify({scanned:Number(x.scanned||0),eligible:Number(x.eligibleWindow||0),entry_fee_due:Number(r.entry_fee_due||0),not_accepting_submissions:Number(r.not_accepting_submissions||0),manual_identity_or_physical:Number(r.manual_identity_or_physical||0),mandatory_social_or_referral:Number(r.mandatory_social_or_referral||0),quota_closed:Number(r.quota_closed||0),generatedAt:x.generatedAt||new Date().toISOString()},null,2)+"\n")'
-          cat selected.json
+          node -e 'const x=require("./selected.json"); console.log(JSON.stringify({chosen:x.chosen?.slug??null,eligible:x.totalEligible??0,targetMatched:x.targetMatched??false},null,2))'
       - name: Build and submit Make.fun work
         env:
           AGENT_HARNESS: opencode
           OPENCODE_NONINTERACTIVE: "1"
+          AGENT_TIMEOUT_MS: "960000"
           GIT_USER_NAME: ismayelgafgaz1370-hub
           GIT_USER_EMAIL: 363692475+ismayelgafgaz1370-hub@users.noreply.github.com
           GEMINI_CLI_TRUST_WORKSPACE: "true"
+          CI: "1"
         run: |
-          HAS=$(node -e 'const x=require("./selected.json"); process.stdout.write(x.chosen ? "true" : "false")')
-          if [ "$HAS" = "true" ]; then
-            echo "Make.fun work selected. Starting autonomous build and submission."
+          if node -e 'process.exit(require("./selected.json").chosen ? 0 : 1)'; then
+            echo "Building and submitting exactly one selected bounty."
             node scripts/run-all.mjs
-            exit 0
+          else
+            echo "No executable paid Make.fun work selected this run."
           fi
-          echo "No executable paid Make.fun work selected this run."
       - name: Record payout destination
         if: always()
         env:
@@ -101,7 +101,7 @@ jobs:
             "https://solana-rpc.publicnode.com",
             "https://rpc.ankr.com/solana"
           ];
-          const mint = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+          const mint = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGkZwyTDt1v";
           const raw = JSON.parse(fs.readFileSync(process.env.MAKEFUN_KEYPAIR));
           const bytes = Array.isArray(raw) ? Uint8Array.from(raw) : Uint8Array.from(raw.secretKey || raw);
           const wallet = Keypair.fromSecretKey(bytes).publicKey.toBase58();

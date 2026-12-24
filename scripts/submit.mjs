@@ -13,8 +13,16 @@ const promptFile = resolve("work", "scheduled-prompt.txt");
 writeFileSync(promptFile, `Automatically selected and built one eligible free make.fun coding bounty in GitHub Actions. Competition: ${slug}.\n`);
 
 function run(args) {
-  const r = spawnSync("node", [cli, ...args], { cwd: kit, stdio: "inherit", env: process.env });
-  if (r.status !== 0) throw new Error(`make.fun CLI failed with ${r.status}: ${args.join(" ")}`);
+  const r = spawnSync("node", [cli, ...args], {
+    cwd: kit,
+    stdio: "inherit",
+    env: process.env,
+    timeout: 4 * 60 * 1000,
+    killSignal: "SIGTERM"
+  });
+  if (r.error?.code === "ETIMEDOUT") throw new Error(`make.fun CLI timed out: ${args[0]}`);
+  if (r.error) throw r.error;
+  if (r.status !== 0) throw new Error(`make.fun CLI failed with ${r.status ?? "unknown"}: ${args.join(" ")}`);
 }
 
 run([

@@ -1,68 +1,64 @@
-import { readFileSync, writeFileSync, renameSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 
 const selectedPath = "selected.json";
 const original = readFileSync(selectedPath, "utf8");
 const data = JSON.parse(original);
-const ranked = data.ranked ?? [];
-
+const chosen = data.chosen ?? null;
+const results = [];
 let completed = 0;
 let failed = 0;
-const results = [];
 
-try {
-  for (let i = 0; i < ranked.length; i++) {
-    const chosen = ranked[i];
-    console.log(`=== Bounty ${i + 1}/${ranked.length}: ${chosen.slug} ===`);
-
-    writeFileSync(selectedPath, JSON.stringify({
-      chosen,
-      ranked: [chosen],
-      totalEligible: ranked.length,
-      rejected: data.rejected ?? {}
-    }, null, 2));
-
-    const build = spawnSync(process.execPath, ["scripts/run-agent.mjs"], {
-      stdio: "inherit",
-      env: process.env
-    });
-
-    if (build.status === 2) {
-      results.push({ slug: chosen.slug, status: "skipped_no_free_agent", exitCode: build.status });
-      continue;
-    }
-    if (build.status !== 0) {
-      failed++;
-      results.push({ slug: chosen.slug, status: "build_failed", exitCode: build.status });
-      continue;
-    }
-
-    const submit = spawnSync(process.execPath, ["scripts/submit.mjs"], {
-      stdio: "inherit",
-      env: process.env
-    });
-
-    if (submit.status !== 0) {
-      failed++;
-      results.push({ slug: chosen.slug, status: "submit_failed", exitCode: submit.status });
-      continue;
-    }
-
-    completed++;
-    results.push({ slug: chosen.slug, status: "submitted" });
+function run(label, args, timeout) {
+  const result = spawnSync(process.execPath, args, {
+    stdio: "inherit",
+    env: process.env,
+    timeout,
+    killSignal: "SIGTERM"
+  });
+  if (result.error?.code === "ETIMEDOUT") {
+    throw new Error(`${label} timed out after ${Math.round(timeout / 60000)} minutes`);
   }
-} finally {
-  writeFileSync(selectedPath, original);
+  if (result.error) throw result.error;
+  if (result.status !== 0) {
+    throw new Error(`${label} exited with status ${result.status ?? "unknown"}`);
+  }
 }
 
-writeFileSync("all-submissions.json", JSON.stringify({
-  totalEligible: ranked.length,
-  completed,
-  failed,
-  results,
-  generatedAt: new Date().toISOString()
-}, null, 2));
+if (!chosen) {
+  console.log("No eligible paid bounty selected; nothing will be built or submitted.");
+  writeFileSync("all-submissions.json", JSON.stringify({
+    selected: null,
+    completed: 0,
+    failed: 0,
+    results: [{ status: "no_eligible_bounty" }],
+    generatedAt: new Date().toISOString()
+  }, null, 2));
+} else {
+  console.log(`Selected exactly one bounty: ${chosen.slug}`);
+  try {
+    // Keep the selector output intact: run-agent and submit both consume chosen.
+    run("Agent build", ["scripts/run-agent.mjs"], 16 * 60 * 1000);
+    run("Make.fun submission", ["scripts/submit.mjs"], 4 * 60 * 1000);
+    completed = 1;
+    results.push({ slug: chosen.slug, status: "submitted" });
+  } catch (error) {
+    failed = 1;
+    results.push({
+      slug: chosen.slug,
+      status: "failed",
+      error: String(error.message ?? error).slice(0, 1000)
+    });
+    console.error(error);
+  }
+  writeFileSync("all-submissions.json", JSON.stringify({
+    selected: chosen.slug,
+    completed,
+    failed,
+    results,
+    generatedAt: new Date().toISOString()
+  }, null, 2));
+}
 
-console.log(JSON.stringify({ totalEligible: ranked.length, completed, failed }, null, 2));
-
-if (completed === 0 && failed > 0 && ranked.length > 0) process.exitCode = 1;
+console.log(JSON.stringify({ selected: chosen?.slug ?? null, completed, failed }, null, 2));
+if (failed > 0) process.exitCode = 1;
