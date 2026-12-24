@@ -77,8 +77,30 @@ if (agent === "local" || agent === "opencode") {
 }
 
 const bundle = resolve(kitDir, "transcripts.tar.gz");
-run("node", [cli, "bundle", "--repo", work, "--out", bundle], { cwd: kitDir, env: process.env, timeout: 180000 });
+
+// The current Make.fun source-bundle validator requires explicit provenance
+// metadata. Declare the actual harness/model used by this runner and declare
+// that no MCP server was used. The harness version is read from the installed
+// executable rather than invented.
+const harness = agent === "local" ? "opencode" : agent;
+let harnessVersion = "unknown";
+try {
+  const version = execFileSync(harness, ["--version"], { encoding: "utf8" }).trim();
+  if (version) harnessVersion = version.split("\\n")[0].trim();
+} catch {}
+
+const bundleArgs = [
+  cli, "bundle", "--repo", work, "--out", bundle,
+  "--harness", harness,
+  "--harness-version", harnessVersion,
+  "--provider", harness === "opencode" ? "opencode" : harness,
+  "--model", harness === "opencode" ? "opencode/big-pickle" : (process.env.AGENT_MODEL ?? "unknown"),
+  "--effort", process.env.AGENT_EFFORT ?? "default",
+  "--mcp", "none"
+];
+
+run("node", bundleArgs, { cwd: kitDir, env: process.env, timeout: 180000 });
 
 const sha = execFileSync("git", ["-C", work, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 writeFileSync("selected-commit.txt", sha + "\n");
-console.log(JSON.stringify({ slug, source: work, commit: sha }));
+console.log(JSON.stringify({ slug, source: work, commit: sha, harness, harnessVersion }));
