@@ -7,7 +7,7 @@ on:
       - "dashboard/wallet-status.json"
   workflow_dispatch:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
