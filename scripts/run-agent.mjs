@@ -104,10 +104,16 @@ runAgentPass(task);
 
 // Give the agent up to three repair cycles driven by the kit's own check output.
 const bundle = resolve(kitDir, "transcripts.tar.gz");
+let harnessVersion = "unknown";
+try {
+  const v = execFileSync("opencode", ["--version"], { encoding: "utf8" }).trim();
+  if (v) harnessVersion = v.split("\\n")[0].trim();
+} catch {}
+
 const bundleBase = [
   cli, "bundle", "--repo", work, "--out", bundle,
   "--harness", "opencode",
-  "--harness-version", "unknown",
+  "--harness-version", harnessVersion,
   "--provider", "opencode",
   "--model", "opencode/big-pickle",
   "--effort", process.env.AGENT_EFFORT ?? "default",
