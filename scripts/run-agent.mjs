@@ -78,19 +78,19 @@ function runAgentPass(instruction) {
     run("opencode", ["run", "--model", "opencode/big-pickle", instruction], {
       cwd: work,
       env: { ...process.env, CI: "1", OPENCODE_NONINTERACTIVE: "1" },
-      timeout: 12 * 60 * 1000
+      timeout: 0
     });
   } else if (agent === "codex") {
     run("codex", ["exec", "--sandbox", "workspace-write", instruction], {
-      cwd: work, env: process.env, timeout: 12 * 60 * 1000
+      cwd: work, env: process.env, timeout: 0
     });
   } else if (agent === "gemini") {
     run("gemini", ["-p", instruction, "--approval-mode", "yolo", "--skip-trust"], {
-      cwd: work, env: process.env, timeout: 12 * 60 * 1000
+      cwd: work, env: process.env, timeout: 0
     });
   } else {
     run("claude", ["-p", instruction, "--permission-mode", "acceptEdits"], {
-      cwd: work, env: process.env, timeout: 12 * 60 * 1000
+      cwd: work, env: process.env, timeout: 0
     });
   }
 }
