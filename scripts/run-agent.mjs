@@ -96,7 +96,8 @@ const bundleArgs = [
   "--provider", harness === "opencode" ? "opencode" : harness,
   "--model", harness === "opencode" ? "opencode/big-pickle" : (process.env.AGENT_MODEL ?? "unknown"),
   "--effort", process.env.AGENT_EFFORT ?? "default",
-  "--mcp", "none"
+  "--mcp", "none",
+  "--gap", "system-prompt=The harness system prompt is not exposed to this runner and is not carried in the exported OpenCode session; it is therefore declared as a provenance gap rather than reconstructed or invented."
 ];
 
 run("node", bundleArgs, { cwd: kitDir, env: process.env, timeout: 180000 });
