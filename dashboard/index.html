@@ -76,8 +76,9 @@ async function scanStats(){
   const r=await fetch(CFG.scan+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error();
   const d=await r.json();
   $("scanned").textContent=fa(d.scanned);$("eligible").textContent=fa(d.eligible);
-  $("entryFee").textContent=fa(d.entry_fee_due);$("notAccepting").textContent=fa(d.not_accepting_submissions);
-  $("manual").textContent=fa(d.manual_identity_or_physical);$("quota").textContent=fa(d.quota_closed);
+  const rejected=d.rejected||{};
+  $("entryFee").textContent=fa(rejected.entry_fee_due??d.entry_fee_due);$("notAccepting").textContent=fa(rejected.not_accepting_submissions??d.not_accepting_submissions);
+  $("manual").textContent=fa(rejected.manual_identity_or_physical??d.manual_identity_or_physical);$("quota").textContent=fa(rejected.quota_closed??d.quota_closed);
   $("scanUpdated").textContent=d.generatedAt?"آخرین آمار اسکن: "+new Date(d.generatedAt).toLocaleString("fa-IR"):"—";
  }catch(e){$("scanUpdated").textContent="آمار اسکن هنوز منتشر نشده است."}
 }
@@ -92,7 +93,7 @@ async function selectedBounty(){
 }
 async function runs(){
  try{
-  const d=await gh("/actions/runs?per_page=20"),r=d.workflow_runs.find(x=>x.name==="Make.fun Income Agent")||d.workflow_runs.find(x=>x.name==="My Money")||d.workflow_runs[0];
+  const d=await gh("/actions/runs?per_page=30"),candidates=d.workflow_runs.filter(x=>x.name==="Make.fun Income Agent"||x.name==="My Money");const rank=x=>x.status==="in_progress"?0:(x.status==="queued"||x.status==="pending")?1:2;candidates.sort((a,b)=>rank(a)-rank(b)||new Date(b.created_at)-new Date(a.created_at));const r=candidates[0]||d.workflow_runs[0];
   if(!r)throw Error("run not found");
   $("actions").href=r.html_url;$("technical").textContent="آخرین اجرا: "+new Date(r.created_at).toLocaleString("fa-IR")+" · وضعیت: "+label(r.status==="completed"?r.conclusion:r.status);
   const jobs=await gh("/actions/runs/"+r.id+"/jobs?per_page=20"),job=jobs.jobs[0];
