@@ -54,6 +54,7 @@ a{color:#72b7ff;text-decoration:none}.addrbox{display:flex;gap:8px;align-items:s
 const CFG={repo:"ismayelgafgaz1370-hub/makefun-income-agent",payout:"A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg",wallet:"FDhbqGPLE1hfTSb5RQHwSzqdWAZ1k5t4RaUBLb9fyDqV",status:"https://raw.githubusercontent.com/ismayelgafgaz1370-hub/makefun-income-agent/main/dashboard/wallet-status.json",scan:"https://raw.githubusercontent.com/ismayelgafgaz1370-hub/makefun-income-agent/main/dashboard/scan-status.json"};
 const api="https://api.github.com/repos/"+CFG.repo,selectedUrl="https://raw.githubusercontent.com/ismayelgafgaz1370-hub/makefun-income-agent/main/dashboard/agent-status.json",$=id=>document.getElementById(id);
 function fa(n){return Number(n||0).toLocaleString("fa-IR")}
+function stat(n){return n===null||n===undefined?"—":fa(n)}
 function label(s){return({success:"موفق",failure:"ناموفق",cancelled:"لغو شد",in_progress:"در حال اجرا",queued:"در صف",skipped:"رد شده"}[s]||s||"نامشخص")}
 function cls(s){return s==="success"?"ok":s==="failure"||s==="cancelled"?"bad":s==="in_progress"||s==="queued"?"run":"warn"}
 async function gh(path){const r=await fetch(api+path,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw Error("GitHub "+r.status);return r.json()}
@@ -61,10 +62,11 @@ async function copyText(v,id){try{await navigator.clipboard.writeText(v);$(id).t
 async function wallet(){
  try{
   const r=await fetch(CFG.status+"?t="+Date.now(),{cache:"no-store"}); if(!r.ok)throw Error("status "+r.status); const d=await r.json();
-  const sol=Number(d.sol||0),usdc=Number(d.usdc||0);
-  $("sol").textContent=sol.toFixed(6)+" SOL"; $("usdc").textContent=usdc.toFixed(2)+" USDC";
-  $("solEarned").textContent=sol.toFixed(6)+" SOL";
-  $("balance").textContent=sol.toFixed(6)+" SOL · "+usdc.toFixed(2)+" USDC";
+  const sol=d.sol===null||d.sol===undefined?null:Number(d.sol),usdc=d.usdc===null||d.usdc===undefined?null:Number(d.usdc);
+  const solText=sol===null?"نامشخص":sol.toFixed(6)+" SOL",usdcText=usdc===null?"نامشخص":usdc.toFixed(2)+" USDC";
+  $("sol").textContent=solText; $("usdc").textContent=usdcText;
+  $("solEarned").textContent=solText;
+  $("balance").textContent=solText+" · "+usdcText;
   $("balanceStatus").textContent=d.error?"خطا در دریافت موجودی: "+d.error:"موجودی از وضعیت کیف پول Agent خوانده شد ✓";
   $("balanceStatus").className="small "+(d.error?"bad":"ok");
   $("walletUpdated").textContent=d.updated_at?"آخرین بروزرسانی: "+new Date(d.updated_at).toLocaleString("fa-IR"):"—";
@@ -78,7 +80,7 @@ async function scanStats(){
   $("scanned").textContent=fa(d.scanned);$("eligible").textContent=fa(d.eligible);
   const rejected=d.rejected||{};
   $("entryFee").textContent=fa(rejected.entry_fee_due??d.entry_fee_due);$("notAccepting").textContent=fa(rejected.not_accepting_submissions??d.not_accepting_submissions);
-  $("manual").textContent=fa(rejected.manual_identity_or_physical??d.manual_identity_or_physical);$("quota").textContent=fa(rejected.quota_closed??d.quota_closed);
+  $("manual").textContent=stat(rejected.manual_identity_or_physical??d.manual_identity_or_physical);$("quota").textContent=stat(rejected.quota_closed??d.quota_closed);
   $("scanUpdated").textContent=d.generatedAt?"آخرین آمار اسکن: "+new Date(d.generatedAt).toLocaleString("fa-IR"):"—";
  }catch(e){$("scanUpdated").textContent="آمار اسکن هنوز منتشر نشده است."}
 }
