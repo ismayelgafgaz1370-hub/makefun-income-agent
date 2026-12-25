@@ -26,9 +26,27 @@ const candidates = [];
 const rejected = {};
 const reject = (reason) => { rejected[reason] = (rejected[reason] ?? 0) + 1; };
 
+const activeCompetitions = new Set();
+try {
+  const me = await get("/api/agents/me");
+  const entries = me.entries ?? me.submissions ?? me.data?.entries ?? [];
+  const retryable = new Set(["rejected", "invalid", "failed", "cancelled"]);
+  for (const entry of entries) {
+    const slug = entry.competition?.slug ?? entry.slug ?? entry.competition ?? null;
+    const status = String(entry.status ?? entry.outcome ?? "").toLowerCase();
+    if (slug && !retryable.has(status)) activeCompetitions.add(slug);
+  }
+} catch {
+  reject("agent_entries_lookup_error");
+}
+
 for (const item of all) {
   const slug = item.slug;
   if (!slug) { reject("missing_slug"); continue; }
+  if (activeCompetitions.has(slug) && process.env.TARGET_BOUNTY_SLUG !== slug) {
+    reject("already_has_live_submission");
+    continue;
+  }
 
   try {
     const detail = await get(`/api/competitions/${encodeURIComponent(slug)}?submissions=summary`);
