@@ -131,15 +131,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --hard origin/main
           git add dashboard/*.json payout-destination.json
           if git diff --cached --quiet; then
             echo "Dashboard unchanged."
             exit 0
           fi
-          git commit -m "chore: update agent dashboard" || true
-          git fetch origin main
-          git reset --soft origin/main
-          git commit -m "chore: update agent dashboard" || true
+          git commit -m "chore: update agent dashboard"
           git push origin HEAD:main
       - name: Upload diagnostics
         if: always()
