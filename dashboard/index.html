@@ -118,13 +118,13 @@ async function runs(){
   const r=await fetch(selectedUrl+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("وضعیت Agent هنوز منتشر نشده است");
   const d=await r.json();$("actions").href="https://github.com/"+CFG.repo+"/actions";
   const stage=String(d.stage||"").toLowerCase(), title=d.bounty_title||d.bounty_slug||"هیچ بونتی در حال کار نیست";$("currentBounty").textContent=title;
-  const map={selected:2,building:2,build:2,qa:3,testing:3,submitted:5,waiting:5,monitoring:5},active=map[stage]||0;
+  const map={selected:2,building:2,build:2,qa:3,testing:3,submitted:5,waiting:5,monitoring:5,failed:2},active=map[stage]||0;
   for(let i=1;i<=5;i++){const e=$("stage"+i);const done=active?i<active:false;e.textContent=done?"✅":"⬜";e.className=done?"ok":"warn";}
   if(stage==="waiting"){for(let i=1;i<=5;i++){$("stage"+i).textContent="✅";$("stage"+i).className="ok";}} else if(active){$("stage"+active).textContent="🔵";$("stage"+active).className="run";}
-  $("current").textContent=d.stage_fa||({selected:"بونتی انتخاب شد؛ آماده‌سازی و ساخت راه‌حل",building:"در حال ساخت راه‌حل…",qa:"در حال آزمایش و کنترل کیفیت…",submitted:"بونتی ارسال شد؛ منتظر داوری…",waiting:"منتظر داوری…"}[stage]||"در حال اجرای Agent…");
-  $("agentBadge").textContent=stage==="waiting"?"منتظر داوری":"در حال اجرا";$("agentBadge").className="status "+(stage==="waiting"?"warn":"run");
-  $("currentNote").textContent=d.selected_at?"آخرین بروزرسانی: "+new Date(d.selected_at).toLocaleString("fa-IR"):"وضعیت زنده Agent";
-  $("technical").textContent=(d.run_id?"اجرای #"+d.run_id+" · ":"")+"وضعیت از داشبورد Agent خوانده شد؛ بدون وابستگی به GitHub API.";
+  $("current").textContent=d.stage_fa||({selected:"بونتی انتخاب شد؛ آماده‌سازی و ساخت راه‌حل",building:"در حال ساخت راه‌حل…",qa:"در حال آزمایش و کنترل کیفیت…",submitted:"بونتی ارسال شد؛ منتظر داوری…",waiting:"منتظر داوری…",failed:"اجرای بونتی متوقف شد؛ خطا باید بررسی شود",no_eligible_bounty:"هیچ بونتی واجد شرایط نبود"}[stage]||"در حال اجرای Agent…");
+  $("agentBadge").textContent=stage==="waiting"?"منتظر داوری":stage==="failed"?"متوقف شد":stage==="no_eligible_bounty"?"بدون بونتی":"در حال اجرا";$("agentBadge").className="status "+(stage==="waiting"?"warn":stage==="failed"?"bad":stage==="no_eligible_bounty"?"warn":"run");
+  $("currentNote").textContent=(d.updated_at||d.selected_at)?"آخرین بروزرسانی: "+new Date(d.updated_at||d.selected_at).toLocaleString("fa-IR"):(d.error||"وضعیت زنده Agent");
+  $("technical").textContent=(d.run_id?"اجرای #"+d.run_id+" · ":"")+(d.error?"خطا: "+d.error:"وضعیت از داشبورد Agent خوانده شد؛ بدون وابستگی به GitHub API.");
   $("steps").innerHTML='<div class="step"><span>وضعیت زنده Agent</span><b class="ok">✓</b></div><div class="step"><span>شناسه اجرا</span><b>'+(d.run_id||"—")+'</b></div>';
  }catch(e){$("current").textContent="وضعیت Agent فعلاً منتشر نشده است";$("agentBadge").textContent="در انتظار بروزرسانی";$("agentBadge").className="status warn";$("currentNote").textContent=e.message}
 }
