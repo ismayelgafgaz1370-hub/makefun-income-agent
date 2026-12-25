@@ -115,10 +115,12 @@ async function submissions(){
   $("pendingCount").textContent=fa(pending.length)+" بونتی";
   $("pendingBounties").innerHTML=pending.length?pending.map((e,i)=>{
     const title=e.title||e.name||e.competition||"بونتی بدون نام";
-    const done=["won","winner","paid","rewarded"].includes(String(e.status||"").toLowerCase());
-    const status=done?"نتیجه ثبت شده":"منتظر داوری";
+    const state=String(e.status||"").toLowerCase();
+    const done=["won","winner","paid","rewarded"].includes(state);
+    const status=done?"🏆 نتیجه ثبت شده":"⏳ منتظر داوری";
+    const c=[["بررسی بونتی",true],["انتخاب بونتی",true],["ساخت راه‌حل",true],["آزمایش و کنترل کیفیت",true],["ارسال بونتی",true],["داوری",done],["دریافت جایزه",["paid","rewarded"].includes(state)],["منتظر داوری",!done]];
     const num=(i+1).toLocaleString("fa-IR");
-    return '<div class="step"><span><b>'+title+'</b><br><span class="small">'+status+'</span></span><b class="'+(done?"ok":"warn")+'">'+(done?"🏆":"✅")+" "+num+"</b></div>";
+    return '<section class="card hero" style="margin-top:8px"><div class="row"><div><div class="label">🎯 بونتی '+num+'</div><div class="value" style="font-size:18px">'+title+'</div></div><div class="status '+(done?"ok":"warn")+'">'+status+'</div></div><div class="steps">'+c.map(([n,d])=>'<div class="step"><span>'+n+'</span><b class="'+(d?"ok":"warn")+'">'+(d?"✅":"⬜")+"</b></div>").join("")+'</div></section>';
   }).join(""):'<div class="small">بونتی در انتظار داوری وجود ندارد.</div>';
   if(Array.isArray(d.prizes)&&d.prizes.length){$("earned").textContent=fa(d.prizes.reduce((s,p)=>s+Number(p.amount||p.reward||0),0))+" USDC";$("earnedNote").textContent="جایزه ثبت‌شده";}else{$("earned").textContent="۰ USDC";$("earnedNote").textContent="هنوز جایزه‌ای ثبت نشده";}
  }catch(e){$("submitted").textContent="—";$("wins").textContent="—";$("earned").textContent="—";$("earnedNote").textContent="گزارش ارسال‌ها هنوز آماده نیست"}
