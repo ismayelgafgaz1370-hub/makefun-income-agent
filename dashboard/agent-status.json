@@ -1,10 +1,10 @@
 {
-  "run_id": "51752451543",
-  "stage": "selected",
-  "stage_fa": "بونتی انتخاب شد؛ آماده‌سازی و ساخت راه‌حل",
+  "run_id": "51774640790",
+  "stage": "submitted",
+  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
   "bounty_slug": "u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3",
-  "bounty_title": "Write a deterministic BotArena bidding solution",
+  "bounty_title": "Write a deterministic BotArena bidding strategy",
   "score": 37,
-  "eligible": 43,
-  "selected_at": "2026-12-25T07:57:00.000Z"
+  "updated_at": "2026-12-25T11:12:55.753Z",
+  "submission_at": "2026-12-25T11:12:55.753Z"
 }
