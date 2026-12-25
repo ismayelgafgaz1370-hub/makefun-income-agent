@@ -75,16 +75,18 @@ jobs:
           GIT_USER_EMAIL: 363692475+ismayelgafgaz1370-hub@users.noreply.github.com
           CI: "1"
           MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
-        run: node scripts/run-all.mjs
+        run: |
           node scripts/publish-live-status.mjs "Build, QA and submit one best bounty"
+          node scripts/run-all.mjs
       - name: Monitor entries and claim ready rewards
         if: always()
         env:
           MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
           MAKEFUN_CREDENTIALS: ${{ runner.temp }}/makefun/credentials
           MAKEFUN_API_KEY: ${{ env.MAKEFUN_API_KEY }}
-        run: node scripts/monitor-and-claim.mjs
+        run: |
           node scripts/publish-live-status.mjs "Monitor entries and claim ready rewards"
+          node scripts/monitor-and-claim.mjs
       - name: Run secondary funded-job engine
         if: always()
         continue-on-error: true
@@ -103,8 +105,9 @@ jobs:
         if: always()
         env:
           PAYOUT_WALLET: ${{ env.PAYOUT_WALLET }}
-        run: printf '{"payout_wallet":"%s","updated_at":"%s"}\n' "$PAYOUT_WALLET" "$(date -u +%FT%TZ)" > payout-destination.json
+        run: |
           node scripts/publish-live-status.mjs "Record payout destination"
+          printf '{"payout_wallet":"%s","updated_at":"%s"}\n' "$PAYOUT_WALLET" "$(date -u +%FT%TZ)" > payout-destination.json
       - name: Publish wallet status
         if: always()
         continue-on-error: true
