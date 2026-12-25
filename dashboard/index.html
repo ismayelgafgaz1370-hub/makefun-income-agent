@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
+<!-- dashboard version 2026-12-25-fa -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Money</title>
 <style>
@@ -104,8 +105,8 @@ async function runs(){
   if(!job){$("current").textContent="در انتظار شروع Job…";return}
   const steps=job.steps||[],active=steps.find(s=>s.status==="in_progress");
   const names={"Set up job":"راه‌اندازی کار","Checkout":"آماده‌سازی اجرای مای‌مانی","Setup Node":"راه‌اندازی نود","Install dependencies":"نصب وابستگی‌ها","Install OpenCode":"نصب OpenCode","Prepare wallet":"آماده‌سازی کیف پول مای‌مانی","Authenticate":"احراز هویت","Scan and rank":"اسکن و رتبه‌بندی بونتی‌ها","Build, QA and submit one best bounty":"ساخت، آزمایش و ارسال بهترین بونتی","Monitor entries and claim ready rewards":"بررسی ارسال‌ها و دریافت پاداش‌های آماده","Run secondary funded-job engine":"اجرای موتور فرصت‌های درآمدی ثانویه","Record payout destination":"ثبت کیف پول مقصد","Publish wallet status":"بروزرسانی وضعیت کیف پول","Publish dashboard":"بروزرسانی داشبورد","Upload diagnostics":"ذخیره گزارش‌های فنی","Post Setup Node":"پایان راه‌اندازی نود","Post Checkout":"پایان آماده‌سازی"};
-  $("current").textContent=active?(names[active.name]||active.name):(job.conclusion==="success"?"چرخه اخیر کامل شد؛ منتظر چرخه بعدی هستم…":job.conclusion?"چرخه اخیر با وضعیت "+label(job.conclusion)+" تمام شد.":"در حال آماده‌سازی…");
-  $("steps").innerHTML=steps.map(s=>'<div class="step"><span>'+(names[s.name]||s.name)+'</span><b class="'+cls(s.status==="completed"?s.conclusion:s.status)+'">'+label(s.status==="completed"?s.conclusion:s.status)+'</b></div>').join("");
+  $("current").textContent=active?faStep(active.name):(job.conclusion==="success"?"چرخه اخیر کامل شد؛ منتظر چرخه بعدی هستم…":job.conclusion?"چرخه اخیر با وضعیت "+label(job.conclusion)+" تمام شد.":"در حال آماده‌سازی…");
+  const faStep=n=>names[n]||({"Set up job":"راه‌اندازی کار","Checkout":"آماده‌سازی اجرا","Setup Node":"راه‌اندازی نود","Install dependencies":"نصب وابستگی‌ها","Install OpenCode":"نصب OpenCode","Prepare wallet":"آماده‌سازی کیف پول","Authenticate":"احراز هویت","Scan and rank":"اسکن و رتبه‌بندی","Build, QA and submit one best bounty":"ساخت، آزمایش و ارسال بونتی","Monitor entries and claim ready rewards":"بررسی ارسال‌ها و دریافت پاداش","Run secondary funded-job engine":"اجرای فرصت‌های درآمدی ثانویه","Record payout destination":"ثبت کیف پول مقصد","Publish wallet status":"بروزرسانی وضعیت کیف پول","Publish dashboard":"بروزرسانی داشبورد","Upload diagnostics":"ذخیره گزارش‌های فنی","Post Setup Node":"پایان راه‌اندازی نود","Post Checkout":"پایان آماده‌سازی"}[n]||n); $("steps").innerHTML=steps.map(s=>'<div class="step"><span>'+faStep(s.name)+'</span><b class="'+cls(s.status==="completed"?s.conclusion:s.status)+'">'+label(s.status==="completed"?s.conclusion:s.status)+'</b></div>').join("");
   if(job.conclusion==="success")$("technical").textContent+=" · همه مراحل آخرین اجرا با موفقیت تمام شده‌اند";
  }catch(e){$("current").textContent="در حال بررسی وضعیت Agent…";$("technical").textContent=e.message}
 }
