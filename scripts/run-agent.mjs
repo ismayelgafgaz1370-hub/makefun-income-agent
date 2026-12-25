@@ -99,9 +99,17 @@ function runAgentPass(instruction) {
 // This is deterministic and prevents a denied/failed model shell action from leaving
 // out mandatory entry files such as main.ts and the starter vendor files.
 const starterDir = resolve(kitDir, "starter");
-if (existsSync(starterDir)) {
-  const { cpSync } = await import("node:fs");
-  cpSync(starterDir, work, { recursive: true, force: false, errorOnExist: false });
+if (!existsSync(starterDir)) throw new Error("Official Make.fun starter directory is missing from the kit.");
+
+const { cpSync, statSync } = await import("node:fs");
+
+// Seed the starter deterministically. Do not rely on the model shell/tool permission
+// for mandatory files: the grader requires these files to exist before the model runs.
+for (const name of ["main.ts", "main.py", "serve.ts", "vendor", "package.json"]) {
+  const src = resolve(starterDir, name);
+  if (!existsSync(src)) continue;
+  const dst = resolve(work, name);
+  cpSync(src, dst, { recursive: true, force: true });
 }
 mkdirSync(resolve(work, "screenshots"), { recursive: true });
 
@@ -109,6 +117,14 @@ mkdirSync(resolve(work, "screenshots"), { recursive: true });
 run("node", [cli, "init", "--license", "MIT", "--keypair", keypair], {
   cwd: work, env: { ...process.env, MAKEFUN_KEYPAIR: keypair }, timeout: 180000
 });
+
+// Preflight mandatory submission assets. The model may replace starter files, but it
+// must never be able to finish with an empty/invalid submission root.
+const entryCandidates = ["main.ts", "main.py"];
+if (!entryCandidates.some(name => existsSync(resolve(work, name)))) {
+  throw new Error("Preflight failed: no main.ts or main.py at project root after starter init.");
+}
+if (!existsSync(resolve(work, "screenshots"))) mkdirSync(resolve(work, "screenshots"), { recursive: true });
 
 runAgentPass(task);
 
