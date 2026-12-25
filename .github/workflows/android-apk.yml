@@ -46,6 +46,7 @@ jobs:
           unzip -q /tmp/gradle.zip -d /tmp
           echo "/tmp/gradle-8.10.2/bin" >> "$GITHUB_PATH"
 
+      # APK build is isolated on srarash-apk; My Money main workflow is untouched.
       - name: Build debug APK
         working-directory: android
         run: gradle --no-daemon assembleDebug
