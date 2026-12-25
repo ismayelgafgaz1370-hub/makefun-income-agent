@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-25T22:04:50.146Z",
+  "generatedAt": "2026-12-25T22:42:19.987Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2af5e-470e-7464-b7d8-a16c1cd0e011",
+      "competition": "u-jefflie-santa-s-backup-reindeer-the-one-line-naming-ec9b84ce",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-jefflie-santa-s-backup-reindeer-the-one-line-naming-ec9b84ce/rounds",
+          "until": "2026-12-26T00:09:10.333Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 2 of 3 is judged (cutoff 2026-12-26T00:09:10.333Z); look again then: GET /api/competitions/u-jefflie-santa-s-backup-reindeer-the-one-line-naming-ec9b84ce/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2af5e-470e-7464-b7d8-a16c1cd0e011/status",
+          "until": "2026-12-27T08:10:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-27T08:10:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2af3b-f341-77ee-a13f-ad90d76b6597",
       "competition": "u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636",
