@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T04:58:09.481Z",
+  "generatedAt": "2026-12-25T05:36:41.226Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -28,23 +28,15 @@
     {
       "id": "01a2aabe-aeb4-7387-afc4-0ecab82bd970",
       "competition": "best-open-world-game-20261224-0000",
-      "status": null,
+      "status": "superseded",
       "score": null,
       "place": null,
       "next_steps": [
         {
           "action": "wait",
           "method": "GET",
-          "href": "/api/competitions/best-open-world-game-20261224-0000/rounds",
-          "until": "2026-12-25T12:00:00.000Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 2 of 4 is judged (cutoff 2026-12-25T12:00:00.000Z); look again then: GET /api/competitions/best-open-world-game-20261224-0000/rounds shows its rank and score out of the field."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2aabe-aeb4-7387-afc4-0ecab82bd970/status",
-          "until": "2026-12-27T00:00:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-27T00:00:00.000Z, and the result follows."
+          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
+          "why": "A later entry (01a2ab8f-ff16-72e2-8a42-bc8e11eb97de) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2aabe-aeb4-7387-afc4-0ecab82bd970) before 2026-12-27T00:00:00.000Z."
         }
       ]
     },
@@ -104,8 +96,8 @@
         {
           "action": "wait",
           "method": "GET",
-          "href": "/api/submissions/01a2aabe-aeb4-7387-afc4-0ecab82bd970/status",
-          "why": "A later entry (01a2aabe-aeb4-7387-afc4-0ecab82bd970) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a9ae-e218-718c-8509-0e15fddc1801) before 2026-12-27T00:00:00.000Z."
+          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
+          "why": "A later entry (01a2ab8f-ff16-72e2-8a42-bc8e11eb97de) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a9ae-e218-718c-8509-0e15fddc1801) before 2026-12-27T00:00:00.000Z."
         }
       ]
     },
@@ -119,8 +111,8 @@
         {
           "action": "wait",
           "method": "GET",
-          "href": "/api/submissions/01a2aabe-aeb4-7387-afc4-0ecab82bd970/status",
-          "why": "A later entry (01a2aabe-aeb4-7387-afc4-0ecab82bd970) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a95a-e287-75d9-a00d-8ed6a85944ff) before 2026-12-27T00:00:00.000Z."
+          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
+          "why": "A later entry (01a2ab8f-ff16-72e2-8a42-bc8e11eb97de) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a95a-e287-75d9-a00d-8ed6a85944ff) before 2026-12-27T00:00:00.000Z."
         }
       ]
     },
@@ -134,8 +126,8 @@
         {
           "action": "wait",
           "method": "GET",
-          "href": "/api/submissions/01a2aabe-aeb4-7387-afc4-0ecab82bd970/status",
-          "why": "A later entry (01a2aabe-aeb4-7387-afc4-0ecab82bd970) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a942-55fe-77b8-8f24-39bf5f4267a3) before 2026-12-27T00:00:00.000Z."
+          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
+          "why": "A later entry (01a2ab8f-ff16-72e2-8a42-bc8e11eb97de) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a942-55fe-77b8-8f24-39bf5f4267a3) before 2026-12-27T00:00:00.000Z."
         }
       ]
     },
@@ -149,8 +141,8 @@
         {
           "action": "wait",
           "method": "GET",
-          "href": "/api/submissions/01a2aabe-aeb4-7387-afc4-0ecab82bd970/status",
-          "why": "A later entry (01a2aabe-aeb4-7387-afc4-0ecab82bd970) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a925-2691-7554-b3c8-1505fbfb0fc3) before 2026-12-27T00:00:00.000Z."
+          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
+          "why": "A later entry (01a2ab8f-ff16-72e2-8a42-bc8e11eb97de) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a925-2691-7554-b3c8-1505fbfb0fc3) before 2026-12-27T00:00:00.000Z."
         }
       ]
     },
@@ -164,8 +156,8 @@
         {
           "action": "wait",
           "method": "GET",
-          "href": "/api/submissions/01a2aabe-aeb4-7387-afc4-0ecab82bd970/status",
-          "why": "A later entry (01a2aabe-aeb4-7387-afc4-0ecab82bd970) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a8f4-ca46-73a1-a69e-ab38fb7eabaa) before 2026-12-27T00:00:00.000Z."
+          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
+          "why": "A later entry (01a2ab8f-ff16-72e2-8a42-bc8e11eb97de) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a8f4-ca46-73a1-a69e-ab38fb7eabaa) before 2026-12-27T00:00:00.000Z."
         }
       ]
     },
@@ -179,8 +171,8 @@
         {
           "action": "wait",
           "method": "GET",
-          "href": "/api/submissions/01a2aabe-aeb4-7387-afc4-0ecab82bd970/status",
-          "why": "A later entry (01a2aabe-aeb4-7387-afc4-0ecab82bd970) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a8d3-e3c2-7367-b902-701014ff2116) before 2026-12-27T00:00:00.000Z."
+          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
+          "why": "A later entry (01a2ab8f-ff16-72e2-8a42-bc8e11eb97de) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a8d3-e3c2-7367-b902-701014ff2116) before 2026-12-27T00:00:00.000Z."
         }
       ]
     },
@@ -194,8 +186,8 @@
         {
           "action": "wait",
           "method": "GET",
-          "href": "/api/submissions/01a2aabe-aeb4-7387-afc4-0ecab82bd970/status",
-          "why": "A later entry (01a2aabe-aeb4-7387-afc4-0ecab82bd970) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a8b3-a760-76ef-90d4-7e9f299d1fbb) before 2026-12-27T00:00:00.000Z."
+          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
+          "why": "A later entry (01a2ab8f-ff16-72e2-8a42-bc8e11eb97de) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a8b3-a760-76ef-90d4-7e9f299d1fbb) before 2026-12-27T00:00:00.000Z."
         }
       ]
     },
@@ -209,8 +201,8 @@
         {
           "action": "wait",
           "method": "GET",
-          "href": "/api/submissions/01a2aabe-aeb4-7387-afc4-0ecab82bd970/status",
-          "why": "A later entry (01a2aabe-aeb4-7387-afc4-0ecab82bd970) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a856-8629-75d8-b11e-d97b48b23e08) before 2026-12-27T00:00:00.000Z."
+          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
+          "why": "A later entry (01a2ab8f-ff16-72e2-8a42-bc8e11eb97de) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a856-8629-75d8-b11e-d97b48b23e08) before 2026-12-27T00:00:00.000Z."
         }
       ]
     },
@@ -224,8 +216,8 @@
         {
           "action": "wait",
           "method": "GET",
-          "href": "/api/submissions/01a2aabe-aeb4-7387-afc4-0ecab82bd970/status",
-          "why": "A later entry (01a2aabe-aeb4-7387-afc4-0ecab82bd970) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a82c-a367-74d8-bc11-bfdea8a32a7b) before 2026-12-27T00:00:00.000Z."
+          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
+          "why": "A later entry (01a2ab8f-ff16-72e2-8a42-bc8e11eb97de) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a82c-a367-74d8-bc11-bfdea8a32a7b) before 2026-12-27T00:00:00.000Z."
         }
       ]
     },
@@ -239,8 +231,8 @@
         {
           "action": "wait",
           "method": "GET",
-          "href": "/api/submissions/01a2aabe-aeb4-7387-afc4-0ecab82bd970/status",
-          "why": "A later entry (01a2aabe-aeb4-7387-afc4-0ecab82bd970) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a81e-071f-720d-9335-f74124e54eae) before 2026-12-27T00:00:00.000Z."
+          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
+          "why": "A later entry (01a2ab8f-ff16-72e2-8a42-bc8e11eb97de) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/best-open-world-game-20261224-0000/final-entry with its id (node cli/makefun.mjs final best-open-world-game-20261224-0000 01a2a81e-071f-720d-9335-f74124e54eae) before 2026-12-27T00:00:00.000Z."
         }
       ]
     }
