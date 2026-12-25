@@ -47,7 +47,6 @@ a{color:#72b7ff;text-decoration:none}.addrbox{display:flex;gap:8px;align-items:s
 </div>
 
 <section class="card" style="margin-top:14px"><div class="label">🎯 بونتی فعال مای‌مانی</div><div id="bountyTitle" class="value" style="font-size:18px">در حال دریافت نام بونتی…</div><div id="bountySlug" class="small">—</div><div id="bountyMeta" class="small" style="margin-top:7px">—</div></section>
-<section class="card" style="margin-top:14px"><div class="label">🏆 بونتی‌های قبلی و وضعیت جایزه</div><div id="history" class="steps"><div class="small">در حال دریافت سابقه بونتی‌ها…</div></div></section>
 <section class="card" style="margin-top:14px"><div class="label">⚙️ الان دقیقاً چه کاری انجام می‌دهد؟</div><div id="current" class="value" style="font-size:18px">در حال بررسی…</div><div id="steps" class="steps"></div></section>
 <section class="card" style="margin-top:14px"><div class="label">⚙️ جزئیات فنی</div><div id="technical" class="small">—</div><div style="margin-top:10px"><a id="actions" target="_blank">مشاهده GitHub Actions</a></div></section>
 </main>
@@ -108,33 +107,6 @@ async function runs(){
   if(job.conclusion==="success")$("technical").textContent+=" · همه مراحل آخرین Job با موفقیت تمام شده‌اند";
  }catch(e){$("current").textContent="در حال بررسی وضعیت Agent…";$("technical").textContent=e.message}
 }
-
-async function history(){
- try{
-  const r=await fetch("submissions-status.json?t="+Date.now(),{cache:"no-store"});
-  if(!r.ok)throw Error();
-  const d=await r.json();
-  const entries=d.entries||[], prizes=d.prizes||[];
-  const prizeByComp={};
-  prizes.forEach(p=>{const k=p.competition||p.slug||""; if(k) prizeByComp[k]=p;});
-  if(!entries.length){
-    $("history").innerHTML='<div class="small">هنوز بونتی ارسال‌شده‌ای برای نمایش ثبت نشده.</div>';
-    return;
-  }
-  const statusText=e=>{
-    if(e.place!==null&&e.place!==undefined)return "رتبه "+fa(e.place);
-    if(e.score!==null&&e.score!==undefined)return "امتیاز "+e.score+" · منتظر اعلام رتبه/جایزه";
-    if(e.status)return label(e.status);
-    return "منتظر داوری";
-  };
-  $("history").innerHTML=entries.map(e=>{
-    const comp=e.competition||"بونتی بدون نام";
-    const p=prizeByComp[comp];
-    const prizeText=p ? (p.amount_usd!==null&&p.amount_usd!==undefined ? "جایزه: $"+p.amount_usd+" · "+label(p.status||"نامشخص") : "وضعیت جایزه: "+label(p.status||"نامشخص")) : "جایزه هنوز ثبت نشده";
-    return '<div class="step"><div><b>'+comp+'</b><div class="small" style="margin-top:5px">ارسال: '+(e.id||"—")+'</div><div class="small" style="margin-top:3px">'+prizeText+'</div></div><b class="'+(e.place!==null&&e.place!==undefined?"ok":"warn")+'">'+statusText(e)+'</b></div>';
-  }).join("");
- }catch(e){$("history").innerHTML='<div class="small bad">سابقه بونتی‌ها فعلاً در دسترس نیست.</div>'}
-}
-async function refresh(){await Promise.all([wallet(),scanStats(),selectedBounty(),runs(),history()])}
+async function refresh(){await Promise.all([wallet(),scanStats(),selectedBounty(),runs()])}
 $("actions").href="https://github.com/"+CFG.repo+"/actions";refresh();setInterval(refresh,20000);
 </script></body></html>
