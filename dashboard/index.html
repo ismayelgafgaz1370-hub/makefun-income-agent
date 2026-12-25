@@ -77,9 +77,10 @@ function cls(s){return s==="success"?"ok":s==="failure"||s==="cancelled"?"bad":s
 async function gh(path){const r=await fetch(api+path,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw Error("GitHub "+r.status);return r.json()}
 async function copyText(v,id){try{await navigator.clipboard.writeText(v);$(id).textContent="کپی شد ✓"}catch(e){$(id).textContent=v}}
 async function wallet(){
+ let liveWallet=CFG.wallet;
  try{const r=await fetch(CFG.status+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("status "+r.status);const d=await r.json();const sol=d.sol==null?null:Number(d.sol),usdc=d.usdc==null?null:Number(d.usdc);const txt=sol==null?"نامشخص":sol.toFixed(6)+" SOL";const ut=usdc==null?"نامشخص":usdc.toFixed(2)+" USDC";$("balance").textContent=txt+" · "+ut;$("balanceStatus").textContent=d.error?"آخرین دریافت موجودی ناموفق بود؛ تلاش بعدی در چرخه بعدی انجام می‌شود.":"موجودی از وضعیت کیف پول Agent خوانده شد ✓";$("balanceStatus").className="small "+(d.error?"warn":"ok");$("walletUpdated").textContent=d.updated_at?"آخرین بروزرسانی: "+new Date(d.updated_at).toLocaleString("fa-IR"):"—";
  }catch(e){$("balance").textContent="نامشخص";$("balanceStatus").textContent=e.message;$("balanceStatus").className="small bad"}
- const liveWallet=d?.wallet||CFG.wallet;$("wallet").textContent=liveWallet;$("payout").textContent=CFG.payout;$("solscanWallet").href="https://solscan.io/account/"+liveWallet;
+ liveWallet=d?.wallet||CFG.wallet;$("wallet").textContent=liveWallet;$("payout").textContent=CFG.payout;$("solscanWallet").href="https://solscan.io/account/"+liveWallet;
 }
 async function scanStats(){
  try{const r=await fetch(CFG.scan+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error();const d=await r.json();$("scanned").textContent=fa(d.scanned);$("eligible").textContent=fa(d.eligible);const x=d.rejected||{};$("entryFee").textContent=fa(x.entry_fee_due??d.entry_fee_due);$("notAccepting").textContent=fa(x.not_accepting_submissions??d.not_accepting_submissions);$("manual").textContent=stat(x.manual_identity_or_physical??d.manual_identity_or_physical);$("quota").textContent=stat(x.quota_closed??d.quota_closed);$("scanUpdated").textContent=d.generatedAt?"آخرین بروزرسانی: "+new Date(d.generatedAt).toLocaleString("fa-IR"):"—";
