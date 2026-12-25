@@ -1,7 +1,23 @@
 {
-  "generatedAt": "2026-12-25T12:56:09.060Z",
+  "generatedAt": "2026-12-25T13:26:35.646Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2ad61-7ba9-761b-ba81-498f43963ddc",
+      "competition": "u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2ad61-7ba9-761b-ba81-498f43963ddc/status",
+          "until": "2026-12-28T16:00:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-28T16:00:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2ad45-9da6-74f3-9a39-a1f8bd1d4409",
       "competition": "u-luna-dev-exact-set-cover-benchmark-python-1efc1918",
