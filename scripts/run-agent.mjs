@@ -105,6 +105,25 @@ run("node", [cli, "init", "--license", "MIT", "--keypair", keypair], {
 
 const { cpSync } = await import("node:fs");
 
+function publishStage(stage, stage_fa) {
+  try {
+    mkdirSync("dashboard", { recursive: true });
+    writeFileSync("dashboard/agent-status.json", JSON.stringify({
+      run_id: process.env.GITHUB_RUN_ID ?? null,
+      stage,
+      stage_fa,
+      bounty_slug: slug,
+      bounty_title: selected.title ?? selected.name ?? slug,
+      score: selected.score ?? null,
+      selected_at: new Date().toISOString()
+    }, null, 2) + "\n");
+  } catch (e) {
+    console.log(`Dashboard stage update skipped: ${e.message}`);
+  }
+}
+
+publishStage("building", "بونتی انتخاب شد؛ در حال ساخت راه‌حل");
+
 // Seed the official starter when the kit provides one. Do not rely on model shell
 // permissions for mandatory files. If there is no starter directory, keep the files
 // created by the kit's init command and let the agent build from the kit-native layout.
@@ -121,14 +140,12 @@ if (existsSync(starterDir)) {
 }
 mkdirSync(resolve(work, "screenshots"), { recursive: true });
 
-// Preflight mandatory submission assets. The model may replace starter files, but it
-// must never be able to finish with an empty/invalid submission root.
-const entryCandidates = ["main.ts", "main.py"];
-if (!entryCandidates.some(name => existsSync(resolve(work, name)))) {
-  throw new Error("Preflight failed: no main.ts or main.py at project root after starter init.");
-}
+// Do not require a fixed entry filename before the agent runs. Some competitions use
+// kit-specific layouts, and enforcing main.ts/main.py here prevented the agent from
+// ever seeing the task and creating the correct project structure. The kit checker is
+// the authoritative validator after the agent has finished.
 if (!existsSync(resolve(work, "screenshots"))) mkdirSync(resolve(work, "screenshots"), { recursive: true });
-
+publishStage("building", "در حال ساخت راه‌حل");
 runAgentPass(task);
 
 // Give the agent up to three repair cycles driven by the kit's own check output.
@@ -151,6 +168,7 @@ const bundleBase = [
 ];
 
 let lastCheck = "";
+publishStage("qa", "ساخت اولیه انجام شد؛ در حال آزمایش و کنترل کیفیت");
 for (let pass = 1; pass <= 3; pass++) {
   try {
     run("node", bundleBase, { cwd: kitDir, env: process.env, timeout: 180000 });
