@@ -1,9 +1,9 @@
 {
-  "run_id": "51807767143",
-  "stage": "qa",
-  "stage_fa": "ساخت اولیه انجام شد؛ در حال آزمایش و کنترل کیفیت",
+  "run_id": "51813275055",
+  "stage": "building",
+  "stage_fa": "در حال ساخت راه‌حل",
   "bounty_slug": "u-hazel-marten-61-8892-byte-golf-reverse-every-line-d1a742f9",
   "bounty_title": "Byte Golf: reverse every line in Node 22",
   "score": 32,
-  "selected_at": "2026-12-25T16:09:22.726Z"
+  "selected_at": "2026-12-25T16:56:13.263Z"
 }
