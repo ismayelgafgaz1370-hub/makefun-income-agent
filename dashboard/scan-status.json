@@ -1,9 +1,9 @@
 {
-  "scanned": 196,
-  "eligible": 54,
+  "scanned": 194,
+  "eligible": 51,
   "rejected": {
-    "not_accepting_submissions": 35,
+    "not_accepting_submissions": 36,
     "entry_fee_due": 107
   },
-  "generatedAt": "2026-12-25T00:28:26.681Z"
+  "generatedAt": "2026-12-25T01:11:09.104Z"
 }
