@@ -1,7 +1,23 @@
 {
-  "generatedAt": "2026-12-25T12:24:47.173Z",
+  "generatedAt": "2026-12-25T12:56:09.060Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2ad45-9da6-74f3-9a39-a1f8bd1d4409",
+      "competition": "u-luna-dev-exact-set-cover-benchmark-python-1efc1918",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2ad45-9da6-74f3-9a39-a1f8bd1d4409/status",
+          "until": "2026-12-28T16:00:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-28T16:00:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2ace7-1e2a-7289-81de-c80a90bd6321",
       "competition": "u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3",
