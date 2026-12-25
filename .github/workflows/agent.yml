@@ -112,10 +112,24 @@ jobs:
           (async () => {
             const fs=require("node:fs");
             const {Keypair}=require("@solana/web3.js");
+            const raw=JSON.parse(fs.readFileSync(process.env.MAKEFUN_KEYPAIR,"utf8"));
+            const bytes=Array.isArray(raw)?Uint8Array.from(raw):Uint8Array.from(raw.secretKey||raw);
+            const wallet=Keypair.fromSecretKey(bytes).publicKey.toBase58();
             const endpoints=["https://api.mainnet-beta.solana.com","https://solana-rpc.publicnode.com","https://rpc.ankr.com/solana"];
-            const mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGkGZwyTDt1v";
-            const tokenProgram="TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
-fs.mkdirSync("dashboard",{recursive:true});
+            const mint="EPjFWdd5AufTS6Yq6x8p7vT9hJ3Yx2mQ3Qq6uG1Z2"; 
+            let sol=null,usdc=null,rpc=null,lastError=null;
+            for(const endpoint of endpoints){
+              try{
+                const post=async(method,params)=>{const r=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});if(!r.ok)throw Error("HTTP "+r.status);const j=await r.json();if(j.error)throw Error(j.error.message||"RPC error");return j.result;};
+                const bal=await post("getBalance",[wallet]);
+                sol=Number(bal.value||0)/1e9;
+                const tok=await post("getTokenAccountsByOwner",[wallet,{programId:"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"},{encoding:"jsonParsed"}]);
+                usdc=0;
+                for(const a of (tok.value||[])){const info=a.account?.data?.parsed?.info;if(info?.mint==="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGkGZwyTDt1v")usdc+=Number(info.tokenAmount?.uiAmount||0);}
+                rpc=endpoint;break;
+              }catch(e){lastError=e;}
+            }
+            fs.mkdirSync("dashboard",{recursive:true});
             fs.writeFileSync("dashboard/wallet-status.json",JSON.stringify({wallet,sol,usdc,rpc,updated_at:new Date().toISOString(),error:sol===null?(lastError?.message||"RPC unavailable"):null},null,2)+"\n");
           })().catch(e=>{console.error(e);process.exitCode=1;});
           NODE
