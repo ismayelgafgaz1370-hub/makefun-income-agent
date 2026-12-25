@@ -69,7 +69,6 @@ jobs:
           node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("scan.json","utf8")); const r=x.rejected||{}; fs.mkdirSync("dashboard",{recursive:true}); fs.writeFileSync("dashboard/scan-status.json", JSON.stringify({scanned:Number(x.scanned||0),eligible:Number(x.eligibleWindow||0),rejected:r,generatedAt:x.generatedAt||new Date().toISOString()},null,2)+"\n")'
           node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("selected.json","utf8")); const b=x.chosen||null; fs.mkdirSync("dashboard",{recursive:true}); fs.writeFileSync("dashboard/agent-status.json",JSON.stringify({run_id:process.env.GITHUB_RUN_ID,stage:b?"selected":"no_eligible_bounty",stage_fa:b?"بونتی انتخاب شد؛ آماده‌سازی و ساخت راه‌حل":"هیچ بونتی واجد شرایط نبود",bounty_slug:b?.slug??null,bounty_title:b?.title??b?.name??b?.slug??null,score:b?.score??null,eligible:x.totalEligible??0,selected_at:new Date().toISOString()},null,2)); console.log(JSON.stringify({chosen:b?.slug??null,score:b?.score??null,eligible:x.totalEligible??0},null,2))'
       - name: Build, QA and submit one best bounty
-        continue-on-error: true
         env:
           AGENT_HARNESS: opencode
           OPENCODE_NONINTERACTIVE: "1"
