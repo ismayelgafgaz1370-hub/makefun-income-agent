@@ -115,13 +115,8 @@ jobs:
             const {Keypair}=require("@solana/web3.js");
             const endpoints=["https://api.mainnet-beta.solana.com","https://solana-rpc.publicnode.com","https://rpc.ankr.com/solana"];
             const mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGkGZwyTDt1v";
-            const raw=JSON.parse(fs.readFileSync(process.env.MAKEFUN_KEYPAIR));
-            const bytes=Array.isArray(raw)?Uint8Array.from(raw):Uint8Array.from(raw.secretKey||raw);
-            const wallet=Keypair.fromSecretKey(bytes).publicKey.toBase58();
-            async function call(endpoint,method,params){const r=await fetch(endpoint,{method,headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});if(!r.ok)throw new Error("RPC HTTP "+r.status);const j=await r.json();if(j.error)throw new Error(j.error.message);return j.result;}
-            let sol=null,usdc=null,rpc=null,lastError=null;
-            for(const endpoint of endpoints){try{const b=await call(endpoint,"getBalance",[wallet,{commitment:"finalized"}]);const t=await call(endpoint,"getTokenAccountsByOwner",[wallet,{mint},{encoding:"jsonParsed",commitment:"finalized"}]);sol=Number(b.value||0)/1e9;usdc=(t.value||[]).reduce((s,x)=>s+Number(x.account.data.parsed.info.tokenAmount.uiAmountString||0),0);rpc=endpoint;break;}catch(e){lastError=e;}}
-            fs.mkdirSync("dashboard",{recursive:true});
+            const tokenProgram="TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
+fs.mkdirSync("dashboard",{recursive:true});
             fs.writeFileSync("dashboard/wallet-status.json",JSON.stringify({wallet,sol,usdc,rpc,updated_at:new Date().toISOString(),error:sol===null?(lastError?.message||"RPC unavailable"):null},null,2)+"\n");
           })().catch(e=>{console.error(e);process.exitCode=1;});
           NODE
