@@ -42,4 +42,16 @@ run([
   "--title", title, "--bundle", bundle, "--keypair", process.env.MAKEFUN_KEYPAIR
 ]);
 
+try {
+  const fs = await import("node:fs");
+  fs.mkdirSync("dashboard", { recursive: true });
+  fs.writeFileSync("dashboard/agent-status.json", JSON.stringify({
+    run_id: process.env.GITHUB_RUN_ID ?? null,
+    stage: "submitted",
+    stage_fa: "بونتی با موفقیت ارسال شد؛ منتظر داوری",
+    bounty_slug: slug,
+    bounty_title: selected.title ?? slug,
+    submission_at: new Date().toISOString()
+  }, null, 2) + "\n");
+} catch (e) { console.log(`Dashboard submission stage update skipped: ${e.message}`); }
 console.log(JSON.stringify({ submitted: true, slug }));
