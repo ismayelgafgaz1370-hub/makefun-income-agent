@@ -1,11 +1,9 @@
 {
-  "run_id": "51797546620",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36",
-  "bounty_title": "Whitespace Squeezer: fastest Node 22 normalizer",
+  "run_id": "51802846282",
+  "stage": "qa",
+  "stage_fa": "ساخت اولیه انجام شد؛ در حال آزمایش و کنترل کیفیت",
+  "bounty_slug": "u-hazel-marten-61-8892-byte-golf-reverse-every-line-d1a742f9",
+  "bounty_title": "Byte Golf: reverse every line in Node 22",
   "score": 32,
-  "updated_at": "2026-12-25T14:21:21.904Z",
-  "submission_at": "2026-12-25T14:21:21.904Z",
-  "attempt": 1
+  "selected_at": "2026-12-25T15:07:29.321Z"
 }
