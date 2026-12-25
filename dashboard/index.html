@@ -48,6 +48,17 @@ details{margin-top:10px}summary{cursor:pointer;color:#aab3c2;font-size:13px}
 </div>
 
 <section class="card" style="margin-top:10px">
+<div class="label">💰 چرخه واقعی درآمد</div>
+<div class="steps">
+<div class="step"><span>۱. بونتی/ارسال ثبت شد</span><b id="moneyStep1" class="warn">⬜</b></div>
+<div class="step"><span>۲. نتیجه و جایزه تأیید شد</span><b id="moneyStep2" class="warn">⬜</b></div>
+<div class="step"><span>۳. پاداش قابل دریافت شد</span><b id="moneyStep3" class="warn">⬜</b></div>
+<div class="step"><span>۴. پول داخل کیف پول و قابل برداشت است</span><b id="moneyStep4" class="warn">⬜</b></div>
+</div>
+<div id="moneyFlowNote" class="small" style="margin-top:8px">مایمانی فقط بعد از مشاهده وضعیت واقعی پرداخت، مرحله را سبز می‌کند.</div>
+</section>
+
+<section class="card" style="margin-top:10px">
 <div class="row"><div><div class="label">⏳ بونتی‌های در انتظار داوری</div><div id="pendingCount" class="small">در حال دریافت…</div></div></div>
 <div id="pendingBounties" class="steps pending-scroll" style="margin-top:8px"></div>
 </section>
