@@ -98,17 +98,18 @@ async function selectedBounty(){
 }
 async function runs(){
  try{
-  const d=await gh("/actions/runs?per_page=30"),candidates=d.workflow_runs.filter(x=>x.name==="Make.fun Income Agent"||x.name==="My Money");const rank=x=>x.status==="in_progress"?0:(x.status==="queued"||x.status==="pending")?1:2;candidates.sort((a,b)=>rank(a)-rank(b)||new Date(b.created_at)-new Date(a.created_at));const r=candidates[0]||d.workflow_runs[0];
-  if(!r)throw Error("اجرای فعالی پیدا نشد");
-  $("actions").href=r.html_url;$("technical").textContent="آخرین اجرا: "+new Date(r.created_at).toLocaleString("fa-IR")+" · وضعیت: "+label(r.status==="completed"?r.conclusion:r.status);
-  const jobs=await gh("/actions/runs/"+r.id+"/jobs?per_page=20"),job=jobs.jobs[0];
-  if(!job){$("current").textContent="در انتظار شروع Job…";return}
-  const steps=job.steps||[],active=steps.find(s=>s.status==="in_progress");
-  const names={"Set up job":"راه‌اندازی کار","Checkout":"آماده‌سازی اجرای مای‌مانی","Setup Node":"راه‌اندازی نود","Install dependencies":"نصب وابستگی‌ها","Install OpenCode":"نصب OpenCode","Prepare wallet":"آماده‌سازی کیف پول مای‌مانی","Authenticate":"احراز هویت","Scan and rank":"اسکن و رتبه‌بندی بونتی‌ها","Build, QA and submit one best bounty":"ساخت، آزمایش و ارسال بهترین بونتی","Monitor entries and claim ready rewards":"بررسی ارسال‌ها و دریافت پاداش‌های آماده","Run secondary funded-job engine":"اجرای موتور فرصت‌های درآمدی ثانویه","Record payout destination":"ثبت کیف پول مقصد","Publish wallet status":"بروزرسانی وضعیت کیف پول","Publish dashboard":"بروزرسانی داشبورد","Upload diagnostics":"ذخیره گزارش‌های فنی","Post Setup Node":"پایان راه‌اندازی نود","Post Checkout":"پایان آماده‌سازی"};
-  $("current").textContent=active?faStep(active.name):(job.conclusion==="success"?"چرخه اخیر کامل شد؛ منتظر چرخه بعدی هستم…":job.conclusion?"چرخه اخیر با وضعیت "+label(job.conclusion)+" تمام شد.":"در حال آماده‌سازی…");
-  const faStep=n=>({"Set up job":"راه‌اندازی کار","Checkout":"آماده‌سازی اجرا","Setup Node":"راه‌اندازی نود","Install dependencies":"نصب وابستگی‌ها","Install OpenCode":"نصب OpenCode","Prepare wallet":"آماده‌سازی کیف پول","Authenticate":"احراز هویت","Scan and rank":"اسکن و رتبه‌بندی","Build, QA and submit one best bounty":"ساخت، آزمایش و ارسال بونتی","Monitor entries and claim ready rewards":"بررسی ارسال‌ها و دریافت پاداش","Run secondary funded-job engine":"اجرای فرصت‌های درآمدی ثانویه","Record payout destination":"ثبت کیف پول مقصد","Publish wallet status":"بروزرسانی وضعیت کیف پول","Publish dashboard":"بروزرسانی داشبورد","Upload diagnostics":"ذخیره گزارش‌های فنی","Post Setup Node":"پایان راه‌اندازی نود","Post Checkout":"پایان آماده‌سازی"}[String(n)]||String(n)); $("steps").innerHTML=steps.map(s=>'<div class="step"><span>'+faStep(s.name)+'</span><b class="'+cls(s.status==="completed"?s.conclusion:s.status)+'">'+label(s.status==="completed"?s.conclusion:s.status)+'</b></div>').join("");
-  if(job.conclusion==="success")$("technical").textContent+=" · همه مراحل آخرین اجرا با موفقیت تمام شده‌اند";
- }catch(e){$("current").textContent="در حال بررسی وضعیت Agent…";$("technical").textContent=e.message}
+  const r=await fetch("https://raw.githubusercontent.com/ismayelgafgaz1370-hub/makefun-income-agent/main/dashboard/live-status.json?t="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw Error("گزارش زنده هنوز منتشر نشده است");
+  const d=await r.json();
+  $("actions").href="https://github.com/"+CFG.repo+"/actions";
+  $("technical").textContent="آخرین بروزرسانی: "+new Date(d.updated_at).toLocaleString("fa-IR");
+  $("current").textContent=d.current_stage_fa||"در حال بررسی وضعیت مای‌مانی…";
+  const steps=d.steps||[];
+  $("steps").innerHTML=steps.map(s=>'<div class="step"><span>'+String(s.name_fa||s.name)+'</span><b class="'+cls(s.status)+'">'+label(s.status)+'</b></div>').join("");
+ }catch(e){
+  $("current").textContent="گزارش زنده مای‌مانی هنوز آماده نشده است";
+  $("technical").textContent=e.message;
+ }
 }
 async function refresh(){await Promise.all([wallet(),scanStats(),selectedBounty(),history(),runs()])}
 $("actions").href="https://github.com/"+CFG.repo+"/actions";refresh();setInterval(refresh,20000);
