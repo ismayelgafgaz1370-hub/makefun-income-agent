@@ -1,9 +1,11 @@
 {
-  "run_id": "51774649659",
-  "stage": "qa",
-  "stage_fa": "ساخت اولیه انجام شد؛ در حال آزمایش و کنترل کیفیت",
+  "run_id": "51779476602",
+  "stage": "failed",
+  "stage_fa": "اجرای بونتی متوقف شد؛ خطا باید بررسی شود",
   "bounty_slug": "u-luna-dev-exact-set-cover-benchmark-python-1efc1918",
   "bounty_title": "Exact Set Cover Benchmark (Python)",
   "score": 36,
-  "selected_at": "2026-12-25T11:45:13.766Z"
+  "updated_at": "2026-12-25T12:24:46.793Z",
+  "error": "Agent build/QA exited with status 1",
+  "failed_at": "2026-12-25T12:24:46.793Z"
 }
