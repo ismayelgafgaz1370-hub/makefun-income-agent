@@ -95,6 +95,16 @@ function runAgentPass(instruction) {
   }
 }
 
+// Seed the official starter into the working tree before handing control to the model.
+// This is deterministic and prevents a denied/failed model shell action from leaving
+// out mandatory entry files such as main.ts and the starter vendor files.
+const starterDir = resolve(kitDir, "starter");
+if (existsSync(starterDir)) {
+  const { cpSync } = await import("node:fs");
+  cpSync(starterDir, work, { recursive: true, force: false, errorOnExist: false });
+}
+mkdirSync(resolve(work, "screenshots"), { recursive: true });
+
 // The init command is an actual orchestrator step, not merely an instruction to the model.
 run("node", [cli, "init", "--license", "MIT", "--keypair", keypair], {
   cwd: work, env: { ...process.env, MAKEFUN_KEYPAIR: keypair }, timeout: 180000
