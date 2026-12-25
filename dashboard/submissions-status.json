@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-25T21:45:48.447Z",
+  "generatedAt": "2026-12-25T22:04:50.146Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2af3b-f341-77ee-a13f-ad90d76b6597",
+      "competition": "u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636/rounds",
+          "until": "2026-12-26T15:50:00.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-26T15:50:00.000Z); look again then: GET /api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2af3b-f341-77ee-a13f-ad90d76b6597/status",
+          "until": "2026-12-28T15:50:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-28T15:50:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2af2a-87e4-744b-9221-ac06687bf2e0",
       "competition": "u-hazel-marten-61-8892-first-to-pass-jsonl-object-e64297e7",
