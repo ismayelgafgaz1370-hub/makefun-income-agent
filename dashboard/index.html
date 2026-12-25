@@ -96,7 +96,7 @@ async function gh(path){const r=await fetch(api+path,{headers:{Accept:"applicati
 async function copyText(v,id){try{await navigator.clipboard.writeText(v);$(id).textContent="کپی شد ✓"}catch(e){$(id).textContent=v}}
 async function wallet(){
  let liveWallet=CFG.wallet;
- try{const r=await fetch(CFG.status+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("status "+r.status);const d=await r.json();const sol=d.sol==null?null:Number(d.sol),usdc=d.usdc==null?null:Number(d.usdc);const txt=sol==null?"نامشخص":sol.toFixed(6)+" SOL";const ut=usdc==null?"نامشخص":usdc.toFixed(2)+" USDC";$("balance").textContent=txt+" · "+ut;const freeUsdc=usdc===null?null:Math.max(0,usdc);$("withdrawable").textContent=freeUsdc===null?"نامشخص":freeUsdc.toFixed(2)+" USDC";$("withdrawableStatus").textContent=freeUsdc===null?"وضعیت موجودی آزاد مشخص نیست":freeUsdc>0?"🟢 پرداخت آزاد شده و قابل برداشت است":"🟡 هنوز موجودی آزاد قابل برداشت ثبت نشده";$("withdrawableStatus").className="small "+(freeUsdc===null?"warn":freeUsdc>0?"ok":"warn");$("balanceStatus").textContent=d.error?"آخرین دریافت موجودی ناموفق بود؛ تلاش بعدی در چرخه بعدی انجام می‌شود.":"موجودی از وضعیت کیف پول Agent خوانده شد ✓";$("balanceStatus").className="small "+(d.error?"warn":"ok");$("walletUpdated").textContent=d.updated_at?"آخرین بروزرسانی: "+new Date(d.updated_at).toLocaleString("fa-IR"):"—";liveWallet=d.wallet||CFG.wallet;
+ try{const r=await fetch(CFG.status+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("status "+r.status);const d=await r.json();const sol=d.sol==null?null:Number(d.sol),usdc=d.usdc==null?null:Number(d.usdc);window.__walletUsdc=usdc;updateMoneyFlow();const txt=sol==null?"نامشخص":sol.toFixed(6)+" SOL";const ut=usdc==null?"نامشخص":usdc.toFixed(2)+" USDC";$("balance").textContent=txt+" · "+ut;const freeUsdc=usdc===null?null:Math.max(0,usdc);$("withdrawable").textContent=freeUsdc===null?"نامشخص":freeUsdc.toFixed(2)+" USDC";$("withdrawableStatus").textContent=freeUsdc===null?"وضعیت موجودی آزاد مشخص نیست":freeUsdc>0?"🟢 پرداخت آزاد شده و قابل برداشت است":"🟡 هنوز موجودی آزاد قابل برداشت ثبت نشده";$("withdrawableStatus").className="small "+(freeUsdc===null?"warn":freeUsdc>0?"ok":"warn");$("balanceStatus").textContent=d.error?"آخرین دریافت موجودی ناموفق بود؛ تلاش بعدی در چرخه بعدی انجام می‌شود.":"موجودی از وضعیت کیف پول Agent خوانده شد ✓";$("balanceStatus").className="small "+(d.error?"warn":"ok");$("walletUpdated").textContent=d.updated_at?"آخرین بروزرسانی: "+new Date(d.updated_at).toLocaleString("fa-IR"):"—";liveWallet=d.wallet||CFG.wallet;
  }catch(e){$("balance").textContent="نامشخص";$("balanceStatus").textContent=e.message;$("balanceStatus").className="small bad"}
  $("wallet").textContent=liveWallet;$("payout").textContent=CFG.payout;$("solscanWallet").href="https://solscan.io/account/"+liveWallet;
 }
@@ -104,10 +104,17 @@ async function scanStats(){
  try{const r=await fetch(CFG.scan+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error();const d=await r.json();$("scanned").textContent=fa(d.scanned);$("eligible").textContent=fa(d.eligible);const x=d.rejected||{};$("entryFee").textContent=fa(x.entry_fee_due??d.entry_fee_due);$("notAccepting").textContent=fa(x.not_accepting_submissions??d.not_accepting_submissions);$("manual").textContent=stat(x.manual_identity_or_physical??d.manual_identity_or_physical);$("quota").textContent=stat(x.quota_closed??d.quota_closed);$("scanUpdated").textContent=d.generatedAt?"آخرین بروزرسانی: "+new Date(d.generatedAt).toLocaleString("fa-IR"):"—";
  }catch(e){$("scanUpdated").textContent="آمار اسکن هنوز منتشر نشده است."}
 }
+function updateMoneyFlow(){
+ const prizeCount=Number(window.__prizeCount||0), walletUsdc=window.__walletUsdc;
+ const vals=[true,prizeCount>0,prizeCount>0,Number.isFinite(walletUsdc)&&walletUsdc>0];
+ vals.forEach((v,i)=>{const e=$("moneyStep"+(i+1));if(!e)return;e.textContent=v?"✅":"⬜";e.className=v?"ok":"warn";});
+ $("moneyFlowNote").textContent=Number.isFinite(walletUsdc)&&walletUsdc>0?"🟢 پاداش/موجودی در کیف پول دیده شد و قابل برداشت است":prizeCount>0?"🟡 جایزه ثبت شده؛ منتظر مشاهده موجودی کیف پول هستیم":"🔵 هنوز جایزه‌ای تأییدشده در گزارش پرداخت دیده نشده";
+ $("moneyFlowNote").className="small "+(walletUsdc>0?"ok":prizeCount>0?"warn":"run");
+}
 async function submissions(){
  try{
   const r=await fetch(CFG.submissions+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error();
-  const d=await r.json();const entries=Array.isArray(d.entries)?d.entries:[];const live=entries.filter(e=>e.status!=="superseded");
+  const d=await r.json();const entries=Array.isArray(d.entries)?d.entries:[];window.__prizeCount=Array.isArray(d.prizes)?d.prizes.length:0;updateMoneyFlow();const live=entries.filter(e=>e.status!=="superseded");
   const wins=live.filter(e=>["won","winner","paid","rewarded"].includes(String(e.status||"").toLowerCase())).length+(Array.isArray(d.prizes)?d.prizes.length:0);
   const pending=live.filter(e=>!["won","winner","paid","rewarded","rejected","failed","cancelled"].includes(String(e.status||"").toLowerCase()));
   $("submitted").textContent=fa(live.length);$("wins").textContent=fa(wins);
