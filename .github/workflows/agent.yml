@@ -9,6 +9,7 @@ on:
       - "dashboard/**"
       - "payout-destination.json"
   schedule:
+    # Run every five minutes; each cycle may pick a new bounty while prior submissions wait for judgment.
     - cron: "*/5 * * * *"
 
 permissions:
