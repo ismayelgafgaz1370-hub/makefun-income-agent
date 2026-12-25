@@ -95,28 +95,31 @@ function runAgentPass(instruction) {
   }
 }
 
-// Seed the official starter into the working tree before handing control to the model.
-// This is deterministic and prevents a denied/failed model shell action from leaving
-// out mandatory entry files such as main.ts and the starter vendor files.
-const starterDir = resolve(kitDir, "starter");
-if (!existsSync(starterDir)) throw new Error("Official Make.fun starter directory is missing from the kit.");
-
-const { cpSync, statSync } = await import("node:fs");
-
-// Seed the starter deterministically. Do not rely on the model shell/tool permission
-// for mandatory files: the grader requires these files to exist before the model runs.
-for (const name of ["main.ts", "main.py", "serve.ts", "vendor", "package.json"]) {
-  const src = resolve(starterDir, name);
-  if (!existsSync(src)) continue;
-  const dst = resolve(work, name);
-  cpSync(src, dst, { recursive: true, force: true });
-}
-mkdirSync(resolve(work, "screenshots"), { recursive: true });
-
-// The init command is an actual orchestrator step, not merely an instruction to the model.
+// Initialize the competition kit before seeding optional starter files.
+// Some Make.fun kits intentionally do not ship a `starter/` directory, so the
+// absence of that directory must not abort the whole bounty. The kit's own init
+// command is the source of truth for those competitions.
 run("node", [cli, "init", "--license", "MIT", "--keypair", keypair], {
   cwd: work, env: { ...process.env, MAKEFUN_KEYPAIR: keypair }, timeout: 180000
 });
+
+const { cpSync } = await import("node:fs");
+
+// Seed the official starter when the kit provides one. Do not rely on model shell
+// permissions for mandatory files. If there is no starter directory, keep the files
+// created by the kit's init command and let the agent build from the kit-native layout.
+const starterDir = resolve(kitDir, "starter");
+if (existsSync(starterDir)) {
+  for (const name of ["main.ts", "main.py", "serve.ts", "vendor", "package.json"]) {
+    const src = resolve(starterDir, name);
+    if (!existsSync(src)) continue;
+    const dst = resolve(work, name);
+    cpSync(src, dst, { recursive: true, force: true });
+  }
+} else {
+  console.log("No official starter directory in this kit; continuing with kit-native init output.");
+}
+mkdirSync(resolve(work, "screenshots"), { recursive: true });
 
 // Preflight mandatory submission assets. The model may replace starter files, but it
 // must never be able to finish with an empty/invalid submission root.
