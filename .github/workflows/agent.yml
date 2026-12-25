@@ -33,7 +33,8 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npm install --no-save playwright
-          python -m pip install --user Pillow || true
+          python -m pip install --user --upgrade Pillow
+          python -c "from PIL import Image; print('Pillow OK:', Image.__version__)"
       - name: Install OpenCode
         run: npm install -g opencode-ai --no-audit --no-fund
       - name: Prepare wallet
