@@ -55,6 +55,11 @@ details{margin-top:10px}summary{cursor:pointer;color:#aab3c2;font-size:13px}
 </section>
 
 <section class="card" style="margin-top:10px">
+<div class="row"><div><div class="label">⏳ بونتی‌های در انتظار داوری</div><div id="pendingCount" class="small">در حال دریافت…</div></div></div>
+<div id="pendingBounties" class="steps" style="margin-top:8px"></div>
+</section>
+
+<section class="card" style="margin-top:10px">
 <div class="row"><div><div class="label">🔎 آخرین اسکن</div><div class="value" style="font-size:17px">گزارش بونتی‌ها</div></div><div id="scanUpdated" class="small">—</div></div>
 <div class="statgrid">
 <div class="mini"><div class="small">💵 هزینه ورود</div><b id="entryFee">۰</b></div>
@@ -105,7 +110,14 @@ async function submissions(){
   const r=await fetch(CFG.submissions+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error();
   const d=await r.json();const entries=Array.isArray(d.entries)?d.entries:[];const live=entries.filter(e=>e.status!=="superseded");
   const wins=live.filter(e=>["won","winner","paid","rewarded"].includes(String(e.status||"").toLowerCase())).length+(Array.isArray(d.prizes)?d.prizes.length:0);
+  const pending=live.filter(e=>!["won","winner","paid","rewarded","rejected","failed","cancelled"].includes(String(e.status||"").toLowerCase()));
   $("submitted").textContent=fa(live.length);$("wins").textContent=fa(wins);
+  $("pendingCount").textContent=fa(pending.length)+" بونتی";
+  $("pendingBounties").innerHTML=pending.length?pending.map((e,i)=>{
+    const title=e.title||e.name||e.competition||"بونتی بدون نام";
+    const status=["won","winner","paid","rewarded"].includes(String(e.status||"").toLowerCase())?"🏆 نتیجه ثبت شده":"⏳ منتظر داوری";
+    return '<div class="step"><span><b>'+title+'</b><br><span class="small">'+status+'</span></span><b class="warn">'+(i===0?"۱":"۲")+"</b></div>";
+  }).join(""):'<div class="small">بونتی در انتظار داوری وجود ندارد.</div>';
   if(Array.isArray(d.prizes)&&d.prizes.length){$("earned").textContent=fa(d.prizes.reduce((s,p)=>s+Number(p.amount||p.reward||0),0))+" USDC";$("earnedNote").textContent="جایزه ثبت‌شده";}else{$("earned").textContent="۰ USDC";$("earnedNote").textContent="هنوز جایزه‌ای ثبت نشده";}
  }catch(e){$("submitted").textContent="—";$("wins").textContent="—";$("earned").textContent="—";$("earnedNote").textContent="گزارش ارسال‌ها هنوز آماده نیست"}
 }
