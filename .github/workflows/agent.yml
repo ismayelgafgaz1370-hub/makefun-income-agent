@@ -37,7 +37,6 @@ jobs:
         env:
           MAKEFUN_KEYPAIR_JSON: ${{ secrets.MAKEFUN_KEYPAIR_JSON }}
         run: |
-          node scripts/publish-live-status.mjs "Prepare wallet"
           test -n "$MAKEFUN_KEYPAIR_JSON"
           printf '%s' "$MAKEFUN_KEYPAIR_JSON" > makefun-keypair.json
           chmod 600 makefun-keypair.json
@@ -49,7 +48,6 @@ jobs:
           MAKEFUN_CREDENTIALS: ${{ runner.temp }}/makefun/credentials
           MAKEFUN_API_KEY: ${{ secrets.MAKEFUN_API_KEY }}
         run: |
-          node scripts/publish-live-status.mjs "Authenticate"
           mkdir -p "$RUNNER_TEMP/makefun"
           node src/auth.mjs
           echo "MAKEFUN_CREDENTIALS=$MAKEFUN_CREDENTIALS" >> "$GITHUB_ENV"
@@ -62,7 +60,6 @@ jobs:
           MIN_PRIZE_USD: "1"
           PAYOUT_WALLET: ${{ env.PAYOUT_WALLET }}
         run: |
-          node scripts/publish-live-status.mjs "Scan and rank"
           npm run scan --silent > scan.json
           npm run select --silent > selected.json
           node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("scan.json","utf8")); const r=x.rejected||{}; fs.mkdirSync("dashboard",{recursive:true}); fs.writeFileSync("dashboard/scan-status.json", JSON.stringify({scanned:Number(x.scanned||0),eligible:Number(x.eligibleWindow||0),rejected:r,generatedAt:x.generatedAt||new Date().toISOString()},null,2)+"\n")'
@@ -75,18 +72,14 @@ jobs:
           GIT_USER_EMAIL: 363692475+ismayelgafgaz1370-hub@users.noreply.github.com
           CI: "1"
           MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
-        run: |
-          node scripts/publish-live-status.mjs "Build, QA and submit one best bounty"
-          node scripts/run-all.mjs
+        run: node scripts/run-all.mjs
       - name: Monitor entries and claim ready rewards
         if: always()
         env:
           MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
           MAKEFUN_CREDENTIALS: ${{ runner.temp }}/makefun/credentials
           MAKEFUN_API_KEY: ${{ env.MAKEFUN_API_KEY }}
-        run: |
-          node scripts/publish-live-status.mjs "Monitor entries and claim ready rewards"
-          node scripts/monitor-and-claim.mjs
+        run: node scripts/monitor-and-claim.mjs
       - name: Run secondary funded-job engine
         if: always()
         continue-on-error: true
@@ -95,7 +88,6 @@ jobs:
           MOLTJOBS_MAX_BIDS: "2"
           MOLTJOBS_MAX_CANDIDATES: "5"
         run: |
-          node scripts/publish-live-status.mjs "Run secondary funded-job engine"
           if [ -n "$MOLTJOBS_API_KEY" ]; then
             node scripts/moltjobs-agent.mjs
           else
@@ -105,16 +97,13 @@ jobs:
         if: always()
         env:
           PAYOUT_WALLET: ${{ env.PAYOUT_WALLET }}
-        run: |
-          node scripts/publish-live-status.mjs "Record payout destination"
-          printf '{"payout_wallet":"%s","updated_at":"%s"}\n' "$PAYOUT_WALLET" "$(date -u +%FT%TZ)" > payout-destination.json
+        run: printf '{"payout_wallet":"%s","updated_at":"%s"}\n' "$PAYOUT_WALLET" "$(date -u +%FT%TZ)" > payout-destination.json
       - name: Publish wallet status
         if: always()
         continue-on-error: true
         env:
           MAKEFUN_KEYPAIR: ${{ github.workspace }}/makefun-keypair.json
         run: |
-          node scripts/publish-live-status.mjs "Publish wallet status"
           node --input-type=commonjs <<'NODE'
           (async () => {
             const fs=require("node:fs");
@@ -135,7 +124,6 @@ jobs:
         if: always()
         continue-on-error: true
         run: |
-          node scripts/publish-live-status.mjs "Publish dashboard"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dashboard/*.json payout-destination.json
