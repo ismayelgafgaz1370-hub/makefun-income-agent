@@ -47,7 +47,7 @@ a{color:#72b7ff;text-decoration:none}.addrbox{display:flex;gap:8px;align-items:s
 <section class="card"><div class="label">💳 کیف پول مقصد</div><div id="payout" class="small"></div><div style="margin-top:9px"><button onclick="copyText(CFG.payout,'payoutMsg')">📋 کپی آدرس مقصد</button></div><div id="payoutMsg" class="small" style="margin-top:7px"></div><div class="small warn" style="margin-top:10px">انتقال واقعی وجه نیاز به امضای امن تراکنش دارد.</div></section>
 </div>
 
-<section class="card" style="margin-top:14px"><div class="label">🎯 بونتی فعال مای‌مانی</div><div id="bountyTitle" class="value" style="font-size:18px">در حال دریافت نام بونتی…</div><div id="bountySlug" class="small">—</div><div id="bountyMeta" class="small" style="margin-top:7px">—</div></section>
+<section class="card" style="margin-top:14px"><div class="label">🎯 بونتی‌های فعال مای‌مانی</div><div id="bountyList"><div class="small">در حال دریافت بونتی‌ها…</div></div></section>
 <section class="card" style="margin-top:14px"><div class="label">🏆 گزارش لحظه‌ای بونتی‌های قبلی و وضعیت جایزه</div><div id="history" class="steps"><div class="small">در حال دریافت سابقه بونتی‌ها…</div></div></section>
 <section class="card" style="margin-top:14px"><div class="label">⚙️ الان دقیقاً چه کاری انجام می‌دهد؟</div><div id="current" class="value" style="font-size:18px">در حال بررسی…</div><div id="steps" class="steps"></div></section>
 <section class="card" style="margin-top:14px"><div class="label">⚙️ جزئیات فنی</div><div id="technical" class="small">—</div><div style="margin-top:10px"><a id="actions" target="_blank">مشاهده اقدامات گیت‌هاب</a></div></section>
@@ -89,12 +89,23 @@ async function scanStats(){
 async function history(){try{const r=await fetch(historyUrl+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error();const d=await r.json();const entries=d.entries||[];const prizes=d.prizes||[];if(!entries.length){$("history").innerHTML='<div class="small">در حال حاضر سابقه‌ای برای نمایش وجود ندارد.</div>';return}const updated=d.generatedAt?new Date(d.generatedAt).toLocaleString("fa-IR"):"نامشخص";$("history").innerHTML='<div class="small" style="margin-bottom:8px">آخرین گزارش زنده: '+updated+'</div>'+entries.map(e=>{const p=prizes.find(x=>x.competition===e.competition);const judged=e.score!==null&&e.score!==undefined||e.place!==null&&e.place!==undefined;const paid=!!p;const submitted=!!e.id;const steps=[["بررسی بونتی",true],["انتخاب بونتی",true],["ساخت راه‌حل",true],["آزمایش و کنترل کیفیت",true],["ارسال بونتی",submitted],["داوری",judged],["دریافت جایزه",paid]];return '<div class="step" style="display:block"><b>'+String(e.competition||"بونتی بدون نام")+'</b><div class="small" style="margin-top:5px">شناسه ارسال: '+String(e.id||"—")+'</div><div style="margin-top:10px">'+steps.map(x=>'<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0"><span>'+x[0]+'</span><b style="font-size:20px">'+(x[1]?"✅":"⬜")+'</b></div>').join("")+'</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span>'+((e.place!==null&&e.place!==undefined)?"رتبه "+fa(e.place):(e.score!==null&&e.score!==undefined)?"امتیاز "+fa(e.score)+" · منتظر اعلام رتبه/جایزه":paid?"جایزه ثبت شده":"منتظر داوری")+'</span><b style="font-size:20px">'+(paid||e.place!==null&&e.place!==undefined||e.score!==null&&e.score!==undefined?"✅":"⬜")+'</b></div></div>'}).join("")}catch(e){$("history").innerHTML='<div class="small bad">سابقه بونتی‌ها هنوز منتشر نشده است.</div>'}}
 async function selectedBounty(){
  try{
-  const r=await fetch(selectedUrl+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("هنوز اطلاعات بونتی منتشر نشده");
-  const d=await r.json();
-  $("bountyTitle").textContent=d.bounty_title||d.bounty_slug||"هیچ بونتی انتخاب نشده";
-  $("bountySlug").textContent=d.bounty_slug?"شناسه: "+d.bounty_slug:"";
-  $("bountyMeta").textContent=(d.run_id?"اجرای #"+d.run_id+" · ":"")+(d.score!==null&&d.score!==undefined?"امتیاز انتخاب: "+d.score+" · ":"")+"واجد شرایط: "+fa(d.eligible||0);
- }catch(e){$("bountyTitle").textContent="اطلاعات انتخاب بونتی در دسترس نیست";$("bountyMeta").textContent=e.message}
+  const [sr,hr]=await Promise.all([
+   fetch(selectedUrl+"?t="+Date.now(),{cache:"no-store"}),
+   fetch(historyUrl+"?t="+Date.now(),{cache:"no-store"})
+  ]);
+  if(!sr.ok)throw Error("هنوز اطلاعات بونتی منتشر نشده");
+  const d=await sr.json();
+  let entries=[];
+  if(hr.ok){const h=await hr.json();entries=h.entries||[];}
+  const cards=[];
+  const currentSlug=d.bounty_slug||"";
+  entries.slice(0,5).forEach(e=>{
+   if(!e.competition||e.competition===currentSlug)return;
+   cards.push('<div class="step" style="display:block;margin-bottom:10px"><div class="label">📌 بونتی قبلی</div><div class="value" style="font-size:18px">'+String(e.competition)+'</div><div class="small" style="margin-top:5px">وضعیت: '+(e.score!==null&&e.score!==undefined||e.place!==null&&e.place!==undefined?"داوری/نتیجه در حال پیگیری":"منتظر داوری")+'</div></div>');
+  });
+  cards.push('<div class="step" style="display:block"><div class="label">🆕 بونتی جدید</div><div class="value" style="font-size:18px">'+String(d.bounty_title||d.bounty_slug||"هیچ بونتی انتخاب نشده")+'</div><div class="small" style="margin-top:5px">'+(d.bounty_slug?"شناسه: "+String(d.bounty_slug):"")+'</div><div class="small" style="margin-top:7px">'+(d.run_id?"اجرای #"+String(d.run_id)+" · ":"")+(d.score!==null&&d.score!==undefined?"امتیاز انتخاب: "+fa(d.score)+" · ":"")+"واجد شرایط: "+fa(d.eligible||0)+'</div></div>');
+  $("bountyList").innerHTML=cards.join("");
+ }catch(e){$("bountyList").innerHTML='<div class="small bad">'+e.message+'</div>'}
 }
 async function runs(){
  try{
