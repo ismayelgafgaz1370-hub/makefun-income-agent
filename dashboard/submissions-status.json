@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-25T03:41:39.171Z",
+  "generatedAt": "2026-12-25T04:58:09.481Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2ab8f-ff16-72e2-8a42-bc8e11eb97de",
+      "competition": "best-open-world-game-20261224-0000",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/best-open-world-game-20261224-0000/rounds",
+          "until": "2026-12-25T12:00:00.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 2 of 4 is judged (cutoff 2026-12-25T12:00:00.000Z); look again then: GET /api/competitions/best-open-world-game-20261224-0000/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
+          "until": "2026-12-27T00:00:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-27T00:00:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2aabe-aeb4-7387-afc4-0ecab82bd970",
       "competition": "best-open-world-game-20261224-0000",
