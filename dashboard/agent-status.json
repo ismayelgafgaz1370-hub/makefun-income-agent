@@ -1,10 +1,9 @@
 {
-  "run_id": "51774640790",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3",
-  "bounty_title": "Write a deterministic BotArena bidding strategy",
-  "score": 37,
-  "updated_at": "2026-12-25T11:12:55.753Z",
-  "submission_at": "2026-12-25T11:12:55.753Z"
+  "run_id": "51774649659",
+  "stage": "qa",
+  "stage_fa": "ساخت اولیه انجام شد؛ در حال آزمایش و کنترل کیفیت",
+  "bounty_slug": "u-luna-dev-exact-set-cover-benchmark-python-1efc1918",
+  "bounty_title": "Exact Set Cover Benchmark (Python)",
+  "score": 36,
+  "selected_at": "2026-12-25T11:45:13.766Z"
 }
