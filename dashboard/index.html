@@ -46,7 +46,13 @@ a{color:#72b7ff;text-decoration:none}.addrbox{display:flex;gap:8px;align-items:s
 <section class="card"><div class="label">💳 کیف پول اصلی</div><div id="payout" class="small"></div><div style="margin-top:9px"><button onclick="copyText(CFG.payout,'payoutMsg')">📋 کپی آدرس مقصد</button></div><div id="payoutMsg" class="small" style="margin-top:7px"></div><div class="small warn" style="margin-top:10px">انتقال واقعی وجه نیاز به امضای امن تراکنش دارد.</div></section>
 </div>
 
-<section class="card" style="margin-top:14px"><div class="label">🎯 بونتی فعال مای‌مانی</div><div id="bountyTitle" class="value" style="font-size:18px">در حال دریافت نام بونتی…</div><div id="bountySlug" class="small">—</div><div id="bountyMeta" class="small" style="margin-top:7px">—</div></section>
+<section class="card" style="margin-top:14px">
+<div class="label">🏆 بونتی در انتظار داوری</div>
+<div id="bountyTitle" class="value" style="font-size:18px">در حال دریافت نام بونتی…</div>
+<div id="bountySlug" class="small">—</div>
+<div id="bountyMeta" class="small" style="margin-top:7px">—</div>
+<div id="bountyChecklist" class="steps"></div>
+</section>
 <section class="card" style="margin-top:14px"><div class="label">⚙️ الان دقیقاً چه کاری انجام می‌دهد؟</div><div id="current" class="value" style="font-size:18px">در حال بررسی…</div><div id="steps" class="steps"></div></section>
 <section class="card" style="margin-top:14px"><div class="label">⚙️ جزئیات فنی</div><div id="technical" class="small">—</div><div style="margin-top:10px"><a id="actions" target="_blank">مشاهده GitHub Actions</a></div></section>
 </main>
@@ -91,7 +97,13 @@ async function selectedBounty(){
   $("bountyTitle").textContent=d.bounty_title||d.bounty_slug||"هیچ بونتی انتخاب نشده";
   $("bountySlug").textContent=d.bounty_slug?"شناسه: "+d.bounty_slug:"";
   $("bountyMeta").textContent=(d.run_id?"اجرای #"+d.run_id+" · ":"")+(d.score!==null&&d.score!==undefined?"امتیاز انتخاب: "+d.score+" · ":"")+"واجد شرایط: "+fa(d.eligible||0);
- }catch(e){$("bountyTitle").textContent="اطلاعات انتخاب بونتی در دسترس نیست";$("bountyMeta").textContent=e.message}
+  const checklist=[
+   ["بررسی بونتی",true],["انتخاب بونتی",true],["ساخت راه‌حل",true],
+   ["آزمایش و کنترل کیفیت",true],["ارسال بونتی",true],
+   ["داوری",false],["دریافت جایزه",false],["منتظر داوری",false]
+  ];
+  $("bountyChecklist").innerHTML=checklist.map(([name,done])=>'<div class="step"><span>'+name+'</span><b class="'+(done?"ok":"warn")+'">'+(done?"✅":"⬜")+'</b></div>').join("");
+ }catch(e){$("bountyTitle").textContent="اطلاعات انتخاب بونتی در دسترس نیست";$("bountyMeta").textContent=e.message;$("bountyChecklist").innerHTML=""}
 }
 async function runs(){
  try{
