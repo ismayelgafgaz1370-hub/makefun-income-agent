@@ -21,9 +21,9 @@ a{color:#72b7ff;text-decoration:none}.addrbox{display:flex;gap:8px;align-items:s
 
 <div class="grid">
 <section class="card"><div class="label">💰 درآمد کسب‌شده</div><div id="earned" class="value">۰ USDC</div><div id="earnedNote" class="small">هنوز جایزه‌ای ثبت نشده</div></section>
-<section class="card"><div class="label">🪙 موجودی SOL</div><div id="solEarned" class="value">۰ SOL</div><div id="solNote" class="small">موجودی فعلی کیف پول Agent</div></section>
+<section class="card"><div class="label">🪙 موجودی سولانا</div><div id="solEarned" class="value">۰ SOL</div><div id="solNote" class="small">موجودی فعلی کیف پول مای‌مانی</div></section>
 <section class="card"><div class="label">🏆 برنده‌شده</div><div id="wins" class="value">۰</div><div class="small">بونتی‌های برنده</div></section>
-<section class="card"><div class="label">📤 ارسال‌های موفق</div><div id="submitted" class="value">۰</div><div class="small">ارسال‌های موفق Agent</div></section>
+<section class="card"><div class="label">📤 ارسال‌های موفق</div><div id="submitted" class="value">۰</div><div class="small">ارسال‌های موفق مای‌مانی</div></section>
 <section class="card"><div class="label">🔎 بونتی‌های بررسی‌شده</div><div id="scanned" class="value">۰</div><div class="small">در آخرین چرخه</div></section>
 <section class="card"><div class="label">✅ بونتی‌های قابل انجام</div><div id="eligible" class="value">۰</div><div class="small">در آخرین چرخه</div></section>
 </div>
@@ -38,17 +38,17 @@ a{color:#72b7ff;text-decoration:none}.addrbox{display:flex;gap:8px;align-items:s
 <div id="scanUpdated" class="small" style="margin-top:10px">در انتظار اولین آمار اسکن…</div></section>
 
 <div class="grid" style="margin-top:14px">
-<section class="card"><div class="label">💳 موجودی Agent</div><div id="balance" class="value">—</div><div id="balanceStatus" class="small" style="margin-top:7px">—</div><div id="walletUpdated" class="small" style="margin-top:7px">—</div></section>
-<section class="card"><div class="label">👛 کیف پول Agent</div><div id="sol" class="value">— SOL</div><div id="usdc" class="value">— USDC</div>
+<section class="card"><div class="label">💳 موجودی مای‌مانی</div><div id="balance" class="value">—</div><div id="balanceStatus" class="small" style="margin-top:7px">—</div><div id="walletUpdated" class="small" style="margin-top:7px">—</div></section>
+<section class="card"><div class="label">👛 کیف پول مای‌مانی</div><div id="sol" class="value">— SOL</div><div id="usdc" class="value">— USDC</div>
 <div class="addrbox"><div id="wallet" class="small"></div><button onclick="copyText(CFG.wallet,'walletMsg')">📋 کپی</button></div>
 <div style="margin-top:9px"><a id="solscanWallet" target="_blank" rel="noopener"><button type="button">🔎 مشاهده کیف پول</button></a></div>
 <div id="walletMsg" class="small" style="margin-top:7px"></div></section>
-<section class="card"><div class="label">💳 کیف پول اصلی</div><div id="payout" class="small"></div><div style="margin-top:9px"><button onclick="copyText(CFG.payout,'payoutMsg')">📋 کپی آدرس مقصد</button></div><div id="payoutMsg" class="small" style="margin-top:7px"></div><div class="small warn" style="margin-top:10px">انتقال واقعی وجه نیاز به امضای امن تراکنش دارد.</div></section>
+<section class="card"><div class="label">💳 کیف پول مقصد</div><div id="payout" class="small"></div><div style="margin-top:9px"><button onclick="copyText(CFG.payout,'payoutMsg')">📋 کپی آدرس مقصد</button></div><div id="payoutMsg" class="small" style="margin-top:7px"></div><div class="small warn" style="margin-top:10px">انتقال واقعی وجه نیاز به امضای امن تراکنش دارد.</div></section>
 </div>
 
 <section class="card" style="margin-top:14px"><div class="label">🎯 بونتی فعال مای‌مانی</div><div id="bountyTitle" class="value" style="font-size:18px">در حال دریافت نام بونتی…</div><div id="bountySlug" class="small">—</div><div id="bountyMeta" class="small" style="margin-top:7px">—</div></section>
 <section class="card" style="margin-top:14px"><div class="label">⚙️ الان دقیقاً چه کاری انجام می‌دهد؟</div><div id="current" class="value" style="font-size:18px">در حال بررسی…</div><div id="steps" class="steps"></div></section>
-<section class="card" style="margin-top:14px"><div class="label">⚙️ جزئیات فنی</div><div id="technical" class="small">—</div><div style="margin-top:10px"><a id="actions" target="_blank">مشاهده GitHub Actions</a></div></section>
+<section class="card" style="margin-top:14px"><div class="label">⚙️ جزئیات فنی</div><div id="technical" class="small">—</div><div style="margin-top:10px"><a id="actions" target="_blank">مشاهده اقدامات گیت‌هاب</a></div></section>
 </main>
 <script>
 const CFG={repo:"ismayelgafgaz1370-hub/makefun-income-agent",payout:"A4SZhk7zuCi9HaJtf2YrNHjBQemeaTo7CEUmzYgSgoAg",wallet:"FDhbqGPLE1hfTSb5RQHwSzqdWAZ1k5t4RaUBLb9fyDqV",status:"https://raw.githubusercontent.com/ismayelgafgaz1370-hub/makefun-income-agent/main/dashboard/wallet-status.json",scan:"https://raw.githubusercontent.com/ismayelgafgaz1370-hub/makefun-income-agent/main/dashboard/scan-status.json"};
@@ -61,13 +61,13 @@ async function gh(path){const r=await fetch(api+path,{headers:{Accept:"applicati
 async function copyText(v,id){try{await navigator.clipboard.writeText(v);$(id).textContent="کپی شد ✓"}catch(e){$(id).textContent=v}}
 async function wallet(){
  try{
-  const r=await fetch(CFG.status+"?t="+Date.now(),{cache:"no-store"}); if(!r.ok)throw Error("status "+r.status); const d=await r.json();
+  const r=await fetch(CFG.status+"?t="+Date.now(),{cache:"no-store"}); if(!r.ok)throw Error("وضعیت "+r.status); const d=await r.json();
   const sol=d.sol===null||d.sol===undefined?null:Number(d.sol),usdc=d.usdc===null||d.usdc===undefined?null:Number(d.usdc);
   const solText=sol===null?"نامشخص":sol.toFixed(6)+" SOL",usdcText=usdc===null?"نامشخص":usdc.toFixed(2)+" USDC";
   $("sol").textContent=solText; $("usdc").textContent=usdcText;
   $("solEarned").textContent=solText;
   $("balance").textContent=solText+" · "+usdcText;
-  $("balanceStatus").textContent=d.error?"خطا در دریافت موجودی: "+d.error:"موجودی از وضعیت کیف پول Agent خوانده شد ✓";
+  $("balanceStatus").textContent=d.error?"خطا در دریافت موجودی: "+d.error:"موجودی از وضعیت کیف پول مای‌مانی خوانده شد ✓";
   $("balanceStatus").className="small "+(d.error?"bad":"ok");
   $("walletUpdated").textContent=d.updated_at?"آخرین بروزرسانی: "+new Date(d.updated_at).toLocaleString("fa-IR"):"—";
  }catch(e){$("solEarned").textContent="۰ SOL";$("balance").textContent="خطا";$("balanceStatus").textContent=e.message;$("balanceStatus").className="small bad"}
@@ -96,15 +96,15 @@ async function selectedBounty(){
 async function runs(){
  try{
   const d=await gh("/actions/runs?per_page=30"),candidates=d.workflow_runs.filter(x=>x.name==="Make.fun Income Agent"||x.name==="My Money");const rank=x=>x.status==="in_progress"?0:(x.status==="queued"||x.status==="pending")?1:2;candidates.sort((a,b)=>rank(a)-rank(b)||new Date(b.created_at)-new Date(a.created_at));const r=candidates[0]||d.workflow_runs[0];
-  if(!r)throw Error("run not found");
+  if(!r)throw Error("اجرای فعالی پیدا نشد");
   $("actions").href=r.html_url;$("technical").textContent="آخرین اجرا: "+new Date(r.created_at).toLocaleString("fa-IR")+" · وضعیت: "+label(r.status==="completed"?r.conclusion:r.status);
   const jobs=await gh("/actions/runs/"+r.id+"/jobs?per_page=20"),job=jobs.jobs[0];
   if(!job){$("current").textContent="در انتظار شروع Job…";return}
   const steps=job.steps||[],active=steps.find(s=>s.status==="in_progress");
-  const names={"Scan and rank":"در حال اسکن و رتبه‌بندی بونتی‌ها…","Build, QA and submit one best bounty":"در حال ساخت راه‌حل، اجرای تست‌ها و آماده‌سازی ارسال بونتی انتخاب‌شده…","Monitor entries and claim ready rewards":"در حال بررسی نتیجه ارسال‌ها و پاداش‌های قابل دریافت…","Run secondary funded-job engine":"در حال بررسی فرصت‌های درآمدی ثانویه…","Authenticate":"در حال اتصال امن به Make.fun…","Prepare wallet":"در حال آماده‌سازی کیف پول Agent…","Publish wallet status":"در حال بروزرسانی موجودی کیف پول…","Record payout destination":"در حال ثبت کیف پول مقصد…","Install dependencies":"در حال آماده‌سازی ابزارها…","Checkout":"در حال آماده‌سازی اجرای Agent…"};
+  const names={"Scan and rank":"در حال اسکن و رتبه‌بندی بونتی‌ها…","Build, QA and submit one best bounty":"در حال ساخت راه‌حل، اجرای آزمایش‌ها و آماده‌سازی ارسال بونتی انتخاب‌شده…","Monitor entries and claim ready rewards":"در حال بررسی نتیجه ارسال‌ها و پاداش‌های قابل دریافت…","Run secondary funded-job engine":"در حال بررسی فرصت‌های درآمدی ثانویه…","Authenticate":"در حال اتصال امن به Make.fun…","Prepare wallet":"در حال آماده‌سازی کیف پول مای‌مانی…","Publish wallet status":"در حال بروزرسانی وضعیت کیف پول…","Record payout destination":"در حال ثبت کیف پول مقصد…","Install dependencies":"در حال آماده‌سازی ابزارها…","Checkout":"در حال آماده‌سازی اجرای مای‌مانی…"};
   $("current").textContent=active?(names[active.name]||active.name):(job.conclusion==="success"?"چرخه اخیر کامل شد؛ منتظر چرخه بعدی هستم…":job.conclusion?"چرخه اخیر با وضعیت "+label(job.conclusion)+" تمام شد.":"در حال آماده‌سازی…");
   $("steps").innerHTML=steps.map(s=>'<div class="step"><span>'+s.name+'</span><b class="'+cls(s.status==="completed"?s.conclusion:s.status)+'">'+label(s.status==="completed"?s.conclusion:s.status)+'</b></div>').join("");
-  if(job.conclusion==="success")$("technical").textContent+=" · همه مراحل آخرین Job با موفقیت تمام شده‌اند";
+  if(job.conclusion==="success")$("technical").textContent+=" · همه مراحل آخرین اجرا با موفقیت تمام شده‌اند";
  }catch(e){$("current").textContent="در حال بررسی وضعیت Agent…";$("technical").textContent=e.message}
 }
 async function refresh(){await Promise.all([wallet(),scanStats(),selectedBounty(),runs()])}
