@@ -28,6 +28,13 @@ details{margin-top:10px}summary{cursor:pointer;color:#aab3c2;font-size:13px}
 <section class="card hero" style="margin-bottom:10px">
 <div class="row"><div><div class="label">⚡ وضعیت فعلی Agent</div><div id="current" class="value" style="font-size:18px">در حال بررسی…</div></div><div id="agentBadge" class="status run">در حال بررسی</div></div>
 <div id="currentNote" class="small" style="margin-top:7px">وضعیت زنده هر ۲۰ ثانیه به‌روزرسانی می‌شود.</div>
+<div id="liveStages" class="steps" style="margin-top:10px">
+<div class="step"><span>۱. بررسی و انتخاب بونتی</span><b id="stage1" class="warn">⬜</b></div>
+<div class="step"><span>۲. ساخت راه‌حل</span><b id="stage2" class="warn">⬜</b></div>
+<div class="step"><span>۳. آزمایش و کنترل کیفیت</span><b id="stage3" class="warn">⬜</b></div>
+<div class="step"><span>۴. ارسال بونتی</span><b id="stage4" class="warn">⬜</b></div>
+<div class="step"><span>۵. انتظار داوری</span><b id="stage5" class="warn">⬜</b></div>
+</div>
 </section>
 
 <div class="grid">
@@ -101,7 +108,17 @@ async function submissions(){
  }catch(e){$("submitted").textContent="—";$("wins").textContent="—";$("earned").textContent="—";$("earnedNote").textContent="گزارش ارسال‌ها هنوز آماده نیست"}
 }
 async function runs(){
- try{const d=await gh("/actions/runs?per_page=30"),cs=d.workflow_runs.filter(x=>x.name==="Make.fun Income Agent"||x.name==="My Money");const rank=x=>x.status==="in_progress"?0:(x.status==="queued"||x.status==="pending")?1:2;cs.sort((a,b)=>rank(a)-rank(b)||new Date(b.created_at)-new Date(a.created_at));const r=cs[0]||d.workflow_runs[0];if(!r)throw Error("run not found");$("actions").href=r.html_url;const jobs=await gh("/actions/runs/"+r.id+"/jobs?per_page=20"),job=jobs.jobs[0];if(!job)throw Error("Job هنوز شروع نشده");const ss=job.steps||[],active=ss.find(s=>s.status==="in_progress");const names={"Scan and rank":"در حال اسکن و رتبه‌بندی بونتی‌ها…","Build, QA and submit one best bounty":"در حال ساخت راه‌حل، تست و آماده‌سازی ارسال…","Monitor entries and claim ready rewards":"در حال بررسی داوری و پاداش‌های قابل دریافت…","Run secondary funded-job engine":"در حال بررسی فرصت‌های درآمدی ثانویه…","Authenticate":"در حال اتصال امن به Make.fun…","Prepare wallet":"در حال آماده‌سازی کیف پول Agent…","Publish wallet status":"در حال بروزرسانی موجودی کیف پول…","Record payout destination":"در حال ثبت کیف پول مقصد…","Install dependencies":"در حال آماده‌سازی ابزارها…","Checkout":"در حال آماده‌سازی اجرای Agent…"};let msg=active?(names[active.name]||active.name):(job.conclusion==="success"?"چرخه اخیر کامل شد؛ منتظر چرخه بعدی هستم…":job.conclusion?"چرخه اخیر با وضعیت "+label(job.conclusion)+" تمام شد.":"در حال آماده‌سازی…");$("current").textContent=msg;const st=r.status==="completed"?r.conclusion:r.status;$("agentBadge").textContent=label(st);$("agentBadge").className="status "+cls(st);$("currentNote").textContent="آخرین اجرا: "+new Date(r.created_at).toLocaleString("fa-IR");$("technical").textContent="اجرای #"+r.run_number+" · "+label(st)+" · "+new Date(r.created_at).toLocaleString("fa-IR");$("steps").innerHTML=ss.map(s=>'<div class="step"><span>'+s.name+'</span><b class="'+cls(s.status==="completed"?s.conclusion:s.status)+'">'+label(s.status==="completed"?s.conclusion:s.status)+"</b></div>").join("");
+ try{const d=await gh("/actions/runs?per_page=30"),cs=d.workflow_runs.filter(x=>x.name==="Make.fun Income Agent"||x.name==="My Money");const rank=x=>x.status==="in_progress"?0:(x.status==="queued"||x.status==="pending")?1:2;cs.sort((a,b)=>rank(a)-rank(b)||new Date(b.created_at)-new Date(a.created_at));const r=cs[0]||d.workflow_runs[0];if(!r)throw Error("run not found");$("actions").href=r.html_url;const jobs=await gh("/actions/runs/"+r.id+"/jobs?per_page=20"),job=jobs.jobs[0];if(!job)throw Error("Job هنوز شروع نشده");const ss=job.steps||[],active=ss.find(s=>s.status==="in_progress");setLiveStages(active?.name||"",job.status,job.conclusion);const names={"Scan and rank":"در حال اسکن و رتبه‌بندی بونتی‌ها…","Build, QA and submit one best bounty":"در حال ساخت راه‌حل، تست و آماده‌سازی ارسال…","Monitor entries and claim ready rewards":"در حال بررسی داوری و پاداش‌های قابل دریافت…","Run secondary funded-job engine":"در حال بررسی فرصت‌های درآمدی ثانویه…","Authenticate":"در حال اتصال امن به Make.fun…","Prepare wallet":"در حال آماده‌سازی کیف پول Agent…","Publish wallet status":"در حال بروزرسانی موجودی کیف پول…","Record payout destination":"در حال ثبت کیف پول مقصد…","Install dependencies":"در حال آماده‌سازی ابزارها…","Checkout":"در حال آماده‌سازی اجرای Agent…"};
+const stageMap={"Scan and rank":1,"Build, QA and submit one best bounty":2,"Monitor entries and claim ready rewards":5};
+function setLiveStages(activeName,jobStatus,jobConclusion){
+ const n=stageMap[activeName]||0;
+ for(let i=1;i<=5;i++){const e=$("stage"+i);let done=false;
+  if(jobStatus==="in_progress"){done=i<n;}
+  else if(jobStatus==="completed"&&jobConclusion==="success"){done=true;}
+  e.textContent=done?"✅":"⬜";e.className=done?"ok":"warn";
+ }
+ if(jobStatus==="in_progress"&&n){$("stage"+n).textContent="🔵";$("stage"+n).className="run";}
+}let msg=active?(names[active.name]||active.name):(job.conclusion==="success"?"چرخه اخیر کامل شد؛ منتظر چرخه بعدی هستم…":job.conclusion?"چرخه اخیر با وضعیت "+label(job.conclusion)+" تمام شد.":"در حال آماده‌سازی…");$("current").textContent=msg;const st=r.status==="completed"?r.conclusion:r.status;$("agentBadge").textContent=label(st);$("agentBadge").className="status "+cls(st);$("currentNote").textContent="آخرین اجرا: "+new Date(r.created_at).toLocaleString("fa-IR");$("technical").textContent="اجرای #"+r.run_number+" · "+label(st)+" · "+new Date(r.created_at).toLocaleString("fa-IR");$("steps").innerHTML=ss.map(s=>'<div class="step"><span>'+s.name+'</span><b class="'+cls(s.status==="completed"?s.conclusion:s.status)+'">'+label(s.status==="completed"?s.conclusion:s.status)+"</b></div>").join("");
  }catch(e){$("current").textContent="وضعیت Agent در دسترس نیست";$("agentBadge").textContent="نامشخص";$("agentBadge").className="status warn";$("currentNote").textContent=e.message}
 }
 async function refresh(){await Promise.all([wallet(),scanStats(),selectedBounty(),submissions(),runs()])}
