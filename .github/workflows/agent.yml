@@ -128,6 +128,11 @@ fs.mkdirSync("dashboard",{recursive:true});
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
           git reset --hard origin/main
+          # Rebuild the live bounty status AFTER reset so this run's selection
+          # cannot be replaced by a stale dashboard/agent-status.json from main.
+          if [ -f selected.json ]; then
+            node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("selected.json","utf8")); const b=x.chosen||null; fs.mkdirSync("dashboard",{recursive:true}); fs.writeFileSync("dashboard/agent-status.json",JSON.stringify({run_id:process.env.GITHUB_RUN_ID,stage:b?"selected":"no_eligible_bounty",stage_fa:b?"بونتی انتخاب شد؛ آماده‌سازی و ساخت راه‌حل":"هیچ بونتی واجد شرایط نبود",bounty_slug:b?.slug??null,bounty_title:b?.title??b?.name??b?.slug??null,score:b?.score??null,eligible:x.totalEligible??0,selected_at:new Date().toISOString()},null,2)+"\\n")'
+          fi
           git add dashboard/*.json payout-destination.json
           if git diff --cached --quiet; then
             echo "Dashboard unchanged."
