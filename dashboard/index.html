@@ -13,7 +13,7 @@ h1{font-size:25px;margin:0}.sub{color:#8e98a8;margin:4px 0 18px;font-size:13px}
 .label{color:#8e98a8;font-size:12px;margin-bottom:6px}.value{font-size:22px;font-weight:750}
 .small{font-size:12px;color:#aab3c2;word-break:break-word}
 .ok{color:#5ee6a8}.run{color:#65a9ff}.bad{color:#ff7373}.warn{color:#ffd166}
-.steps{display:grid;gap:7px;margin-top:12px}.step{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:10px;background:#0d1119}
+.steps{display:grid;gap:7px;margin-top:12px}.step{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:10px;background:#0d1119}.pending-scroll{max-height:230px;overflow-y:auto;padding-left:3px;scrollbar-width:thin}
 button{border:0;border-radius:9px;padding:8px 11px;background:#253149;color:#fff;font-weight:650}
 a{color:#72b7ff;text-decoration:none}.addrbox{display:flex;gap:7px;align-items:stretch;margin-top:8px}.addrbox .small{flex:1;background:#0d1119;border:1px solid #30394a;border-radius:9px;padding:9px}
 .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:9px}.mini{background:#0d1119;border-radius:11px;padding:10px}.mini b{font-size:19px}
@@ -56,7 +56,7 @@ details{margin-top:10px}summary{cursor:pointer;color:#aab3c2;font-size:13px}
 
 <section class="card" style="margin-top:10px">
 <div class="row"><div><div class="label">⏳ بونتی‌های در انتظار داوری</div><div id="pendingCount" class="small">در حال دریافت…</div></div></div>
-<div id="pendingBounties" class="steps" style="margin-top:8px"></div>
+<div id="pendingBounties" class="steps pending-scroll" style="margin-top:8px"></div>
 </section>
 
 <section class="card" style="margin-top:10px">
@@ -115,8 +115,10 @@ async function submissions(){
   $("pendingCount").textContent=fa(pending.length)+" بونتی";
   $("pendingBounties").innerHTML=pending.length?pending.map((e,i)=>{
     const title=e.title||e.name||e.competition||"بونتی بدون نام";
-    const status=["won","winner","paid","rewarded"].includes(String(e.status||"").toLowerCase())?"🏆 نتیجه ثبت شده":"⏳ منتظر داوری";
-    return '<div class="step"><span><b>'+title+'</b><br><span class="small">'+status+'</span></span><b class="warn">'+(i===0?"۱":"۲")+"</b></div>";
+    const done=["won","winner","paid","rewarded"].includes(String(e.status||"").toLowerCase());
+    const status=done?"نتیجه ثبت شده":"منتظر داوری";
+    const num=(i+1).toLocaleString("fa-IR");
+    return '<div class="step"><span><b>'+title+'</b><br><span class="small">'+status+'</span></span><b class="'+(done?"ok":"warn")+'">'+(done?"🏆":"✅")+" "+num+"</b></div>";
   }).join(""):'<div class="small">بونتی در انتظار داوری وجود ندارد.</div>';
   if(Array.isArray(d.prizes)&&d.prizes.length){$("earned").textContent=fa(d.prizes.reduce((s,p)=>s+Number(p.amount||p.reward||0),0))+" USDC";$("earnedNote").textContent="جایزه ثبت‌شده";}else{$("earned").textContent="۰ USDC";$("earnedNote").textContent="هنوز جایزه‌ای ثبت نشده";}
  }catch(e){$("submitted").textContent="—";$("wins").textContent="—";$("earned").textContent="—";$("earnedNote").textContent="گزارش ارسال‌ها هنوز آماده نیست"}
