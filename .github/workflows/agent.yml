@@ -30,7 +30,10 @@ jobs:
         with:
           node-version: "22.21.0"
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save playwright
+          python -m pip install --user Pillow || true
       - name: Install OpenCode
         run: npm install -g opencode-ai --no-audit --no-fund
       - name: Prepare wallet
