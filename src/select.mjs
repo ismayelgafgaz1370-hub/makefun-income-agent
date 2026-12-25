@@ -69,7 +69,8 @@ const ranked = (input.candidates ?? [])
   .sort((a,b) => b.score - a.score);
 
 const targetSlug = process.env.TARGET_BOUNTY_SLUG ?? "";
-const safeRanked = ranked.filter(c => !/trading|gambling|betting|casino|financial/i.test(textOf(c)));
+const excludedSlugs = new Set((process.env.EXCLUDE_BOUNTY_SLUGS ?? "").split(",").map(s => s.trim()).filter(Boolean));
+const safeRanked = ranked.filter(c => !excludedSlugs.has(c.slug) && !/trading|gambling|betting|casino|financial/i.test(textOf(c)));
 const chosen = targetSlug
   ? (safeRanked.find(c => c.slug === targetSlug) ?? null)
   : (safeRanked[0] ?? null);
