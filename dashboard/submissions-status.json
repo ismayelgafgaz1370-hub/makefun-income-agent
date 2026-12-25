@@ -1,7 +1,23 @@
 {
-  "generatedAt": "2026-12-25T20:56:39.333Z",
+  "generatedAt": "2026-12-25T21:26:34.962Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2af18-edd2-73da-9dd2-5f884af33438",
+      "competition": "u-hazel-marten-61-8892-byte-golf-reverse-every-line-d1a742f9",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2af18-edd2-73da-9dd2-5f884af33438/status",
+          "until": "2026-12-28T11:00:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-28T11:00:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2ad93-a2ed-7572-9863-a83a727b6885",
       "competition": "u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36",
