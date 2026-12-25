@@ -48,13 +48,6 @@ details{margin-top:10px}summary{cursor:pointer;color:#aab3c2;font-size:13px}
 </div>
 
 <section class="card" style="margin-top:10px">
-<div class="row"><div><div class="label">🏆 آخرین بونتی ارسال‌شده</div><div id="bountyTitle" class="value" style="font-size:18px">در حال دریافت…</div></div><div id="bountyStatus" class="status warn">⏳ منتظر داوری</div></div>
-<div id="bountySlug" class="small" style="margin-top:5px">—</div>
-<div id="bountyChecklist" class="steps"></div>
-<details><summary>جزئیات انتخاب</summary><div id="bountyMeta" class="small" style="margin-top:8px">—</div></details>
-</section>
-
-<section class="card" style="margin-top:10px">
 <div class="row"><div><div class="label">⏳ بونتی‌های در انتظار داوری</div><div id="pendingCount" class="small">در حال دریافت…</div></div></div>
 <div id="pendingBounties" class="steps pending-scroll" style="margin-top:8px"></div>
 </section>
@@ -100,11 +93,6 @@ async function scanStats(){
  try{const r=await fetch(CFG.scan+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error();const d=await r.json();$("scanned").textContent=fa(d.scanned);$("eligible").textContent=fa(d.eligible);const x=d.rejected||{};$("entryFee").textContent=fa(x.entry_fee_due??d.entry_fee_due);$("notAccepting").textContent=fa(x.not_accepting_submissions??d.not_accepting_submissions);$("manual").textContent=stat(x.manual_identity_or_physical??d.manual_identity_or_physical);$("quota").textContent=stat(x.quota_closed??d.quota_closed);$("scanUpdated").textContent=d.generatedAt?"آخرین بروزرسانی: "+new Date(d.generatedAt).toLocaleString("fa-IR"):"—";
  }catch(e){$("scanUpdated").textContent="آمار اسکن هنوز منتشر نشده است."}
 }
-async function selectedBounty(){
- try{const r=await fetch(selectedUrl+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("هنوز اطلاعات بونتی منتشر نشده");const d=await r.json();$("bountyTitle").textContent=d.bounty_title||d.bounty_slug||"هیچ بونتی انتخاب نشده";$("currentBounty").textContent=d.bounty_title||d.bounty_slug||"هیچ بونتی در حال کار نیست";$("bountySlug").textContent=d.bounty_slug?"شناسه: "+d.bounty_slug:"";$("bountyMeta").textContent=(d.run_id?"اجرای #"+d.run_id+" · ":"")+(d.score!=null?"امتیاز انتخاب: "+d.score+" · ":"")+"واجد شرایط: "+fa(d.eligible||0);
- const c=[["بررسی بونتی",true],["انتخاب بونتی",true],["ساخت راه‌حل",true],["آزمایش و کنترل کیفیت",true],["ارسال بونتی",true],["داوری",false],["دریافت جایزه",false],["منتظر داوری",true]];$("bountyChecklist").innerHTML=c.map(([n,done])=>'<div class="step"><span>'+n+'</span><b class="'+(done?"ok":"warn")+'">'+(done?"✅":"⬜")+"</b></div>").join("");
-  }catch(e){$("bountyTitle").textContent="اطلاعات بونتی در دسترس نیست";$("bountyStatus").textContent="نامشخص";$("bountyMeta").textContent=e.message;$("currentBounty").textContent="بونتی در حال کار مشخص نیست"}
-}
 async function submissions(){
  try{
   const r=await fetch(CFG.submissions+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error();
@@ -140,6 +128,6 @@ async function runs(){
   $("steps").innerHTML='<div class="step"><span>وضعیت زنده Agent</span><b class="ok">✓</b></div><div class="step"><span>شناسه اجرا</span><b>'+(d.run_id||"—")+'</b></div>';
  }catch(e){$("current").textContent="وضعیت Agent فعلاً منتشر نشده است";$("agentBadge").textContent="در انتظار بروزرسانی";$("agentBadge").className="status warn";$("currentNote").textContent=e.message}
 }
-async function refresh(){await Promise.all([wallet(),scanStats(),selectedBounty(),submissions(),runs()])}
+async function refresh(){await Promise.all([wallet(),scanStats(),submissions(),runs()])}
 $("actions").href="https://github.com/"+CFG.repo+"/actions";refresh();setInterval(refresh,20000);
 </script></body></html>
