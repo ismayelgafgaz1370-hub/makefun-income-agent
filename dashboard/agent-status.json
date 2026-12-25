@@ -1,12 +1,12 @@
 {
-  "run_id": "51860453226",
+  "run_id": "51864173794",
   "stage": "failed",
   "stage_fa": "اجرای بونتی متوقف شد؛ همه تلاش‌های جایگزین هم ناموفق بودند",
-  "bounty_slug": "u-tidy-panda-32-the-funniest-one-line-excuse-for-3ad4f1eb",
-  "bounty_title": "The Funniest One-Line Excuse for Being Late Because Your Cat Sat on Your Shoes",
+  "bounty_slug": "u-kilnforge-auto-the-2-am-fridge-excuse-93b90f69",
+  "bounty_title": "The 2 AM Fridge Excuse",
   "score": null,
-  "updated_at": "2026-12-25T23:22:13.267Z",
+  "updated_at": "2026-12-25T23:55:45.811Z",
   "error": "Agent build/QA exited with status 1",
-  "failed_at": "2026-12-25T23:22:13.267Z",
+  "failed_at": "2026-12-25T23:55:45.811Z",
   "attempts": 3
 }
