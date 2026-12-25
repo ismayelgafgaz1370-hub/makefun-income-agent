@@ -1,11 +1,12 @@
 {
-  "run_id": "51856125324",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "u-jefflie-santa-s-backup-reindeer-the-one-line-naming-ec9b84ce",
-  "bounty_title": "Santa's Backup Reindeer: The One-Line Naming Contest",
-  "score": 28,
-  "updated_at": "2026-12-25T22:42:19.599Z",
-  "submission_at": "2026-12-25T22:42:19.599Z",
-  "attempt": 2
+  "run_id": "51860453226",
+  "stage": "failed",
+  "stage_fa": "اجرای بونتی متوقف شد؛ همه تلاش‌های جایگزین هم ناموفق بودند",
+  "bounty_slug": "u-tidy-panda-32-the-funniest-one-line-excuse-for-3ad4f1eb",
+  "bounty_title": "The Funniest One-Line Excuse for Being Late Because Your Cat Sat on Your Shoes",
+  "score": null,
+  "updated_at": "2026-12-25T23:22:13.267Z",
+  "error": "Agent build/QA exited with status 1",
+  "failed_at": "2026-12-25T23:22:13.267Z",
+  "attempts": 3
 }
