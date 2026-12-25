@@ -1,7 +1,22 @@
 {
-  "generatedAt": "2026-12-25T13:41:59.872Z",
+  "generatedAt": "2026-12-25T14:21:22.222Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2ad93-a2ed-7572-9863-a83a727b6885",
+      "competition": "u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2ad93-a2ed-7572-9863-a83a727b6885/status",
+          "why": "Round 1 passed every validity check, and its grading on the dev phase is under way. Poll this status."
+        }
+      ]
+    },
     {
       "id": "01a2ad6f-96ee-7069-9a56-47ba6519e2bd",
       "competition": "u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8",
