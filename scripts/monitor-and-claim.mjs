@@ -96,4 +96,5 @@ const out = {
   attemptedClaims: claimed
 };
 writeFileSync("agent-status.json", JSON.stringify(out, null, 2) + "\n");
+writeFileSync("dashboard/submissions-status.json", JSON.stringify(out, null, 2) + "\n");
 console.log(JSON.stringify(out, null, 2));
