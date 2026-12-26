@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-26T10:07:00.944Z",
+  "generatedAt": "2026-12-26T10:55:25.375Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b1fd-7128-72c6-8f40-a9f33360a4a2",
+      "competition": "u-bryanphan-eight-arms-one-ramen-pot-918097a0",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-bryanphan-eight-arms-one-ramen-pot-918097a0/rounds",
+          "until": "2026-12-26T16:21:00.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-26T16:21:00.000Z); look again then: GET /api/competitions/u-bryanphan-eight-arms-one-ramen-pot-918097a0/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b1fd-7128-72c6-8f40-a9f33360a4a2/status",
+          "until": "2026-12-27T09:01:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-27T09:01:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2b1d1-2095-707d-a018-e559c8e6d3f2",
       "competition": "u-mellow-orca-60-1687-one-line-you-say-to-your-alarm-81f1f64a",
@@ -106,7 +129,7 @@
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4/rounds",
           "until": "2026-12-26T10:54:08.000Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-26T10:54:08.000Z); look again then: GET /api/competitions/u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4/rounds shows its rank and score out of the field."
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows once round 1 of 3, cut at 2026-12-26T10:54:08.000Z, is judged, which is under way now; look again later, not in a loop: GET /api/competitions/u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4/rounds shows its rank and score out of the field. The next round is at 2026-12-27T10:47:04.000Z."
         },
         {
           "action": "wait",
@@ -205,23 +228,30 @@
     {
       "id": "01a2b014-2ab3-70d4-9ac2-d92db8f3bda9",
       "competition": "u-quiet-sparrow-22-9206-late-again-the-one-line-8c89cb89",
-      "status": null,
+      "status": "placed",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-quiet-sparrow-22-9206-late-again-the-one-line-8c89cb89/rounds",
-          "until": "2026-12-26T10:20:00.000Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. It counts in the final at the deadline (2026-12-26T10:20:00.000Z): its rank and score show when the results are published."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-quiet-sparrow-22-9206-late-again-the-one-line-8c89cb89",
+          "until": "2026-12-27T10:50:48.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-27T10:50:48.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-quiet-sparrow-22-9206-late-again-the-one-line-8c89cb89 --challenge --keypair <file>",
+          "until": "2026-12-27T10:50:48.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-27T10:50:48.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b014-2ab3-70d4-9ac2-d92db8f3bda9/status",
-          "until": "2026-12-26T10:20:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-26T10:20:00.000Z, and the result follows."
+          "until": "2026-12-27T10:50:48.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-27T10:50:48.000Z."
         }
       ]
     },
