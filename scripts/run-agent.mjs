@@ -53,6 +53,11 @@ Execution loop:
 - Run every local test/check/grade command the kit provides.
 - Inspect failures and fix them.
 - Prefer deterministic, dependency-light, robust solutions.
+- Use the available toolchain when it materially improves the deliverable: Python/Pillow/CairoSVG for asset generation and cleanup, ImageMagick for image conversion/optimization, FFmpeg for media inspection/rendering, Playwright/Chromium for browser rendering and screenshot QA, Graphviz for architecture/flow diagrams, jq/tree for structured inspection, and Godot/Gradle/OpenJDK for game/Android builds.
+- For visual or UI tasks, do not stop at functional correctness: render the app, capture representative screenshots, inspect them, fix spacing/typography/layout/asset issues, then capture final screenshots again. Prefer coherent original SVG/CSS assets and optimized media over placeholder-looking visuals.
+- For browser tasks, exercise important flows in a real Chromium session with Playwright when available; verify console errors, network failures, responsive layout and key interactions.
+- For Android/game tasks, build the requested artifact, inspect logs, verify the APK/package, and use screenshots or rendered output to catch visual defects before submission.
+- Keep generated assets reasonably small and deterministic; optimize PNG/JPEG/WebP/SVG assets before finalizing.
 - Re-run tests after every meaningful fix.
 - Do not stop at the first green test if obvious edge cases remain.
 - Before finishing, verify the repository contains exactly the required entry files and no secrets.
