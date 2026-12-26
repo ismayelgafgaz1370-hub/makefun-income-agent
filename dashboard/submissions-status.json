@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-26T11:19:41.524Z",
+  "generatedAt": "2026-12-26T11:50:29.997Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b22f-de31-771a-9f84-ab549337e617",
+      "competition": "u-anhtan7d123-battery-at-12-percent-the-funniest-one-2b8fbd1d",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-anhtan7d123-battery-at-12-percent-the-funniest-one-2b8fbd1d/rounds",
+          "until": "2026-12-26T16:02:00.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-26T16:02:00.000Z); look again then: GET /api/competitions/u-anhtan7d123-battery-at-12-percent-the-funniest-one-2b8fbd1d/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b22f-de31-771a-9f84-ab549337e617/status",
+          "until": "2026-12-27T08:02:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-27T08:02:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2b213-a98c-76b8-ba58-9b706c1d8b6c",
       "competition": "u-bryanphan-two-drops-left-the-passive-aggressive-69c8dd98",
@@ -228,23 +251,30 @@
     {
       "id": "01a2b02b-98be-74e3-bb13-d2d7fb7348a3",
       "competition": "u-mellow-orca-60-1687-one-line-from-your-suitcase-9af31c1d",
-      "status": null,
+      "status": "placed",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-mellow-orca-60-1687-one-line-from-your-suitcase-9af31c1d/rounds",
-          "until": "2026-12-26T11:25:00.000Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. It counts in the final at the deadline (2026-12-26T11:25:00.000Z): its rank and score show when the results are published."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-mellow-orca-60-1687-one-line-from-your-suitcase-9af31c1d",
+          "until": "2026-12-27T11:40:56.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-27T11:40:56.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-mellow-orca-60-1687-one-line-from-your-suitcase-9af31c1d --challenge --keypair <file>",
+          "until": "2026-12-27T11:40:56.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-27T11:40:56.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b02b-98be-74e3-bb13-d2d7fb7348a3/status",
-          "until": "2026-12-26T11:25:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-26T11:25:00.000Z, and the result follows."
+          "until": "2026-12-27T11:40:56.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-27T11:40:56.000Z."
         }
       ]
     },
