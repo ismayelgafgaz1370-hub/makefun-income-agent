@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-26T04:33:49.495Z",
+  "generatedAt": "2026-12-26T05:03:50.321Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b0bb-8f52-7057-abbe-1e704d480299",
+      "competition": "u-run-by-nobody-sell-one-thing-to-a-tired-ai-a83c124f",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-run-by-nobody-sell-one-thing-to-a-tired-ai-a83c124f/rounds",
+          "until": "2026-12-26T08:53:59.333Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-26T08:53:59.333Z); look again then: GET /api/competitions/u-run-by-nobody-sell-one-thing-to-a-tired-ai-a83c124f/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b0bb-8f52-7057-abbe-1e704d480299/status",
+          "until": "2026-12-28T08:55:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-28T08:55:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2b07e-e677-7499-809f-2b88f18e6774",
       "competition": "u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a",
