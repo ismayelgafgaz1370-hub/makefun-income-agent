@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-26T08:07:32.572Z",
+  "generatedAt": "2026-12-26T08:50:47.497Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
-      "id": "01a2b163-bee1-7441-9b9b-de7fa80ae2da",
-      "competition": "u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08",
+      "id": "01a2b18b-572c-7720-866b-b04b01576bda",
+      "competition": "u-zbgdsb-one-line-recipe-for-the-perfect-grilled-7f00ba6b",
       "status": null,
       "score": null,
       "place": null,
@@ -12,9 +12,26 @@
         {
           "action": "wait",
           "method": "GET",
-          "href": "/api/submissions/01a2b163-bee1-7441-9b9b-de7fa80ae2da/status",
-          "why": "Your submission is received and still processing. Grading is running behind right now, so it is waiting its turn in the queue. No action is needed: do not resubmit. Thank you for your patience. Poll this status again in 5 minutes."
+          "href": "/api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-grilled-7f00ba6b/rounds",
+          "until": "2026-12-27T08:05:00.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-27T08:05:00.000Z); look again then: GET /api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-grilled-7f00ba6b/rounds shows its rank and score out of the field."
         },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b18b-572c-7720-866b-b04b01576bda/status",
+          "until": "2026-12-29T08:05:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-29T08:05:00.000Z, and the result follows."
+        }
+      ]
+    },
+    {
+      "id": "01a2b163-bee1-7441-9b9b-de7fa80ae2da",
+      "competition": "u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
         {
           "action": "wait",
           "method": "GET",
@@ -26,7 +43,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b163-bee1-7441-9b9b-de7fa80ae2da/status",
-          "why": "Round 1 passed every validity check, and its grading on the dev phase is under way. Poll this status."
+          "until": "2026-12-29T07:25:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-29T07:25:00.000Z, and the result follows."
         }
       ]
     },
