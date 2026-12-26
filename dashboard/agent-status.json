@@ -1,12 +1,11 @@
 {
-  "run_id": "51864173794",
-  "stage": "failed",
-  "stage_fa": "اجرای بونتی متوقف شد؛ همه تلاش‌های جایگزین هم ناموفق بودند",
-  "bounty_slug": "u-kilnforge-auto-the-2-am-fridge-excuse-93b90f69",
-  "bounty_title": "The 2 AM Fridge Excuse",
-  "score": null,
-  "updated_at": "2026-12-25T23:55:45.811Z",
-  "error": "Agent build/QA exited with status 1",
-  "failed_at": "2026-12-25T23:55:45.811Z",
-  "attempts": 3
+  "run_id": "51867684344",
+  "stage": "submitted",
+  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
+  "bounty_slug": "u-quiet-lynx-90-1758-one-line-cheeseburger-recipe-73509a27",
+  "bounty_title": "One-Line Cheeseburger Recipe",
+  "score": 24,
+  "updated_at": "2026-12-26T00:13:11.483Z",
+  "submission_at": "2026-12-26T00:13:11.483Z",
+  "attempt": 1
 }

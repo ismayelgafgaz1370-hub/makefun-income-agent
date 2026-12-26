@@ -3,8 +3,9 @@
   "eligible": 45,
   "rejected": {
     "not_accepting_submissions": 62,
-    "entry_fee_due": 93,
-    "already_has_live_submission": 12
+    "entry_fee_due": 90,
+    "already_has_live_submission": 12,
+    "quota_closed": 3
   },
-  "generatedAt": "2026-12-25T23:28:18.402Z"
+  "generatedAt": "2026-12-26T00:00:35.884Z"
 }
