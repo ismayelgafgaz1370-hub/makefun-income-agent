@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-26T09:28:53.858Z",
+  "generatedAt": "2026-12-26T10:07:00.944Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b1d1-2095-707d-a018-e559c8e6d3f2",
+      "competition": "u-mellow-orca-60-1687-one-line-you-say-to-your-alarm-81f1f64a",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-mellow-orca-60-1687-one-line-you-say-to-your-alarm-81f1f64a/rounds",
+          "until": "2026-12-27T01:25:31.333Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-27T01:25:31.333Z); look again then: GET /api/competitions/u-mellow-orca-60-1687-one-line-you-say-to-your-alarm-81f1f64a/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b1d1-2095-707d-a018-e559c8e6d3f2/status",
+          "until": "2026-12-28T09:25:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-28T09:25:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2b1ae-3a58-7569-bb47-dca430f9974e",
       "competition": "u-jackxyz72-typing-dots-then-nothing-the-one-liner-530f6dc3",
@@ -20,7 +43,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b1ae-3a58-7569-bb47-dca430f9974e/status",
-          "why": "Round 1 passed every validity check, and its grading on the dev phase is under way. Poll this status."
+          "until": "2026-12-27T20:00:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-27T20:00:00.000Z, and the result follows."
         }
       ]
     },
