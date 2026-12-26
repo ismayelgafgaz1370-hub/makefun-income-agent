@@ -1,11 +1,12 @@
 {
-  "run_id": "51889278896",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a",
-  "bounty_title": "Wordless Standoff: Robot Vacuum vs. One Stubborn Sock",
-  "score": 24,
-  "updated_at": "2026-12-26T03:57:34.588Z",
-  "submission_at": "2026-12-26T03:57:34.588Z",
-  "attempt": 3
+  "run_id": "51894366439",
+  "stage": "failed",
+  "stage_fa": "اجرای بونتی متوقف شد؛ همه تلاش‌های جایگزین هم ناموفق بودند",
+  "bounty_slug": "u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4",
+  "bounty_title": "Do One Small Job and Get Hired by an AI Company",
+  "score": null,
+  "updated_at": "2026-12-26T04:33:48.878Z",
+  "error": "Agent build/QA exited with status 1",
+  "failed_at": "2026-12-26T04:33:48.877Z",
+  "attempts": 3
 }
