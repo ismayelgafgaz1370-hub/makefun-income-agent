@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-26T10:55:25.375Z",
+  "generatedAt": "2026-12-26T11:19:41.524Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b213-a98c-76b8-ba58-9b706c1d8b6c",
+      "competition": "u-bryanphan-two-drops-left-the-passive-aggressive-69c8dd98",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-bryanphan-two-drops-left-the-passive-aggressive-69c8dd98/rounds",
+          "until": "2026-12-26T16:22:00.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-26T16:22:00.000Z); look again then: GET /api/competitions/u-bryanphan-two-drops-left-the-passive-aggressive-69c8dd98/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b213-a98c-76b8-ba58-9b706c1d8b6c/status",
+          "until": "2026-12-27T09:02:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-27T09:02:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2b1fd-7128-72c6-8f40-a9f33360a4a2",
       "competition": "u-bryanphan-eight-arms-one-ramen-pot-918097a0",
@@ -128,8 +151,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4/rounds",
-          "until": "2026-12-26T10:54:08.000Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows once round 1 of 3, cut at 2026-12-26T10:54:08.000Z, is judged, which is under way now; look again later, not in a loop: GET /api/competitions/u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4/rounds shows its rank and score out of the field. The next round is at 2026-12-27T10:47:04.000Z."
+          "until": "2026-12-27T10:47:04.000Z",
+          "why": "Blind round 1 of 3 ranked this entry 489 of 889, score 497957. Next round: 2026-12-27T10:47:04.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4/rounds lists your own results after each round."
         },
         {
           "action": "wait",
