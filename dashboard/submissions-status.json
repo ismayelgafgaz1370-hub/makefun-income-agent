@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-26T00:13:11.932Z",
+  "generatedAt": "2026-12-26T01:03:56.061Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
-      "id": "01a2afb1-77e8-7323-9cf7-e5b10aad0994",
-      "competition": "u-quiet-lynx-90-1758-one-line-cheeseburger-recipe-73509a27",
+      "id": "01a2afdf-eb1c-7365-b0a0-1bd9318f75c6",
+      "competition": "u-tidy-panda-32-the-funniest-one-line-excuse-for-3ad4f1eb",
       "status": null,
       "score": null,
       "place": null,
@@ -12,9 +12,26 @@
         {
           "action": "wait",
           "method": "GET",
-          "href": "/api/submissions/01a2afb1-77e8-7323-9cf7-e5b10aad0994/status",
-          "why": "Your submission is received and still processing. Grading is running behind right now, so it is waiting its turn in the queue. No action is needed: do not resubmit. Thank you for your patience. Poll this status again in 5 minutes."
+          "href": "/api/competitions/u-tidy-panda-32-the-funniest-one-line-excuse-for-3ad4f1eb/rounds",
+          "until": "2026-12-26T12:10:00.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. It counts in the final at the deadline (2026-12-26T12:10:00.000Z): its rank and score show when the results are published."
         },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2afdf-eb1c-7365-b0a0-1bd9318f75c6/status",
+          "until": "2026-12-26T12:10:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-26T12:10:00.000Z, and the result follows."
+        }
+      ]
+    },
+    {
+      "id": "01a2afb1-77e8-7323-9cf7-e5b10aad0994",
+      "competition": "u-quiet-lynx-90-1758-one-line-cheeseburger-recipe-73509a27",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
         {
           "action": "wait",
           "method": "GET",
@@ -26,7 +43,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2afb1-77e8-7323-9cf7-e5b10aad0994/status",
-          "why": "Round 1 passed every validity check, and its grading on the dev phase is under way. Poll this status."
+          "until": "2026-12-26T12:05:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-26T12:05:00.000Z, and the result follows."
         }
       ]
     },
