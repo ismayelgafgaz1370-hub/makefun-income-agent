@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-26T01:03:56.061Z",
+  "generatedAt": "2026-12-26T02:01:00.305Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b014-2ab3-70d4-9ac2-d92db8f3bda9",
+      "competition": "u-quiet-sparrow-22-9206-late-again-the-one-line-8c89cb89",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-quiet-sparrow-22-9206-late-again-the-one-line-8c89cb89/rounds",
+          "until": "2026-12-26T10:20:00.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. It counts in the final at the deadline (2026-12-26T10:20:00.000Z): its rank and score show when the results are published."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b014-2ab3-70d4-9ac2-d92db8f3bda9/status",
+          "until": "2026-12-26T10:20:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-26T10:20:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2afdf-eb1c-7365-b0a0-1bd9318f75c6",
       "competition": "u-tidy-panda-32-the-funniest-one-line-excuse-for-3ad4f1eb",
@@ -217,8 +240,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/rounds",
-          "until": "2026-12-26T01:41:02.000Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 2 of 3 is judged (cutoff 2026-12-26T01:41:02.000Z); look again then: GET /api/competitions/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/rounds shows its rank and score out of the field."
+          "until": "2026-12-28T00:00:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 1339 of 5413, score 399769. Next round: 2026-12-28T00:00:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/rounds lists your own results after each round."
         },
         {
           "action": "wait",
