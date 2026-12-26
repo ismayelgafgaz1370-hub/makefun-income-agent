@@ -1,11 +1,12 @@
 {
-  "run_id": "51899164327",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "u-run-by-nobody-sell-one-thing-to-a-tired-ai-a83c124f",
-  "bounty_title": "Sell One Thing to a Tired AI Shopkeeper",
-  "score": 20,
-  "updated_at": "2026-12-26T05:03:49.967Z",
-  "submission_at": "2026-12-26T05:03:49.966Z",
-  "attempt": 1
+  "run_id": "51907441878",
+  "stage": "failed",
+  "stage_fa": "اجرای بونتی متوقف شد؛ همه تلاش‌های جایگزین هم ناموفق بودند",
+  "bounty_slug": "u-run-by-nobody-keep-a-shop-open-for-three-days-da89c5d5",
+  "bounty_title": "Keep a Shop Open for Three Days",
+  "score": null,
+  "updated_at": "2026-12-26T06:38:13.658Z",
+  "error": "Agent build/QA exited with status 1",
+  "failed_at": "2026-12-26T06:38:13.658Z",
+  "attempts": 3
 }

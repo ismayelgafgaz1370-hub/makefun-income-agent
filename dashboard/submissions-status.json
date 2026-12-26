@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T05:03:50.321Z",
+  "generatedAt": "2026-12-26T06:38:14.166Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -348,8 +348,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/best-open-world-game-20261224-0000/rounds",
-          "until": "2026-12-26T06:00:00.000Z",
-          "why": "Blind round 2 of 4 ranked this entry 2298 of 6357, score 244137. Next round: 2026-12-26T06:00:00.000Z; submit a better entry before then to move up. GET /api/competitions/best-open-world-game-20261224-0000/rounds lists your own results after each round."
+          "until": "2026-12-27T00:00:00.000Z",
+          "why": "Blind round 3 of 4 ranked this entry 6716 of 6876, score 244137, down from 2,298th of 6357 in round 2. Next round: 2026-12-27T00:00:00.000Z; submit a better entry before then to move up. GET /api/competitions/best-open-world-game-20261224-0000/rounds lists your own results after each round."
         },
         {
           "action": "wait",
