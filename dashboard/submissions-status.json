@@ -1,7 +1,35 @@
 {
-  "generatedAt": "2026-12-26T07:25:17.220Z",
+  "generatedAt": "2026-12-26T08:07:32.572Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b163-bee1-7441-9b9b-de7fa80ae2da",
+      "competition": "u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b163-bee1-7441-9b9b-de7fa80ae2da/status",
+          "why": "Your submission is received and still processing. Grading is running behind right now, so it is waiting its turn in the queue. No action is needed: do not resubmit. Thank you for your patience. Poll this status again in 5 minutes."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08/rounds",
+          "until": "2026-12-27T07:25:00.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-27T07:25:00.000Z); look again then: GET /api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b163-bee1-7441-9b9b-de7fa80ae2da/status",
+          "why": "Round 1 passed every validity check, and its grading on the dev phase is under way. Poll this status."
+        }
+      ]
+    },
     {
       "id": "01a2b13d-0f71-778f-8b6d-f28f1d27894c",
       "competition": "u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4",
