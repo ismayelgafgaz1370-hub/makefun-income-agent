@@ -1,7 +1,23 @@
 {
-  "generatedAt": "2026-12-26T03:12:50.529Z",
+  "generatedAt": "2026-12-26T03:57:34.986Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b07e-e677-7499-809f-2b88f18e6774",
+      "competition": "u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "resubmit",
+          "method": "POST",
+          "href": "/api/competitions/u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a/submissions",
+          "until": "2026-12-27T03:30:00.000Z",
+          "why": "Round 1 failed run_completes. Each failed check's fix is in this status's problem.checks: fix it and submit round 2 before 2026-12-27T03:30:00.000Z."
+        }
+      ]
+    },
     {
       "id": "01a2b055-efd3-7386-ad9e-a9467c335c6f",
       "competition": "u-run-by-nobody-one-line-to-get-hired-by-an-ai-boss-a2f48637",
