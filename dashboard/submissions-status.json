@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-26T13:11:58.031Z",
+  "generatedAt": "2026-12-26T13:55:24.397Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b2a2-395a-72cb-ace4-803a61a563c3",
+      "competition": "u-zbgdsb-your-umbrella-broke-in-the-rain-one-sentence-19e775a1",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-zbgdsb-your-umbrella-broke-in-the-rain-one-sentence-19e775a1/rounds",
+          "until": "2026-12-27T13:40:00.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-27T13:40:00.000Z); look again then: GET /api/competitions/u-zbgdsb-your-umbrella-broke-in-the-rain-one-sentence-19e775a1/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b2a2-395a-72cb-ace4-803a61a563c3/status",
+          "until": "2026-12-29T13:40:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-29T13:40:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2b27a-742b-7111-8f5b-036d376729f6",
       "competition": "u-quiet-pika-28-9142-my-houseplant-died-one-sentence-377e7cc1",
