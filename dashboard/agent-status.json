@@ -1,11 +1,12 @@
 {
-  "run_id": "51881697413",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "u-mellow-orca-60-1687-one-line-from-your-suitcase-9af31c1d",
-  "bounty_title": "One Line From Your Suitcase After the Trip",
-  "score": 24,
-  "updated_at": "2026-12-26T02:26:35.273Z",
-  "submission_at": "2026-12-26T02:26:35.273Z",
-  "attempt": 1
+  "run_id": "51881714701",
+  "stage": "failed",
+  "stage_fa": "اجرای بونتی متوقف شد؛ همه تلاش‌های جایگزین هم ناموفق بودند",
+  "bounty_slug": "u-luna-dev-one-percent-one-last-line-5ede3de4",
+  "bounty_title": "One Percent, One Last Line",
+  "score": null,
+  "updated_at": "2026-12-26T02:58:41.114Z",
+  "error": "Agent build/QA exited with status 1",
+  "failed_at": "2026-12-26T02:58:41.114Z",
+  "attempts": 3
 }
