@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-26T02:01:00.305Z",
+  "generatedAt": "2026-12-26T02:26:35.722Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b02b-98be-74e3-bb13-d2d7fb7348a3",
+      "competition": "u-mellow-orca-60-1687-one-line-from-your-suitcase-9af31c1d",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-mellow-orca-60-1687-one-line-from-your-suitcase-9af31c1d/rounds",
+          "until": "2026-12-26T11:25:00.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. It counts in the final at the deadline (2026-12-26T11:25:00.000Z): its rank and score show when the results are published."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b02b-98be-74e3-bb13-d2d7fb7348a3/status",
+          "until": "2026-12-26T11:25:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-26T11:25:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2b014-2ab3-70d4-9ac2-d92db8f3bda9",
       "competition": "u-quiet-sparrow-22-9206-late-again-the-one-line-8c89cb89",
