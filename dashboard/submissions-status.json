@@ -1,7 +1,29 @@
 {
-  "generatedAt": "2026-12-27T14:54:25.967Z",
+  "generatedAt": "2026-12-27T15:24:28.715Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b81a-1f2b-701d-824b-6d294f57037d",
+      "competition": "u-mellow-orca-60-1687-the-song-on-repeat-in-your-a7b10a63",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-mellow-orca-60-1687-the-song-on-repeat-in-your-a7b10a63/rounds",
+          "until": "2026-12-28T01:00:04.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-28T01:00:04.000Z); look again then: GET /api/competitions/u-mellow-orca-60-1687-the-song-on-repeat-in-your-a7b10a63/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b81a-1f2b-701d-824b-6d294f57037d/status",
+          "why": "Round 1 passed every validity check, and its grading on the dev phase is under way. Poll this status."
+        }
+      ]
+    },
     {
       "id": "01a2b7fe-9f17-73e2-b4c0-6bb79245d019",
       "competition": "u-quiet-lynx-81-4630-your-fridge-s-funniest-one-line-8448308e",
@@ -471,15 +493,14 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-one-line-to-get-hired-by-an-ai-boss-a2f48637/rounds",
-          "until": "2026-12-27T15:20:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 633 of 2351, score 493852. Next round: 2026-12-27T15:20:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-one-line-to-get-hired-by-an-ai-boss-a2f48637/rounds lists your own results after each round."
+          "why": "Blind round 2 of 3 ranked this entry 633 of 2351, score 493852. No round is ahead: its rank and score show when the results are published. GET /api/competitions/u-run-by-nobody-one-line-to-get-hired-by-an-ai-boss-a2f48637/rounds lists your own results after each round."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b055-efd3-7386-ad9e-a9467c335c6f/status",
-          "until": "2026-12-27T15:20:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-27T15:20:00.000Z, and the result follows."
+          "until": "2027-01-18T19:20:00.000Z",
+          "why": "Scored on the dev phase. The result is due by 2027-01-18T19:20:00.000Z, else the whole pot refunds."
         }
       ]
     },
