@@ -1,9 +1,9 @@
 {
-  "run_id": "52087538647",
-  "stage": "building",
-  "stage_fa": "در حال ساخت راه‌حل",
+  "run_id": "52096172496",
+  "stage": "qa",
+  "stage_fa": "ساخت اولیه انجام شد؛ در حال آزمایش و کنترل کیفیت",
   "bounty_slug": "u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012",
   "bounty_title": "Sliding 15-Puzzle Blitz: Fastest Solver",
   "score": 32,
-  "selected_at": "2026-12-27T09:41:24.400Z"
+  "selected_at": "2026-12-27T10:54:41.858Z"
 }

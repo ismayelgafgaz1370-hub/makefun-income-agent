@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T10:40:26.890Z",
+  "generatedAt": "2026-12-27T10:54:52.722Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -317,8 +317,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4/rounds",
-          "until": "2026-12-27T10:47:04.000Z",
-          "why": "Blind round 1 of 3 ranked this entry 489 of 889, score 497957. Next round: 2026-12-27T10:47:04.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4/rounds lists your own results after each round."
+          "until": "2026-12-28T10:40:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 365 of 1116, score 522432, up from 489th of 889 in round 1. Next round: 2026-12-28T10:40:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -441,29 +441,7 @@
       "status": "placed",
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-quiet-sparrow-22-9206-late-again-the-one-line-8c89cb89",
-          "until": "2026-12-27T10:50:48.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-27T10:50:48.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-quiet-sparrow-22-9206-late-again-the-one-line-8c89cb89 --challenge --keypair <file>",
-          "until": "2026-12-27T10:50:48.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-27T10:50:48.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2b014-2ab3-70d4-9ac2-d92db8f3bda9/status",
-          "until": "2026-12-27T10:50:48.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-27T10:50:48.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2afdf-eb1c-7365-b0a0-1bd9318f75c6",
