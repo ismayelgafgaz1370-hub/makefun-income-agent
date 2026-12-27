@@ -8,7 +8,14 @@ const results = [];
 let completed = 0;
 let failed = 0;
 let totalAttempts = 0;
-const failedSlugs = new Set();
+const FAILED_BOUNTIES_FILE = "failed-bounties.json";
+function loadFailedSlugs() {
+  try {
+    const data = JSON.parse(readFileSync(FAILED_BOUNTIES_FILE, "utf8"));
+    return new Set(Array.isArray(data.slugs) ? data.slugs : []);
+  } catch { return new Set(); }
+}
+const failedSlugs = loadFailedSlugs();
 
 function readChosen() {
   try { return JSON.parse(readFileSync("selected.json", "utf8")).chosen ?? null; } catch { return null; }
@@ -98,7 +105,12 @@ while (chosen && completed === 0) {
   if (bountySucceeded) break;
 
   failedSlugs.add(slug);
-  results.push({ slug, status: "skipped_after_max_attempts", attempts: MAX_ATTEMPTS_PER_BOUNTY });
+  writeFileSync(FAILED_BOUNTIES_FILE, JSON.stringify({
+    slugs: [...failedSlugs],
+    updated_at: new Date().toISOString(),
+    reason: "exhausted_max_attempts"
+  }, null, 2) + "\n");
+  results.push({ slug, status: "skipped_permanently_after_max_attempts", attempts: MAX_ATTEMPTS_PER_BOUNTY });
   publishStage("bounty_skipped", "سه تلاش ناموفق بود؛ در حال رفتن به بونتی بعدی", {
     bounty_slug: slug, bounty_title: title, attempts: MAX_ATTEMPTS_PER_BOUNTY,
     excluded_bounties: [...failedSlugs]
