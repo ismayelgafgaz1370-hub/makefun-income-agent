@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T17:08:14.545Z",
+  "generatedAt": "2026-12-27T18:35:19.419Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -381,8 +381,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-mellow-orca-60-1687-one-line-you-say-to-your-alarm-81f1f64a/rounds",
-          "until": "2026-12-27T17:25:15.666Z",
-          "why": "Blind round 1 of 3 ranked this entry 1186 of 1567, score 425144. Next round: 2026-12-27T17:25:15.666Z; submit a better entry before then to move up. GET /api/competitions/u-mellow-orca-60-1687-one-line-you-say-to-your-alarm-81f1f64a/rounds lists your own results after each round."
+          "until": "2026-12-28T09:25:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 1948 of 2308, score 425144, down from 1,186th of 1567 in round 1. Next round: 2026-12-28T09:25:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-mellow-orca-60-1687-one-line-you-say-to-your-alarm-81f1f64a/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -707,29 +707,7 @@
       "status": "unranked",
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8",
-          "until": "2026-12-27T17:26:38.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-27T17:26:38.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8 --challenge --keypair <file>",
-          "until": "2026-12-27T17:26:38.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-27T17:26:38.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2ad6f-96ee-7069-9a56-47ba6519e2bd/status",
-          "until": "2026-12-27T17:26:38.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-27T17:26:38.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2ad61-7ba9-761b-ba81-498f43963ddc",

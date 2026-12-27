@@ -1,12 +1,9 @@
 {
-  "run_id": "52141949885",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "u-bryanphan-smoke-detector-restaurant-review-39152b5f",
-  "bounty_title": "Smoke Detector Restaurant Review",
-  "score": 24,
-  "updated_at": "2026-12-27T17:08:14.036Z",
-  "submission_at": "2026-12-27T17:08:14.036Z",
-  "attempt": 1,
-  "max_attempts": 3
+  "run_id": "52145938304",
+  "stage": "building",
+  "stage_fa": "در حال ساخت راه‌حل",
+  "bounty_slug": "u-run-by-nobody-keep-a-shop-open-for-three-days-da89c5d5",
+  "bounty_title": "Keep a Shop Open for Three Days",
+  "score": 20,
+  "selected_at": "2026-12-27T18:32:08.095Z"
 }
