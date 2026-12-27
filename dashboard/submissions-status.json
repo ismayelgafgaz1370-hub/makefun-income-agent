@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T09:40:00.014Z",
+  "generatedAt": "2026-12-27T10:40:26.890Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -21,22 +21,30 @@
     {
       "id": "01a2b2bf-7e01-7062-a2a0-b87b42531958",
       "competition": "u-nenkmaulana98-ops-one-sentence-the-lie-you-tell-7529bdba",
-      "status": null,
+      "status": "unranked",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-nenkmaulana98-ops-one-sentence-the-lie-you-tell-7529bdba/rounds",
-          "why": "Blind round 2 of 3 ranked this entry 1024 of 1722, score 517187, down from 607th of 1371 in round 1. No round is ahead: its rank and score show when the results are published. GET /api/competitions/u-nenkmaulana98-ops-one-sentence-the-lie-you-tell-7529bdba/rounds lists your own results after each round."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-nenkmaulana98-ops-one-sentence-the-lie-you-tell-7529bdba",
+          "until": "2026-12-28T09:45:46.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-28T09:45:46.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-nenkmaulana98-ops-one-sentence-the-lie-you-tell-7529bdba --challenge --keypair <file>",
+          "until": "2026-12-28T09:45:46.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-28T09:45:46.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b2bf-7e01-7062-a2a0-b87b42531958/status",
-          "until": "2027-01-18T13:10:00.000Z",
-          "why": "Scored on the dev phase. The final phase's grading is under way, and the result is due by 2027-01-18T13:10:00.000Z."
+          "until": "2026-12-28T09:45:46.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-28T09:45:46.000Z."
         }
       ]
     },
