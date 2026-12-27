@@ -1,7 +1,22 @@
 {
-  "generatedAt": "2026-12-27T13:46:59.969Z",
+  "generatedAt": "2026-12-27T14:08:03.778Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b7d4-2b15-7524-845f-6c9e14cff4e1",
+      "competition": "u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b7d4-2b15-7524-845f-6c9e14cff4e1/status",
+          "why": "Round 1 passed every validity check, and its grading on the dev phase is under way. Poll this status."
+        }
+      ]
+    },
     {
       "id": "01a2b73a-913b-704c-b48c-0142cec6c35a",
       "competition": "u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc",
