@@ -152,7 +152,7 @@ jobs:
           LIVE_SCREENSHOTS=""
           if [ -d work ]; then
             LIVE_SCREENSHOTS="$(mktemp -d)"
-            find work -type f -path '*/screenshots/*' \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' \\) -exec cp --parents {} "$LIVE_SCREENSHOTS" \;
+            find work -type f -path '*/screenshots/*' \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' \) -exec cp --parents {} "$LIVE_SCREENSHOTS" \;
           fi
           if [ -f dashboard/agent-status.json ]; then
             LIVE_STATUS="$(mktemp)"
