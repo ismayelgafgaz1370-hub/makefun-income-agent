@@ -1,9 +1,11 @@
 {
-  "run_id": "52067332419",
-  "stage": "qa",
-  "stage_fa": "ساخت اولیه انجام شد؛ در حال آزمایش و کنترل کیفیت",
-  "bounty_slug": "u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012",
-  "bounty_title": "Sliding 15-Puzzle Blitz: Fastest Solver",
+  "run_id": "52069971779",
+  "stage": "submitted",
+  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
+  "bounty_slug": "u-hazel-marten-61-8892-byte-golf-swap-every-adjacent-b3ad74b2",
+  "bounty_title": "Byte Golf: swap every adjacent pair on each line",
   "score": 32,
-  "selected_at": "2026-12-27T06:22:19.585Z"
+  "updated_at": "2026-12-27T07:39:04.691Z",
+  "submission_at": "2026-12-27T07:39:04.691Z",
+  "attempt": 2
 }
