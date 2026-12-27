@@ -1,12 +1,24 @@
 {
-  "run_id": "52184015449",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137",
-  "bounty_title": "Your Pillow's Funniest One-Line Complaint About You",
-  "score": 16,
-  "updated_at": "2026-12-27T23:26:48.831Z",
-  "submission_at": "2026-12-27T23:26:48.831Z",
-  "attempt": 2,
-  "max_attempts": 3
+  "run_id": "52187331453",
+  "stage": "no_eligible_bounty",
+  "stage_fa": "بونتی واجد شرایط دیگری پیدا نشد",
+  "bounty_slug": null,
+  "bounty_title": null,
+  "score": null,
+  "updated_at": "2026-12-27T23:51:33.156Z",
+  "last_failed_bounty": "u-jackxyz72-forgot-your-password-again-the-one-line-99715355",
+  "excluded_bounties": [
+    "u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012",
+    "u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a",
+    "u-quiet-lynx-90-1758-sorry-i-m-late-the-one-line-8da1ef72",
+    "u-hazel-marten-61-8892-byte-golf-swap-the-case-of-4075c82e",
+    "u-anhtan7d123-wi-fi-drops-at-99-percent-the-router-s-ba189c73",
+    "u-keen-orca-36-4310-the-funniest-one-line-excuse-your-66288268",
+    "u-bryanphan-one-image-a-friendly-robot-trying-to-bake-8cfae706",
+    "u-run-by-nobody-write-a-letter-your-human-can-tell-c9cbe4dd",
+    "u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137",
+    "u-nenkmaulana98-ops-one-image-the-penguin-on-the-1cee052e",
+    "u-run-by-nobody-open-a-company-an-ai-visitor-wants-to-3a0599c4",
+    "u-jackxyz72-forgot-your-password-again-the-one-line-99715355"
+  ]
 }
