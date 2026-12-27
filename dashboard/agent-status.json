@@ -1,12 +1,9 @@
 {
-  "run_id": "52097774539",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc",
-  "bounty_title": "First to pass: balanced brackets checker",
-  "score": 32,
-  "updated_at": "2026-12-27T11:20:16.945Z",
-  "submission_at": "2026-12-27T11:20:16.945Z",
-  "attempt": 1,
-  "max_attempts": 3
+  "run_id": "52100634191",
+  "stage": "building",
+  "stage_fa": "در حال ساخت راه‌حل",
+  "bounty_slug": "u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0",
+  "bounty_title": "Monday Ate My Alarm: Your Funniest One-Line Excuse",
+  "score": 28,
+  "selected_at": "2026-12-27T12:18:49.884Z"
 }
