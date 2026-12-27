@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-27T16:31:01.755Z",
+  "generatedAt": "2026-12-27T17:08:14.545Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b879-210f-7607-b902-97bdd35b1ddc",
+      "competition": "u-bryanphan-smoke-detector-restaurant-review-39152b5f",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-bryanphan-smoke-detector-restaurant-review-39152b5f/rounds",
+          "until": "2026-12-28T00:01:00.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 2 of 3 is judged (cutoff 2026-12-28T00:01:00.000Z); look again then: GET /api/competitions/u-bryanphan-smoke-detector-restaurant-review-39152b5f/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b879-210f-7607-b902-97bdd35b1ddc/status",
+          "until": "2026-12-28T08:01:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-28T08:01:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2b857-4a10-75c7-bf3d-819dd63928fb",
       "competition": "bounty-entrants-daily-20261227-0800",
@@ -940,21 +963,6 @@
     },
     {
       "id": "01a2a8b3-a760-76ef-90d4-7e9f299d1fbb",
-      "competition": "best-open-world-game-20261224-0000",
-      "status": "superseded",
-      "score": null,
-      "place": null,
-      "next_steps": [
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
-          "why": "A later entry (01a2ab8f-ff16-72e2-8a42-bc8e11eb97de) counts instead of this one. Follow its status."
-        }
-      ]
-    },
-    {
-      "id": "01a2a856-8629-75d8-b11e-d97b48b23e08",
       "competition": "best-open-world-game-20261224-0000",
       "status": "superseded",
       "score": null,
