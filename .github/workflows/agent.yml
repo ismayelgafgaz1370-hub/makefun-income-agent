@@ -178,12 +178,15 @@ jobs:
           if [ -n "$LIVE_SCAN" ] && [ -f "$LIVE_SCAN" ]; then
             cp "$LIVE_SCAN" dashboard/scan-status.json
           fi
+          rm -rf dashboard/submission-screenshots
+          mkdir -p dashboard/submission-screenshots
           if [ -n "$LIVE_SCREENSHOTS" ] && [ -d "$LIVE_SCREENSHOTS/work" ]; then
-            rm -rf dashboard/submission-screenshots
-            mkdir -p dashboard/submission-screenshots
             cp -R "$LIVE_SCREENSHOTS/work/." dashboard/submission-screenshots/
           fi
-          git add dashboard/*.json dashboard/submission-screenshots payout-destination.json
+          git add dashboard/*.json payout-destination.json
+          if find dashboard/submission-screenshots -type f -print -quit | grep -q .; then
+            git add dashboard/submission-screenshots
+          fi
           if git diff --cached --quiet; then
             echo "Dashboard unchanged."
             exit 0
