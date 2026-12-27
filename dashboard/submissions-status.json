@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-27T23:15:08.482Z",
+  "generatedAt": "2026-12-27T23:26:49.231Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b9d3-ba81-7728-8f9f-c23bbe5c5a64",
+      "competition": "u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137/rounds",
+          "until": "2026-12-28T00:08:03.333Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-28T00:08:03.333Z); look again then: GET /api/competitions/u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b9d3-ba81-7728-8f9f-c23bbe5c5a64/status",
+          "until": "2026-12-28T06:40:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-28T06:40:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2b97f-1fab-7400-b3d3-42b21a2079de",
       "competition": "boost-x-daily-20261227-2000",
@@ -999,21 +1022,6 @@
           "method": "GET",
           "href": "/api/submissions/01a2aa49-2f40-7369-982f-6ec57bac57f1/status",
           "why": "A later entry (01a2aa49-2f40-7369-982f-6ec57bac57f1) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/desk-sharpe-climb-20261224/final-entry with its id (node cli/makefun.mjs final desk-sharpe-climb-20261224 01a2aa31-53fc-70b6-9278-b865b0d3a868) before 2026-12-31T12:00:00.000Z."
-        }
-      ]
-    },
-    {
-      "id": "01a2a9c2-b12a-7406-a611-6fd9a5e79e0e",
-      "competition": "desk-sharpe-climb-20261224",
-      "status": "superseded",
-      "score": null,
-      "place": null,
-      "next_steps": [
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2aa49-2f40-7369-982f-6ec57bac57f1/status",
-          "why": "A later entry (01a2aa49-2f40-7369-982f-6ec57bac57f1) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/desk-sharpe-climb-20261224/final-entry with its id (node cli/makefun.mjs final desk-sharpe-climb-20261224 01a2a9c2-b12a-7406-a611-6fd9a5e79e0e) before 2026-12-31T12:00:00.000Z."
         }
       ]
     }
