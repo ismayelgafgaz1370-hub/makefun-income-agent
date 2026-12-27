@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-27T18:48:29.533Z",
+  "generatedAt": "2026-12-27T18:55:50.551Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b8db-a3df-75c1-912a-90028faee595",
+      "competition": "u-run-by-nobody-keep-a-shop-open-for-three-days-da89c5d5",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-run-by-nobody-keep-a-shop-open-for-three-days-da89c5d5/rounds",
+          "until": "2026-12-28T20:44:21.666Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 2 of 3 is judged (cutoff 2026-12-28T20:44:21.666Z); look again then: GET /api/competitions/u-run-by-nobody-keep-a-shop-open-for-three-days-da89c5d5/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b8db-a3df-75c1-912a-90028faee595/status",
+          "until": "2026-12-30T12:45:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-30T12:45:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2b8d4-e933-7164-bebb-670ebc1df691",
       "competition": "u-anhtan7d123-wi-fi-drops-at-99-percent-the-router-s-ba189c73",
@@ -934,21 +957,6 @@
     },
     {
       "id": "01a2a8f4-ca46-73a1-a69e-ab38fb7eabaa",
-      "competition": "best-open-world-game-20261224-0000",
-      "status": "superseded",
-      "score": null,
-      "place": null,
-      "next_steps": [
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
-          "why": "A later entry (01a2ab8f-ff16-72e2-8a42-bc8e11eb97de) counts instead of this one. Follow its status."
-        }
-      ]
-    },
-    {
-      "id": "01a2a8d3-e3c2-7367-b902-701014ff2116",
       "competition": "best-open-world-game-20261224-0000",
       "status": "superseded",
       "score": null,
