@@ -149,6 +149,11 @@ jobs:
           LIVE_STATUS=""
           LIVE_SUBMISSIONS=""
           LIVE_SCAN=""
+          LIVE_SCREENSHOTS=""
+          if [ -d work ]; then
+            LIVE_SCREENSHOTS="$(mktemp -d)"
+            find work -type f -path '*/screenshots/*' \\( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' \\) -exec cp --parents {} "$LIVE_SCREENSHOTS" \\;
+          fi
           if [ -f dashboard/agent-status.json ]; then
             LIVE_STATUS="$(mktemp)"
             cp dashboard/agent-status.json "$LIVE_STATUS"
@@ -173,7 +178,12 @@ jobs:
           if [ -n "$LIVE_SCAN" ] && [ -f "$LIVE_SCAN" ]; then
             cp "$LIVE_SCAN" dashboard/scan-status.json
           fi
-          git add dashboard/*.json payout-destination.json
+          if [ -n "$LIVE_SCREENSHOTS" ] && [ -d "$LIVE_SCREENSHOTS/work" ]; then
+            rm -rf dashboard/submission-screenshots
+            mkdir -p dashboard/submission-screenshots
+            cp -R "$LIVE_SCREENSHOTS/work/." dashboard/submission-screenshots/
+          fi
+          git add dashboard/*.json dashboard/submission-screenshots payout-destination.json
           if git diff --cached --quiet; then
             echo "Dashboard unchanged."
             exit 0
@@ -195,4 +205,10 @@ jobs:
             dashboard/*.json
             work/**/README.md
             work/**/*-check-*.log
+            work/**/screenshots/**/*.png
+            work/**/screenshots/**/*.jpg
+            work/**/screenshots/**/*.jpeg
+            work/**/screenshots/**/*.webp
+            work/**/screenshots/**/*.gif
+            dashboard/submission-screenshots/**
           if-no-files-found: ignore
