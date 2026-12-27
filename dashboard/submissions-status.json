@@ -1,7 +1,23 @@
 {
-  "generatedAt": "2026-12-27T10:54:52.722Z",
+  "generatedAt": "2026-12-27T11:20:22.437Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b73a-913b-704c-b48c-0142cec6c35a",
+      "competition": "u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b73a-913b-704c-b48c-0142cec6c35a/status",
+          "until": "2026-12-30T09:00:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-30T09:00:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2b670-0cdf-72cd-ba79-8773e629c547",
       "competition": "u-hazel-marten-61-8892-byte-golf-swap-every-adjacent-b3ad74b2",

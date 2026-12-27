@@ -1,9 +1,12 @@
 {
-  "run_id": "52096172496",
-  "stage": "qa",
-  "stage_fa": "ساخت اولیه انجام شد؛ در حال آزمایش و کنترل کیفیت",
-  "bounty_slug": "u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012",
-  "bounty_title": "Sliding 15-Puzzle Blitz: Fastest Solver",
+  "run_id": "52097774539",
+  "stage": "submitted",
+  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
+  "bounty_slug": "u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc",
+  "bounty_title": "First to pass: balanced brackets checker",
   "score": 32,
-  "selected_at": "2026-12-27T10:54:41.858Z"
+  "updated_at": "2026-12-27T11:20:16.945Z",
+  "submission_at": "2026-12-27T11:20:16.945Z",
+  "attempt": 1,
+  "max_attempts": 3
 }
