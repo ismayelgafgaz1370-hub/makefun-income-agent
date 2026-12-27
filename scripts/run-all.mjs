@@ -1,10 +1,13 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 
-const MAX_ATTEMPTS = Number(process.env.MAX_BOUNTY_ATTEMPTS ?? "3");
+const MAX_ATTEMPTS_PER_BOUNTY = Math.max(1, Number(process.env.MAX_BOUNTY_ATTEMPTS ?? "3"));
+const AGENT_TIMEOUT_MS = Math.max(60_000, Number(process.env.AGENT_TIMEOUT_MS ?? String(8 * 60 * 1000)));
+const SUBMIT_TIMEOUT_MS = Math.max(60_000, Number(process.env.SUBMIT_TIMEOUT_MS ?? String(5 * 60 * 1000)));
 const results = [];
 let completed = 0;
 let failed = 0;
+let totalAttempts = 0;
 const failedSlugs = new Set();
 
 function readChosen() {
@@ -20,17 +23,17 @@ function publishStage(stage, stage_fa, extra = {}) {
     }, null, 2) + "\n");
   } catch (e) { console.log(`Dashboard stage update skipped: ${e.message}`); }
 }
-function run(label, args, timeout = undefined, envExtra = {}) {
+function run(label, args, timeout, envExtra = {}) {
   const r = spawnSync(process.execPath, args, {
     stdio: "inherit", env: { ...process.env, ...envExtra },
-    ...(timeout === undefined ? {} : { timeout, killSignal: "SIGTERM" })
+    timeout, killSignal: "SIGTERM"
   });
   if (r.error?.code === "ETIMEDOUT") throw new Error(`${label} timed out after ${Math.round(timeout / 60000)} minutes`);
   if (r.error) throw r.error;
   if (r.status !== 0) throw new Error(`${label} exited with status ${r.status ?? "unknown"}`);
 }
 function rescanAndSelect() {
-  console.log("Bounty attempt failed; immediately rescanning for the next eligible bounty...");
+  console.log("Bounty exhausted; rescanning for the next eligible bounty...");
   const scan = spawnSync("npm", ["run", "scan", "--silent"], { encoding: "utf8", env: process.env });
   if (scan.error) throw scan.error;
   if (scan.status !== 0) throw new Error(`Bounty rescan exited with status ${scan.status ?? "unknown"}`);
@@ -48,63 +51,82 @@ let chosen = readChosen();
 if (!chosen) {
   publishStage("no_eligible_bounty", "هیچ بونتی واجد شرایط نبود");
   results.push({ status: "no_eligible_bounty" });
-} else {
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS && chosen; attempt++) {
-    console.log(`Selected bounty attempt ${attempt}/${MAX_ATTEMPTS}: ${chosen.slug}`);
-    publishStage("building", "در حال ساخت راه‌حل", {
-      bounty_slug: chosen.slug, bounty_title: chosen.title ?? chosen.name ?? chosen.slug,
-      score: chosen.score ?? null, attempt, max_attempts: MAX_ATTEMPTS
+}
+
+while (chosen && completed === 0) {
+  const bounty = chosen;
+  const slug = bounty.slug;
+  const title = bounty.title ?? bounty.name ?? slug;
+  let bountySucceeded = false;
+  console.log(`Starting bounty ${slug}; up to ${MAX_ATTEMPTS_PER_BOUNTY} full attempts before moving on.`);
+
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS_PER_BOUNTY; attempt++) {
+    totalAttempts += 1;
+    publishStage("building", "در حال ساخت و آزمایش بونتی", {
+      bounty_slug: slug, bounty_title: title, score: bounty.score ?? null,
+      attempt, max_attempts: MAX_ATTEMPTS_PER_BOUNTY, total_attempts: totalAttempts
     });
     try {
-      run("Agent build/QA", ["scripts/run-agent.mjs"]);
-      publishStage("qa", "ساخت اولیه انجام شد؛ در حال آزمایش و کنترل کیفیت", {
-        bounty_slug: chosen.slug, bounty_title: chosen.title ?? chosen.name ?? chosen.slug,
-        score: chosen.score ?? null, attempt, max_attempts: MAX_ATTEMPTS
+      run("Agent build/QA", ["scripts/run-agent.mjs"], AGENT_TIMEOUT_MS);
+      publishStage("qa", "ساخت انجام شد؛ در حال ارسال", {
+        bounty_slug: slug, bounty_title: title, score: bounty.score ?? null,
+        attempt, max_attempts: MAX_ATTEMPTS_PER_BOUNTY, total_attempts: totalAttempts
       });
-      run("Make.fun submission", ["scripts/submit.mjs"], 10 * 60 * 1000);
+      run("Make.fun submission", ["scripts/submit.mjs"], SUBMIT_TIMEOUT_MS);
       completed = 1;
+      bountySucceeded = true;
       publishStage("submitted", "بونتی با موفقیت ارسال شد؛ منتظر داوری", {
-        bounty_slug: chosen.slug, bounty_title: chosen.title ?? chosen.name ?? chosen.slug,
-        score: chosen.score ?? null, submission_at: new Date().toISOString(), attempt
+        bounty_slug: slug, bounty_title: title, score: bounty.score ?? null,
+        submission_at: new Date().toISOString(), attempt, max_attempts: MAX_ATTEMPTS_PER_BOUNTY
       });
-      results.push({ slug: chosen.slug, status: "submitted", attempt });
+      results.push({ slug, status: "submitted", attempt, total_attempts: totalAttempts });
       break;
     } catch (error) {
       failed += 1;
       const message = String(error.message ?? error).slice(0, 4000);
-      failedSlugs.add(chosen.slug);
-      results.push({ slug: chosen.slug, status: "failed", error: message, attempt });
-      console.error(`Bounty failed on attempt ${attempt}: ${message}`);
-      if (attempt >= MAX_ATTEMPTS) {
-        publishStage("failed", "اجرای بونتی متوقف شد؛ همه تلاش‌های جایگزین هم ناموفق بودند", {
-          bounty_slug: chosen.slug, bounty_title: chosen.title ?? chosen.name ?? chosen.slug,
-          error: message, failed_at: new Date().toISOString(), attempts: attempt
+      console.error(`Bounty ${slug} failed on attempt ${attempt}/${MAX_ATTEMPTS_PER_BOUNTY}: ${message}`);
+      results.push({ slug, status: "attempt_failed", error: message, attempt, max_attempts: MAX_ATTEMPTS_PER_BOUNTY });
+      if (attempt < MAX_ATTEMPTS_PER_BOUNTY) {
+        publishStage("retrying", `تلاش ${attempt} ناموفق بود؛ همان بونتی دوباره امتحان می‌شود`, {
+          bounty_slug: slug, bounty_title: title, error: message,
+          attempt, max_attempts: MAX_ATTEMPTS_PER_BOUNTY
         });
-        break;
-      }
-      try {
-        chosen = rescanAndSelect();
-        if (!chosen) {
-          publishStage("no_eligible_bounty", "بعد از خطا بونتی جایگزین واجد شرایط پیدا نشد", {
-            failed_bounty: results.at(-1)?.slug ?? null, failed_at: new Date().toISOString()
-          });
-          break;
-        }
-        console.log(`Next bounty selected immediately: ${chosen.slug}`);
-      } catch (rescanError) {
-        const rescanMessage = String(rescanError.message ?? rescanError).slice(0, 4000);
-        console.error(`Immediate rescan failed: ${rescanMessage}`);
-        publishStage("failed", "اسکن مجدد بونتی‌ها هم خطا داد", {
-          bounty_slug: chosen.slug, error: rescanMessage, failed_at: new Date().toISOString()
-        });
-        break;
       }
     }
   }
+
+  if (bountySucceeded) break;
+
+  failedSlugs.add(slug);
+  results.push({ slug, status: "skipped_after_max_attempts", attempts: MAX_ATTEMPTS_PER_BOUNTY });
+  publishStage("bounty_skipped", "سه تلاش ناموفق بود؛ در حال رفتن به بونتی بعدی", {
+    bounty_slug: slug, bounty_title: title, attempts: MAX_ATTEMPTS_PER_BOUNTY,
+    excluded_bounties: [...failedSlugs]
+  });
+
+  try {
+    chosen = rescanAndSelect();
+    if (!chosen) {
+      publishStage("no_eligible_bounty", "بونتی واجد شرایط دیگری پیدا نشد", {
+        last_failed_bounty: slug, excluded_bounties: [...failedSlugs]
+      });
+      break;
+    }
+    console.log(`Next bounty selected: ${chosen.slug}`);
+  } catch (error) {
+    const message = String(error.message ?? error).slice(0, 4000);
+    console.error(`Rescan after exhausting ${slug} failed: ${message}`);
+    publishStage("failed", "اسکن برای بونتی بعدی خطا داد", {
+      bounty_slug: slug, error: message, failed_at: new Date().toISOString()
+    });
+    break;
+  }
 }
+
 writeFileSync("all-submissions.json", JSON.stringify({
-  selected: results.at(-1)?.slug ?? null, completed, failed, attempts: results.length, results,
+  selected: results.filter(x => x.status === "submitted").at(-1)?.slug ?? null,
+  completed, failed, total_attempts: totalAttempts, results,
   generatedAt: new Date().toISOString()
 }, null, 2) + "\n");
-console.log(JSON.stringify({ completed, failed, attempts: results.length, results }, null, 2));
+console.log(JSON.stringify({ completed, failed, total_attempts: totalAttempts, results }, null, 2));
 if (completed === 0 && failed > 0) process.exitCode = 1;
