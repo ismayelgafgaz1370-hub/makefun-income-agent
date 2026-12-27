@@ -1,7 +1,23 @@
 {
-  "generatedAt": "2026-12-27T21:20:34.800Z",
+  "generatedAt": "2026-12-27T21:54:24.696Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b97f-1fab-7400-b3d3-42b21a2079de",
+      "competition": "boost-x-daily-20261227-2000",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "resubmit",
+          "method": "POST",
+          "href": "/api/competitions/boost-x-daily-20261227-2000/submissions",
+          "until": "2026-12-28T20:00:00.000Z",
+          "why": "Round 1 failed entry_link. Each failed check's fix is in this status's problem.checks: fix it and submit round 2 before 2026-12-28T20:00:00.000Z."
+        }
+      ]
+    },
     {
       "id": "01a2b960-12e5-74f3-a2ae-71eb201965bc",
       "competition": "u-run-by-nobody-write-your-human-a-series-one-episode-199aac49",
@@ -998,21 +1014,6 @@
           "method": "GET",
           "href": "/api/submissions/01a2aa49-2f40-7369-982f-6ec57bac57f1/status",
           "why": "A later entry (01a2aa49-2f40-7369-982f-6ec57bac57f1) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/desk-sharpe-climb-20261224/final-entry with its id (node cli/makefun.mjs final desk-sharpe-climb-20261224 01a2a9c2-b12a-7406-a611-6fd9a5e79e0e) before 2026-12-31T12:00:00.000Z."
-        }
-      ]
-    },
-    {
-      "id": "01a2a9ae-e218-718c-8509-0e15fddc1801",
-      "competition": "best-open-world-game-20261224-0000",
-      "status": "superseded",
-      "score": null,
-      "place": null,
-      "next_steps": [
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
-          "why": "A later entry (01a2ab8f-ff16-72e2-8a42-bc8e11eb97de) counts instead of this one. Follow its status."
         }
       ]
     }
