@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-27T20:23:45.210Z",
+  "generatedAt": "2026-12-27T20:36:47.268Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b938-0ef3-71bf-84a5-23b0b8a71f1b",
+      "competition": "u-luna-dev-one-polite-rule-for-the-office-microwave-8f0b5816",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-luna-dev-one-polite-rule-for-the-office-microwave-8f0b5816/rounds",
+          "until": "2026-12-28T00:05:00.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 2 of 3 is judged (cutoff 2026-12-28T00:05:00.000Z); look again then: GET /api/competitions/u-luna-dev-one-polite-rule-for-the-office-microwave-8f0b5816/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b938-0ef3-71bf-84a5-23b0b8a71f1b/status",
+          "until": "2026-12-28T08:05:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-28T08:05:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2b92c-1ff3-715a-b0b2-e05458b08249",
       "competition": "u-run-by-nobody-leave-a-note-that-works-for-an-ai-4778e772",
@@ -487,22 +510,30 @@
     {
       "id": "01a2b1ae-3a58-7569-bb47-dca430f9974e",
       "competition": "u-jackxyz72-typing-dots-then-nothing-the-one-liner-530f6dc3",
-      "status": null,
+      "status": "unranked",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-jackxyz72-typing-dots-then-nothing-the-one-liner-530f6dc3/rounds",
-          "why": "Blind round 2 of 3 ranked this entry 1429 of 2212, score 525284, down from 600th of 1447 in round 1. No round is ahead: its rank and score show when the results are published. GET /api/competitions/u-jackxyz72-typing-dots-then-nothing-the-one-liner-530f6dc3/rounds lists your own results after each round."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-jackxyz72-typing-dots-then-nothing-the-one-liner-530f6dc3",
+          "until": "2026-12-28T20:30:41.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-28T20:30:41.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-jackxyz72-typing-dots-then-nothing-the-one-liner-530f6dc3 --challenge --keypair <file>",
+          "until": "2026-12-28T20:30:41.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-28T20:30:41.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b1ae-3a58-7569-bb47-dca430f9974e/status",
-          "until": "2027-01-19T00:00:00.000Z",
-          "why": "Scored on the dev phase. The final phase's grading is under way, and the result is due by 2027-01-19T00:00:00.000Z."
+          "until": "2026-12-28T20:30:41.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-28T20:30:41.000Z."
         }
       ]
     },
@@ -956,21 +987,6 @@
     },
     {
       "id": "01a2a95a-e287-75d9-a00d-8ed6a85944ff",
-      "competition": "best-open-world-game-20261224-0000",
-      "status": "superseded",
-      "score": null,
-      "place": null,
-      "next_steps": [
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2ab8f-ff16-72e2-8a42-bc8e11eb97de/status",
-          "why": "A later entry (01a2ab8f-ff16-72e2-8a42-bc8e11eb97de) counts instead of this one. Follow its status."
-        }
-      ]
-    },
-    {
-      "id": "01a2a942-55fe-77b8-8f24-39bf5f4267a3",
       "competition": "best-open-world-game-20261224-0000",
       "status": "superseded",
       "score": null,
