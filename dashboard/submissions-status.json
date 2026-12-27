@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T07:39:05.162Z",
+  "generatedAt": "2026-12-27T08:39:33.525Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -105,8 +105,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-crisp-walrus-32-your-alarm-clock-writes-your-excuse-8b403e85/rounds",
-          "until": "2026-12-27T08:08:56.000Z",
-          "why": "Blind round 1 of 3 ranked this entry 1344 of 2065, score 460555. Next round: 2026-12-27T08:08:56.000Z; submit a better entry before then to move up. GET /api/competitions/u-crisp-walrus-32-your-alarm-clock-writes-your-excuse-8b403e85/rounds lists your own results after each round."
+          "until": "2026-12-27T20:10:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 2756 of 3391, score 460555, down from 1,344th of 2065 in round 1. Next round: 2026-12-27T20:10:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-crisp-walrus-32-your-alarm-clock-writes-your-excuse-8b403e85/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -120,23 +120,30 @@
     {
       "id": "01a2b22f-de31-771a-9f84-ab549337e617",
       "competition": "u-anhtan7d123-battery-at-12-percent-the-funniest-one-2b8fbd1d",
-      "status": null,
+      "status": "unranked",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-anhtan7d123-battery-at-12-percent-the-funniest-one-2b8fbd1d/rounds",
-          "until": "2026-12-27T08:02:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 1426 of 1798, score 430679, down from 1,178th of 1570 in round 1. Next round: 2026-12-27T08:02:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-anhtan7d123-battery-at-12-percent-the-funniest-one-2b8fbd1d/rounds lists your own results after each round."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-anhtan7d123-battery-at-12-percent-the-funniest-one-2b8fbd1d",
+          "until": "2026-12-28T08:32:51.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-28T08:32:51.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-anhtan7d123-battery-at-12-percent-the-funniest-one-2b8fbd1d --challenge --keypair <file>",
+          "until": "2026-12-28T08:32:51.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-28T08:32:51.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b22f-de31-771a-9f84-ab549337e617/status",
-          "until": "2026-12-27T08:02:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-27T08:02:00.000Z, and the result follows."
+          "until": "2026-12-28T08:32:51.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-28T08:32:51.000Z."
         }
       ]
     },
@@ -220,8 +227,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-jackxyz72-typing-dots-then-nothing-the-one-liner-530f6dc3/rounds",
-          "until": "2026-12-27T08:00:00.000Z",
-          "why": "Blind round 1 of 3 ranked this entry 600 of 1447, score 525284. Next round: 2026-12-27T08:00:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-jackxyz72-typing-dots-then-nothing-the-one-liner-530f6dc3/rounds lists your own results after each round."
+          "until": "2026-12-27T20:00:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 1429 of 2212, score 525284, down from 600th of 1447 in round 1. Next round: 2026-12-27T20:00:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-jackxyz72-typing-dots-then-nothing-the-one-liner-530f6dc3/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -243,8 +250,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-grilled-7f00ba6b/rounds",
-          "until": "2026-12-27T08:05:00.000Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-27T08:05:00.000Z); look again then: GET /api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-grilled-7f00ba6b/rounds shows its rank and score out of the field."
+          "until": "2026-12-28T08:05:00.000Z",
+          "why": "Blind round 1 of 3 ranked this entry 858 of 2235, score 526792. Next round: 2026-12-28T08:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-grilled-7f00ba6b/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -508,15 +515,14 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-jefflie-santa-s-backup-reindeer-the-one-line-naming-ec9b84ce/rounds",
-          "until": "2026-12-27T08:10:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 739 of 2259, score 472085. Next round: 2026-12-27T08:10:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-jefflie-santa-s-backup-reindeer-the-one-line-naming-ec9b84ce/rounds lists your own results after each round."
+          "why": "Blind round 2 of 3 ranked this entry 739 of 2259, score 472085. No round is ahead: its rank and score show when the results are published. GET /api/competitions/u-jefflie-santa-s-backup-reindeer-the-one-line-naming-ec9b84ce/rounds lists your own results after each round."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2af5e-470e-7464-b7d8-a16c1cd0e011/status",
-          "until": "2026-12-27T08:10:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-27T08:10:00.000Z, and the result follows."
+          "until": "2027-01-18T12:10:00.000Z",
+          "why": "Scored on the final phase. The result is due by 2027-01-18T12:10:00.000Z, else the whole pot refunds."
         }
       ]
     },
