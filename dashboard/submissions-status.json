@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-27T14:08:03.778Z",
+  "generatedAt": "2026-12-27T14:36:08.203Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2b7ed-df45-768d-bf6b-bde39ffe1d76",
+      "competition": "u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0/rounds",
+          "until": "2026-12-28T01:03:18.666Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-28T01:03:18.666Z); look again then: GET /api/competitions/u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2b7ed-df45-768d-bf6b-bde39ffe1d76/status",
+          "until": "2026-12-29T11:05:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-29T11:05:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2b7d4-2b15-7524-845f-6c9e14cff4e1",
       "competition": "u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133",
@@ -13,7 +36,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b7d4-2b15-7524-845f-6c9e14cff4e1/status",
-          "why": "Round 1 passed every validity check, and its grading on the dev phase is under way. Poll this status."
+          "until": "2026-12-30T09:00:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-30T09:00:00.000Z, and the result follows."
         }
       ]
     },
