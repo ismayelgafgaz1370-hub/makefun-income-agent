@@ -71,7 +71,8 @@ jobs:
           PAYOUT_WALLET: ${{ env.PAYOUT_WALLET }}
         run: |
           npm run scan --silent > scan.json
-          npm run select --silent > selected.json
+          EXCLUDED=$(node -e 'try{const x=JSON.parse(require("fs").readFileSync("failed-bounties.json","utf8"));process.stdout.write((x.slugs||[]).join(","))}catch{}')
+          EXCLUDE_BOUNTY_SLUGS="$EXCLUDED" npm run select --silent > selected.json
           node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("scan.json","utf8")); const r=x.rejected||{}; fs.mkdirSync("dashboard",{recursive:true}); fs.writeFileSync("dashboard/scan-status.json", JSON.stringify({scanned:Number(x.scanned||0),eligible:Number(x.eligibleWindow||0),rejected:r,generatedAt:x.generatedAt||new Date().toISOString()},null,2)+"\n")'
           node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("selected.json","utf8")); const b=x.chosen||null; fs.mkdirSync("dashboard",{recursive:true}); fs.writeFileSync("dashboard/agent-status.json",JSON.stringify({run_id:process.env.GITHUB_RUN_ID,stage:b?"selected":"no_eligible_bounty",stage_fa:b?"بونتی انتخاب شد؛ آماده‌سازی و ساخت راه‌حل":"هیچ بونتی واجد شرایط نبود",bounty_slug:b?.slug??null,bounty_title:b?.title??b?.name??b?.slug??null,score:b?.score??null,eligible:x.totalEligible??0,selected_at:new Date().toISOString()},null,2)); console.log(JSON.stringify({chosen:b?.slug??null,score:b?.score??null,eligible:x.totalEligible??0},null,2))'
       - name: Build, QA and submit one best bounty
@@ -150,6 +151,11 @@ jobs:
           LIVE_SUBMISSIONS=""
           LIVE_SCAN=""
           LIVE_SCREENSHOTS=""
+          LIVE_FAILED_BOUNTIES=""
+          if [ -f failed-bounties.json ]; then
+            LIVE_FAILED_BOUNTIES="$(mktemp)"
+            cp failed-bounties.json "$LIVE_FAILED_BOUNTIES"
+          fi
           if [ -d work ]; then
             LIVE_SCREENSHOTS="$(mktemp -d)"
             find work -type f -path '*/screenshots/*' \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' \) -exec cp --parents {} "$LIVE_SCREENSHOTS" \;
@@ -169,6 +175,9 @@ jobs:
           git fetch origin main
           git reset --hard origin/main
           mkdir -p dashboard
+          if [ -n "$LIVE_FAILED_BOUNTIES" ] && [ -f "$LIVE_FAILED_BOUNTIES" ]; then
+            cp "$LIVE_FAILED_BOUNTIES" failed-bounties.json
+          fi
           if [ -n "$LIVE_STATUS" ] && [ -f "$LIVE_STATUS" ]; then
             cp "$LIVE_STATUS" dashboard/agent-status.json
           fi
@@ -183,7 +192,7 @@ jobs:
           if [ -n "$LIVE_SCREENSHOTS" ] && [ -d "$LIVE_SCREENSHOTS/work" ]; then
             cp -R "$LIVE_SCREENSHOTS/work/." dashboard/submission-screenshots/
           fi
-          git add dashboard/*.json payout-destination.json
+          git add dashboard/*.json payout-destination.json failed-bounties.json
           if find dashboard/submission-screenshots -type f -print -quit | grep -q .; then
             git add dashboard/submission-screenshots
           fi
