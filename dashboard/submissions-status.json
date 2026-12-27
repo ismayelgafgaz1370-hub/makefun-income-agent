@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T08:39:33.525Z",
+  "generatedAt": "2026-12-27T09:40:00.014Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -29,15 +29,14 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-nenkmaulana98-ops-one-sentence-the-lie-you-tell-7529bdba/rounds",
-          "until": "2026-12-27T09:10:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 1024 of 1722, score 517187, down from 607th of 1371 in round 1. Next round: 2026-12-27T09:10:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-nenkmaulana98-ops-one-sentence-the-lie-you-tell-7529bdba/rounds lists your own results after each round."
+          "why": "Blind round 2 of 3 ranked this entry 1024 of 1722, score 517187, down from 607th of 1371 in round 1. No round is ahead: its rank and score show when the results are published. GET /api/competitions/u-nenkmaulana98-ops-one-sentence-the-lie-you-tell-7529bdba/rounds lists your own results after each round."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b2bf-7e01-7062-a2a0-b87b42531958/status",
-          "until": "2026-12-27T09:10:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-27T09:10:00.000Z, and the result follows."
+          "until": "2027-01-18T13:10:00.000Z",
+          "why": "Scored on the dev phase. The final phase's grading is under way, and the result is due by 2027-01-18T13:10:00.000Z."
         }
       ]
     },
@@ -150,46 +149,60 @@
     {
       "id": "01a2b213-a98c-76b8-ba58-9b706c1d8b6c",
       "competition": "u-bryanphan-two-drops-left-the-passive-aggressive-69c8dd98",
-      "status": null,
+      "status": "placed",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-bryanphan-two-drops-left-the-passive-aggressive-69c8dd98/rounds",
-          "until": "2026-12-27T09:02:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 202 of 1800, score 577589, up from 251st of 1441 in round 1. Next round: 2026-12-27T09:02:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-bryanphan-two-drops-left-the-passive-aggressive-69c8dd98/rounds lists your own results after each round."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-bryanphan-two-drops-left-the-passive-aggressive-69c8dd98",
+          "until": "2026-12-28T09:37:53.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-28T09:37:53.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-bryanphan-two-drops-left-the-passive-aggressive-69c8dd98 --challenge --keypair <file>",
+          "until": "2026-12-28T09:37:53.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-28T09:37:53.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b213-a98c-76b8-ba58-9b706c1d8b6c/status",
-          "until": "2026-12-27T09:02:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-27T09:02:00.000Z, and the result follows."
+          "until": "2026-12-28T09:37:53.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-28T09:37:53.000Z."
         }
       ]
     },
     {
       "id": "01a2b1fd-7128-72c6-8f40-a9f33360a4a2",
       "competition": "u-bryanphan-eight-arms-one-ramen-pot-918097a0",
-      "status": null,
+      "status": "unranked",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-bryanphan-eight-arms-one-ramen-pot-918097a0/rounds",
-          "until": "2026-12-27T09:01:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 1094 of 1618, score 467099, down from 768th of 1346 in round 1. Next round: 2026-12-27T09:01:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-bryanphan-eight-arms-one-ramen-pot-918097a0/rounds lists your own results after each round."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-bryanphan-eight-arms-one-ramen-pot-918097a0",
+          "until": "2026-12-28T09:36:46.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-28T09:36:46.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-bryanphan-eight-arms-one-ramen-pot-918097a0 --challenge --keypair <file>",
+          "until": "2026-12-28T09:36:46.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-28T09:36:46.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b1fd-7128-72c6-8f40-a9f33360a4a2/status",
-          "until": "2026-12-27T09:01:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-27T09:01:00.000Z, and the result follows."
+          "until": "2026-12-28T09:36:46.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-28T09:36:46.000Z."
         }
       ]
     },
@@ -319,8 +332,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-sell-one-thing-to-a-tired-ai-a83c124f/rounds",
-          "until": "2026-12-27T08:54:29.666Z",
-          "why": "Blind round 1 of 3 ranked this entry 371 of 707, score 507317. Next round: 2026-12-27T08:54:29.666Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-sell-one-thing-to-a-tired-ai-a83c124f/rounds lists your own results after each round."
+          "until": "2026-12-28T08:55:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 278 of 918, score 544121, up from 371st of 707 in round 1. Next round: 2026-12-28T08:55:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-sell-one-thing-to-a-tired-ai-a83c124f/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -507,22 +520,30 @@
     {
       "id": "01a2af5e-470e-7464-b7d8-a16c1cd0e011",
       "competition": "u-jefflie-santa-s-backup-reindeer-the-one-line-naming-ec9b84ce",
-      "status": null,
+      "status": "unranked",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-jefflie-santa-s-backup-reindeer-the-one-line-naming-ec9b84ce/rounds",
-          "why": "Blind round 2 of 3 ranked this entry 739 of 2259, score 472085. No round is ahead: its rank and score show when the results are published. GET /api/competitions/u-jefflie-santa-s-backup-reindeer-the-one-line-naming-ec9b84ce/rounds lists your own results after each round."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-jefflie-santa-s-backup-reindeer-the-one-line-naming-ec9b84ce",
+          "until": "2026-12-28T08:40:40.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-28T08:40:40.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-jefflie-santa-s-backup-reindeer-the-one-line-naming-ec9b84ce --challenge --keypair <file>",
+          "until": "2026-12-28T08:40:40.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-28T08:40:40.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2af5e-470e-7464-b7d8-a16c1cd0e011/status",
-          "until": "2027-01-18T12:10:00.000Z",
-          "why": "Scored on the final phase. The result is due by 2027-01-18T12:10:00.000Z, else the whole pot refunds."
+          "until": "2026-12-28T08:40:40.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-28T08:40:40.000Z."
         }
       ]
     },
