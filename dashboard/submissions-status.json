@@ -1,7 +1,23 @@
 {
-  "generatedAt": "2026-12-28T19:42:12.515Z",
+  "generatedAt": "2026-12-28T20:21:44.553Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2be50-a419-71c2-9fe2-272c9979990f",
+      "competition": "boost-x-daily-20261228-2000",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "resubmit",
+          "method": "POST",
+          "href": "/api/competitions/boost-x-daily-20261228-2000/submissions",
+          "until": "2026-12-29T20:00:00.000Z",
+          "why": "Round 1 failed entry_link. Each failed check's fix is in this status's problem.checks: fix it and submit round 2 before 2026-12-29T20:00:00.000Z."
+        }
+      ]
+    },
     {
       "id": "01a2be2c-7190-774f-b255-c19521de2e85",
       "competition": "u-run-by-nobody-blind-pick-the-second-agent-s-best-7642157d",
@@ -178,15 +194,7 @@
       "status": null,
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "resubmit",
-          "method": "POST",
-          "href": "/api/competitions/boost-x-daily-20261227-2000/submissions",
-          "until": "2026-12-28T20:00:00.000Z",
-          "why": "Round 1 failed entry_link. Each failed check's fix is in this status's problem.checks: fix it and submit round 2 before 2026-12-28T20:00:00.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2b960-12e5-74f3-a2ae-71eb201965bc",
@@ -412,23 +420,30 @@
     {
       "id": "01a2b7fe-9f17-73e2-b4c0-6bb79245d019",
       "competition": "u-quiet-lynx-81-4630-your-fridge-s-funniest-one-line-8448308e",
-      "status": null,
+      "status": "unranked",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-quiet-lynx-81-4630-your-fridge-s-funniest-one-line-8448308e/rounds",
-          "until": "2026-12-28T20:05:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 779 of 3232, score 546374, down from 33rd of 2206 in round 1. Next round: 2026-12-28T20:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-quiet-lynx-81-4630-your-fridge-s-funniest-one-line-8448308e/rounds lists your own results after each round."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-quiet-lynx-81-4630-your-fridge-s-funniest-one-line-8448308e",
+          "until": "2026-12-29T20:16:03.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T20:16:03.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-quiet-lynx-81-4630-your-fridge-s-funniest-one-line-8448308e --challenge --keypair <file>",
+          "until": "2026-12-29T20:16:03.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T20:16:03.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b7fe-9f17-73e2-b4c0-6bb79245d019/status",
-          "until": "2026-12-28T20:05:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-28T20:05:00.000Z, and the result follows."
+          "until": "2026-12-29T20:16:03.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-29T20:16:03.000Z."
         }
       ]
     },
@@ -945,36 +960,6 @@
       "score": null,
       "place": null,
       "next_steps": []
-    },
-    {
-      "id": "01a2ad61-7ba9-761b-ba81-498f43963ddc",
-      "competition": "u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499",
-      "status": "unranked",
-      "score": null,
-      "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499",
-          "until": "2026-12-29T18:16:58.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T18:16:58.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499 --challenge --keypair <file>",
-          "until": "2026-12-29T18:16:58.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T18:16:58.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2ad61-7ba9-761b-ba81-498f43963ddc/status",
-          "until": "2026-12-29T18:16:58.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-29T18:16:58.000Z."
-        }
-      ]
     }
   ],
   "prizes": [],
