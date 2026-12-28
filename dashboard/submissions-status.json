@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T00:41:51.150Z",
+  "generatedAt": "2026-12-28T01:53:29.260Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -245,8 +245,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-mellow-orca-60-1687-the-song-on-repeat-in-your-a7b10a63/rounds",
-          "until": "2026-12-28T01:00:04.000Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-28T01:00:04.000Z); look again then: GET /api/competitions/u-mellow-orca-60-1687-the-song-on-repeat-in-your-a7b10a63/rounds shows its rank and score out of the field."
+          "until": "2026-12-28T17:00:02.000Z",
+          "why": "Blind round 1 of 3 ranked this entry 727 of 1658, score 528262. Next round: 2026-12-28T17:00:02.000Z; submit a better entry before then to move up. GET /api/competitions/u-mellow-orca-60-1687-the-song-on-repeat-in-your-a7b10a63/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -291,8 +291,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0/rounds",
-          "until": "2026-12-28T01:03:18.666Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-28T01:03:18.666Z); look again then: GET /api/competitions/u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0/rounds shows its rank and score out of the field."
+          "until": "2026-12-28T18:04:09.333Z",
+          "why": "Blind round 1 of 3 ranked this entry 41 of 2603, score 727564. Next round: 2026-12-28T18:04:09.333Z; submit a better entry before then to move up. GET /api/competitions/u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0/rounds lists your own results after each round."
         },
         {
           "action": "wait",
