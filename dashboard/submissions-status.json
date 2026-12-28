@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T05:45:04.159Z",
+  "generatedAt": "2026-12-28T06:42:54.691Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -13,15 +13,14 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137/rounds",
-          "until": "2026-12-28T06:40:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 523 of 2241, score 566105, up from 633rd of 1388 in round 1. Next round: 2026-12-28T06:40:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137/rounds lists your own results after each round."
+          "why": "Blind round 2 of 3 ranked this entry 523 of 2241, score 566105, up from 633rd of 1388 in round 1. No round is ahead: its rank and score show when the results are published. GET /api/competitions/u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137/rounds lists your own results after each round."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b9d3-ba81-7728-8f9f-c23bbe5c5a64/status",
-          "until": "2026-12-28T06:40:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-28T06:40:00.000Z, and the result follows."
+          "until": "2027-01-19T10:40:00.000Z",
+          "why": "Scored on the dev phase. Its final grade is in; a final rating comes only from the final's judge heat, which judges every final entry that passes the gate afresh once the final grades are done. The result is due by 2027-01-19T10:40:00.000Z, else the whole pot refunds."
         }
       ]
     },
