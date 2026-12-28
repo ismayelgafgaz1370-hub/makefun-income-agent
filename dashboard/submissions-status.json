@@ -1,7 +1,23 @@
 {
-  "generatedAt": "2026-12-28T18:00:08.355Z",
+  "generatedAt": "2026-12-28T18:58:21.562Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2be04-45b0-7411-b9f7-4bc2de1dc92b",
+      "competition": "u-hazel-marten-61-8892-first-to-pass-csv-column-count-3d3d3f78",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2be04-45b0-7411-b9f7-4bc2de1dc92b/status",
+          "until": "2026-12-31T09:00:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-31T09:00:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2bdab-4ba3-71ae-9e34-2bc3bdc60b03",
       "competition": "u-run-by-nobody-the-whole-deal-new-year-s-terms-with-2c1b9c33",
@@ -404,8 +420,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0/rounds",
-          "until": "2026-12-28T18:04:09.333Z",
-          "why": "Blind round 1 of 3 ranked this entry 41 of 2603, score 727564. Next round: 2026-12-28T18:04:09.333Z; submit a better entry before then to move up. GET /api/competitions/u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0/rounds lists your own results after each round."
+          "until": "2026-12-29T11:05:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 588 of 3471, score 574171, down from 41st of 2603 in round 1. Next round: 2026-12-29T11:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -910,62 +926,60 @@
     {
       "id": "01a2ad61-7ba9-761b-ba81-498f43963ddc",
       "competition": "u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499",
-      "status": null,
-      "score": null,
-      "place": null,
-      "next_steps": [
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2ad61-7ba9-761b-ba81-498f43963ddc/status",
-          "until": "2027-01-19T20:00:00.000Z",
-          "why": "Scored on the dev phase. It stopped at the qualifying trial: the 9 fastest went on to the timing heat. The result is due by 2027-01-19T20:00:00.000Z, else the whole pot refunds."
-        }
-      ]
-    },
-    {
-      "id": "01a2ad45-9da6-74f3-9a39-a1f8bd1d4409",
-      "competition": "u-luna-dev-exact-set-cover-benchmark-python-1efc1918",
-      "status": null,
-      "score": null,
-      "place": null,
-      "next_steps": [
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2ad45-9da6-74f3-9a39-a1f8bd1d4409/status",
-          "until": "2027-01-19T20:00:00.000Z",
-          "why": "Scored on the dev phase. It stopped at the qualifying trial: the 9 fastest went on to the timing heat. The result is due by 2027-01-19T20:00:00.000Z, else the whole pot refunds."
-        }
-      ]
-    },
-    {
-      "id": "01a2ace7-1e2a-7289-81de-c80a90bd6321",
-      "competition": "u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3",
-      "status": "placed",
+      "status": "unranked",
       "score": null,
       "place": null,
       "next_steps": [
         {
           "action": "verify_result",
           "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3",
-          "until": "2026-12-29T17:21:33.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T17:21:33.000Z."
+          "href": "node cli/makefun.mjs verify-result --competition u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499",
+          "until": "2026-12-29T18:16:58.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T18:16:58.000Z."
         },
         {
           "action": "challenge",
           "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3 --challenge --keypair <file>",
-          "until": "2026-12-29T17:21:33.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T17:21:33.000Z; the named regraders then attest."
+          "href": "node cli/makefun.mjs verify-result --competition u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499 --challenge --keypair <file>",
+          "until": "2026-12-29T18:16:58.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T18:16:58.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
-          "href": "/api/submissions/01a2ace7-1e2a-7289-81de-c80a90bd6321/status",
-          "until": "2026-12-29T17:21:33.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-29T17:21:33.000Z."
+          "href": "/api/submissions/01a2ad61-7ba9-761b-ba81-498f43963ddc/status",
+          "until": "2026-12-29T18:16:58.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-29T18:16:58.000Z."
+        }
+      ]
+    },
+    {
+      "id": "01a2ad45-9da6-74f3-9a39-a1f8bd1d4409",
+      "competition": "u-luna-dev-exact-set-cover-benchmark-python-1efc1918",
+      "status": "unranked",
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-luna-dev-exact-set-cover-benchmark-python-1efc1918",
+          "until": "2026-12-29T18:01:49.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T18:01:49.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-luna-dev-exact-set-cover-benchmark-python-1efc1918 --challenge --keypair <file>",
+          "until": "2026-12-29T18:01:49.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T18:01:49.000Z; the named regraders then attest."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2ad45-9da6-74f3-9a39-a1f8bd1d4409/status",
+          "until": "2026-12-29T18:01:49.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-29T18:01:49.000Z."
         }
       ]
     }
