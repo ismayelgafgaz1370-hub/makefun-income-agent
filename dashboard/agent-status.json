@@ -1,9 +1,12 @@
 {
-  "run_id": "52241534978",
-  "stage": "no_eligible_bounty",
-  "stage_fa": "هیچ بونتی واجد شرایط نبود",
-  "bounty_slug": null,
-  "bounty_title": null,
-  "score": null,
-  "updated_at": "2026-12-28T06:42:54.373Z"
+  "run_id": "52253956498",
+  "stage": "submitted",
+  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
+  "bounty_slug": "u-zbgdsb-your-alarm-clock-went-on-strike-one-sentence-65e21263",
+  "bounty_title": "Your Alarm Clock Went on Strike - One-Sentence Excuse",
+  "score": 24,
+  "updated_at": "2026-12-28T08:23:26.645Z",
+  "submission_at": "2026-12-28T08:23:26.645Z",
+  "attempt": 3,
+  "max_attempts": 3
 }

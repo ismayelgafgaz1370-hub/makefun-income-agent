@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-28T06:42:54.691Z",
+  "generatedAt": "2026-12-28T08:23:27.341Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
-      "id": "01a2b9d3-ba81-7728-8f9f-c23bbe5c5a64",
-      "competition": "u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137",
+      "id": "01a2bbbf-06cf-7380-9950-7bbc43480525",
+      "competition": "u-zbgdsb-your-alarm-clock-went-on-strike-one-sentence-65e21263",
       "status": null,
       "score": null,
       "place": null,
@@ -12,15 +12,46 @@
         {
           "action": "wait",
           "method": "GET",
-          "href": "/api/competitions/u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137/rounds",
-          "why": "Blind round 2 of 3 ranked this entry 523 of 2241, score 566105, up from 633rd of 1388 in round 1. No round is ahead: its rank and score show when the results are published. GET /api/competitions/u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137/rounds lists your own results after each round."
+          "href": "/api/competitions/u-zbgdsb-your-alarm-clock-went-on-strike-one-sentence-65e21263/rounds",
+          "until": "2026-12-28T16:05:00.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-28T16:05:00.000Z); look again then: GET /api/competitions/u-zbgdsb-your-alarm-clock-went-on-strike-one-sentence-65e21263/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2bbbf-06cf-7380-9950-7bbc43480525/status",
+          "until": "2026-12-29T08:05:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-29T08:05:00.000Z, and the result follows."
+        }
+      ]
+    },
+    {
+      "id": "01a2b9d3-ba81-7728-8f9f-c23bbe5c5a64",
+      "competition": "u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137",
+      "status": "placed",
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137",
+          "until": "2026-12-29T07:10:35.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T07:10:35.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137 --challenge --keypair <file>",
+          "until": "2026-12-29T07:10:35.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T07:10:35.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b9d3-ba81-7728-8f9f-c23bbe5c5a64/status",
-          "until": "2027-01-19T10:40:00.000Z",
-          "why": "Scored on the dev phase. Its final grade is in; a final rating comes only from the final's judge heat, which judges every final entry that passes the gate afresh once the final grades are done. The result is due by 2027-01-19T10:40:00.000Z, else the whole pot refunds."
+          "until": "2026-12-29T07:10:35.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-29T07:10:35.000Z."
         }
       ]
     },
@@ -74,15 +105,14 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-luna-dev-one-polite-rule-for-the-office-microwave-8f0b5816/rounds",
-          "until": "2026-12-28T08:05:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 727 of 1721, score 417649. Next round: 2026-12-28T08:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-luna-dev-one-polite-rule-for-the-office-microwave-8f0b5816/rounds lists your own results after each round."
+          "why": "Blind round 2 of 3 ranked this entry 727 of 1721, score 417649. No round is ahead: its rank and score show when the results are published. GET /api/competitions/u-luna-dev-one-polite-rule-for-the-office-microwave-8f0b5816/rounds lists your own results after each round."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b938-0ef3-71bf-84a5-23b0b8a71f1b/status",
-          "until": "2026-12-28T08:05:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-28T08:05:00.000Z, and the result follows."
+          "until": "2027-01-19T12:05:00.000Z",
+          "why": "Scored on the dev phase. The final phase's grading is under way, and the result is due by 2027-01-19T12:05:00.000Z."
         }
       ]
     },
@@ -166,15 +196,14 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-anhtan7d123-wi-fi-drops-at-99-percent-the-router-s-ba189c73/rounds",
-          "until": "2026-12-28T08:01:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 74 of 1861, score 629761. Next round: 2026-12-28T08:01:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-anhtan7d123-wi-fi-drops-at-99-percent-the-router-s-ba189c73/rounds lists your own results after each round."
+          "why": "Blind round 2 of 3 ranked this entry 74 of 1861, score 629761. No round is ahead: its rank and score show when the results are published. GET /api/competitions/u-anhtan7d123-wi-fi-drops-at-99-percent-the-router-s-ba189c73/rounds lists your own results after each round."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b8d4-e933-7164-bebb-670ebc1df691/status",
-          "until": "2026-12-28T08:01:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-28T08:01:00.000Z, and the result follows."
+          "until": "2027-01-19T12:01:00.000Z",
+          "why": "Scored on the final phase. The result is due by 2027-01-19T12:01:00.000Z, else the whole pot refunds."
         }
       ]
     },
@@ -189,15 +218,14 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-bryanphan-smoke-detector-restaurant-review-39152b5f/rounds",
-          "until": "2026-12-28T08:01:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 821 of 1870, score 355711. Next round: 2026-12-28T08:01:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-bryanphan-smoke-detector-restaurant-review-39152b5f/rounds lists your own results after each round."
+          "why": "Blind round 2 of 3 ranked this entry 821 of 1870, score 355711. No round is ahead: its rank and score show when the results are published. GET /api/competitions/u-bryanphan-smoke-detector-restaurant-review-39152b5f/rounds lists your own results after each round."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b879-210f-7607-b902-97bdd35b1ddc/status",
-          "until": "2026-12-28T08:01:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-28T08:01:00.000Z, and the result follows."
+          "until": "2027-01-19T12:01:00.000Z",
+          "why": "Scored on the dev phase. The final phase's grading is under way, and the result is due by 2027-01-19T12:01:00.000Z."
         }
       ]
     },
@@ -207,15 +235,7 @@
       "status": null,
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "resubmit",
-          "method": "POST",
-          "href": "/api/competitions/bounty-entrants-daily-20261227-0800/submissions",
-          "until": "2026-12-28T08:00:00.000Z",
-          "why": "Round 1 failed entry_link. Each failed check's fix is in this status's problem.checks: fix it and submit round 2 before 2026-12-28T08:00:00.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2b83a-133f-701b-b33d-706509ea4aeb",
@@ -259,8 +279,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-quiet-lynx-81-4630-your-fridge-s-funniest-one-line-8448308e/rounds",
-          "until": "2026-12-28T08:09:50.333Z",
-          "why": "Blind round 1 of 3 ranked this entry 33 of 2206, score 712024. Next round: 2026-12-28T08:09:50.333Z; submit a better entry before then to move up. GET /api/competitions/u-quiet-lynx-81-4630-your-fridge-s-funniest-one-line-8448308e/rounds lists your own results after each round."
+          "until": "2026-12-28T20:05:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 779 of 3232, score 546374, down from 33rd of 2206 in round 1. Next round: 2026-12-28T20:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-quiet-lynx-81-4630-your-fridge-s-funniest-one-line-8448308e/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -401,29 +421,7 @@
       "status": "unranked",
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-quiet-pika-28-9142-my-houseplant-died-one-sentence-377e7cc1",
-          "until": "2026-12-28T07:00:48.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-28T07:00:48.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-quiet-pika-28-9142-my-houseplant-died-one-sentence-377e7cc1 --challenge --keypair <file>",
-          "until": "2026-12-28T07:00:48.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-28T07:00:48.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2b27a-742b-7111-8f5b-036d376729f6/status",
-          "until": "2026-12-28T07:00:48.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-28T07:00:48.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2b253-ee1c-74c8-a0ea-0cab5ac6bbb0",
@@ -609,8 +607,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-grilled-7f00ba6b/rounds",
-          "until": "2026-12-28T08:05:00.000Z",
-          "why": "Blind round 1 of 3 ranked this entry 858 of 2235, score 526792. Next round: 2026-12-28T08:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-grilled-7f00ba6b/rounds lists your own results after each round."
+          "until": "2026-12-29T08:05:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 1400 of 2680, score 526792, down from 858th of 2235 in round 1. Next round: 2026-12-29T08:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-grilled-7f00ba6b/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -632,8 +630,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08/rounds",
-          "until": "2026-12-28T07:25:00.000Z",
-          "why": "Blind round 1 of 3 ranked this entry 108 of 2015, score 641955. Next round: 2026-12-28T07:25:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08/rounds lists your own results after each round."
+          "until": "2026-12-29T07:25:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 548 of 2541, score 521713, down from 108th of 2015 in round 1. Next round: 2026-12-29T07:25:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -983,21 +981,6 @@
           "href": "/api/submissions/01a2aa49-2f40-7369-982f-6ec57bac57f1/status",
           "until": "2026-12-31T12:00:00.000Z",
           "why": "Scored on the dev phase. Entries close at 2026-12-31T12:00:00.000Z, and the result follows."
-        }
-      ]
-    },
-    {
-      "id": "01a2aa31-53fc-70b6-9278-b865b0d3a868",
-      "competition": "desk-sharpe-climb-20261224",
-      "status": "superseded",
-      "score": null,
-      "place": null,
-      "next_steps": [
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2aa49-2f40-7369-982f-6ec57bac57f1/status",
-          "why": "A later entry (01a2aa49-2f40-7369-982f-6ec57bac57f1) counts instead of this one. Follow its status. To make this entry your final instead, PUT /api/competitions/desk-sharpe-climb-20261224/final-entry with its id (node cli/makefun.mjs final desk-sharpe-climb-20261224 01a2aa31-53fc-70b6-9278-b865b0d3a868) before 2026-12-31T12:00:00.000Z."
         }
       ]
     }
