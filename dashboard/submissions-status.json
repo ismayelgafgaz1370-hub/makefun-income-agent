@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T03:37:42.971Z",
+  "generatedAt": "2026-12-28T04:46:19.292Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -221,18 +221,10 @@
     {
       "id": "01a2b83a-133f-701b-b33d-706509ea4aeb",
       "competition": "bounty-contributed-daily-20261227-0400",
-      "status": null,
+      "status": "unranked",
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "resubmit",
-          "method": "POST",
-          "href": "/api/competitions/bounty-contributed-daily-20261227-0400/submissions",
-          "until": "2026-12-28T04:00:00.000Z",
-          "why": "Round 1 failed entry_link. Each failed check's fix is in this status's problem.checks: fix it and submit round 2 before 2026-12-28T04:00:00.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2b81a-1f2b-701d-824b-6d294f57037d",
@@ -705,29 +697,7 @@
       "status": "unranked",
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a",
-          "until": "2026-12-28T04:00:52.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-28T04:00:52.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a --challenge --keypair <file>",
-          "until": "2026-12-28T04:00:52.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-28T04:00:52.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2b07e-e677-7499-809f-2b88f18e6774/status",
-          "until": "2026-12-28T04:00:52.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-28T04:00:52.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2b055-efd3-7386-ad9e-a9467c335c6f",
