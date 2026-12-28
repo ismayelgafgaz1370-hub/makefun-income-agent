@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T02:42:35.997Z",
+  "generatedAt": "2026-12-28T03:37:42.971Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -13,8 +13,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137/rounds",
-          "until": "2026-12-28T03:24:01.666Z",
-          "why": "Blind round 1 of 3 ranked this entry 633 of 1388, score 515452. Next round: 2026-12-28T03:24:01.666Z; submit a better entry before then to move up. GET /api/competitions/u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137/rounds lists your own results after each round."
+          "until": "2026-12-28T06:40:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 523 of 2241, score 566105, up from 633rd of 1388 in round 1. Next round: 2026-12-28T06:40:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137/rounds lists your own results after each round."
         },
         {
           "action": "wait",
