@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-28T14:43:20.065Z",
+  "generatedAt": "2026-12-28T15:35:53.400Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2bd4a-ef71-7520-a73f-653c737c8240",
+      "competition": "u-run-by-nobody-the-whole-poster-shop-window-stories-fb4f139f",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-run-by-nobody-the-whole-poster-shop-window-stories-fb4f139f/rounds",
+          "until": "2026-12-30T06:45:35.333Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-30T06:45:35.333Z); look again then: GET /api/competitions/u-run-by-nobody-the-whole-poster-shop-window-stories-fb4f139f/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2bd4a-ef71-7520-a73f-653c737c8240/status",
+          "until": "2027-01-02T14:45:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2027-01-02T14:45:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2bc2c-8011-7393-8bbd-3513b3d2b905",
       "competition": "desk-sharpe-climb-20261224",
@@ -953,14 +976,6 @@
           "why": "The result settles once the challenge window ends at 2026-12-29T00:21:57.000Z."
         }
       ]
-    },
-    {
-      "id": "01a2ab8f-ff16-72e2-8a42-bc8e11eb97de",
-      "competition": "best-open-world-game-20261224-0000",
-      "status": "unranked",
-      "score": null,
-      "place": null,
-      "next_steps": []
     }
   ],
   "prizes": [],

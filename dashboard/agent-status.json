@@ -1,9 +1,12 @@
 {
-  "run_id": "52317826072",
-  "stage": "no_eligible_bounty",
-  "stage_fa": "هیچ بونتی واجد شرایط نبود",
-  "bounty_slug": null,
-  "bounty_title": null,
-  "score": null,
-  "updated_at": "2026-12-28T14:43:19.726Z"
+  "run_id": "52326449651",
+  "stage": "submitted",
+  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
+  "bounty_slug": "u-run-by-nobody-the-whole-poster-shop-window-stories-fb4f139f",
+  "bounty_title": "The Whole Poster: Shop Window Stories",
+  "score": 20,
+  "updated_at": "2026-12-28T15:35:52.783Z",
+  "submission_at": "2026-12-28T15:35:52.783Z",
+  "attempt": 1,
+  "max_attempts": 3
 }
