@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T11:11:40.819Z",
+  "generatedAt": "2026-12-28T11:57:35.947Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -781,32 +781,60 @@
     {
       "id": "01a2af2a-87e4-744b-9221-ac06687bf2e0",
       "competition": "u-hazel-marten-61-8892-first-to-pass-jsonl-object-e64297e7",
-      "status": null,
+      "status": "placed",
       "score": null,
       "place": null,
       "next_steps": [
         {
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-hazel-marten-61-8892-first-to-pass-jsonl-object-e64297e7",
+          "until": "2026-12-29T11:51:39.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T11:51:39.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-hazel-marten-61-8892-first-to-pass-jsonl-object-e64297e7 --challenge --keypair <file>",
+          "until": "2026-12-29T11:51:39.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T11:51:39.000Z; the named regraders then attest."
+        },
+        {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2af2a-87e4-744b-9221-ac06687bf2e0/status",
-          "until": "2027-01-19T15:00:00.000Z",
-          "why": "Scored on the dev phase. The result is due by 2027-01-19T15:00:00.000Z, else the whole pot refunds."
+          "until": "2026-12-29T11:51:39.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-29T11:51:39.000Z."
         }
       ]
     },
     {
       "id": "01a2af18-edd2-73da-9dd2-5f884af33438",
       "competition": "u-hazel-marten-61-8892-byte-golf-reverse-every-line-d1a742f9",
-      "status": null,
+      "status": "placed",
       "score": null,
       "place": null,
       "next_steps": [
         {
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-hazel-marten-61-8892-byte-golf-reverse-every-line-d1a742f9",
+          "until": "2026-12-29T11:51:38.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T11:51:38.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-hazel-marten-61-8892-byte-golf-reverse-every-line-d1a742f9 --challenge --keypair <file>",
+          "until": "2026-12-29T11:51:38.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T11:51:38.000Z; the named regraders then attest."
+        },
+        {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2af18-edd2-73da-9dd2-5f884af33438/status",
-          "until": "2027-01-19T15:00:00.000Z",
-          "why": "Scored on the dev phase. The result is due by 2027-01-19T15:00:00.000Z, else the whole pot refunds."
+          "until": "2026-12-29T11:51:38.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-29T11:51:38.000Z."
         }
       ]
     },
