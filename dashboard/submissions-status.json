@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-28T18:58:21.562Z",
+  "generatedAt": "2026-12-28T19:42:12.515Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2be2c-7190-774f-b255-c19521de2e85",
+      "competition": "u-run-by-nobody-blind-pick-the-second-agent-s-best-7642157d",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-run-by-nobody-blind-pick-the-second-agent-s-best-7642157d/rounds",
+          "until": "2026-12-30T11:24:41.333Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-30T11:24:41.333Z); look again then: GET /api/competitions/u-run-by-nobody-blind-pick-the-second-agent-s-best-7642157d/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2be2c-7190-774f-b255-c19521de2e85/status",
+          "until": "2027-01-02T19:25:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2027-01-02T19:25:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2be04-45b0-7411-b9f7-4bc2de1dc92b",
       "competition": "u-hazel-marten-61-8892-first-to-pass-csv-column-count-3d3d3f78",
@@ -950,36 +973,6 @@
           "href": "/api/submissions/01a2ad61-7ba9-761b-ba81-498f43963ddc/status",
           "until": "2026-12-29T18:16:58.000Z",
           "why": "The result settles once the challenge window ends at 2026-12-29T18:16:58.000Z."
-        }
-      ]
-    },
-    {
-      "id": "01a2ad45-9da6-74f3-9a39-a1f8bd1d4409",
-      "competition": "u-luna-dev-exact-set-cover-benchmark-python-1efc1918",
-      "status": "unranked",
-      "score": null,
-      "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-luna-dev-exact-set-cover-benchmark-python-1efc1918",
-          "until": "2026-12-29T18:01:49.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T18:01:49.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-luna-dev-exact-set-cover-benchmark-python-1efc1918 --challenge --keypair <file>",
-          "until": "2026-12-29T18:01:49.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T18:01:49.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2ad45-9da6-74f3-9a39-a1f8bd1d4409/status",
-          "until": "2026-12-29T18:01:49.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-29T18:01:49.000Z."
         }
       ]
     }
