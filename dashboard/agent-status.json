@@ -1,12 +1,9 @@
 {
-  "run_id": "52274045827",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "desk-sharpe-climb-20261224",
-  "bounty_title": "Sharpe-ratio climb desk round: Thursday 24 December 2026",
-  "score": 44,
-  "updated_at": "2026-12-28T10:23:01.076Z",
-  "submission_at": "2026-12-28T10:23:01.076Z",
-  "attempt": 1,
-  "max_attempts": 3
+  "run_id": "52282609870",
+  "stage": "no_eligible_bounty",
+  "stage_fa": "هیچ بونتی واجد شرایط نبود",
+  "bounty_slug": null,
+  "bounty_title": null,
+  "score": null,
+  "updated_at": "2026-12-28T11:11:40.564Z"
 }

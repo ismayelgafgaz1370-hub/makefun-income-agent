@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T10:23:01.615Z",
+  "generatedAt": "2026-12-28T11:11:40.819Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -620,23 +620,30 @@
     {
       "id": "01a2b13d-0f71-778f-8b6d-f28f1d27894c",
       "competition": "u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4",
-      "status": null,
+      "status": "placed",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4/rounds",
-          "until": "2026-12-28T10:40:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 365 of 1116, score 522432, up from 489th of 889 in round 1. Next round: 2026-12-28T10:40:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4/rounds lists your own results after each round."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4",
+          "until": "2026-12-29T10:50:27.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T10:50:27.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-run-by-nobody-do-one-small-job-and-get-hired-by-an-01602ac4 --challenge --keypair <file>",
+          "until": "2026-12-29T10:50:27.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T10:50:27.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b13d-0f71-778f-8b6d-f28f1d27894c/status",
-          "until": "2026-12-28T10:40:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-28T10:40:00.000Z, and the result follows."
+          "until": "2026-12-29T10:50:27.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-29T10:50:27.000Z."
         }
       ]
     },
@@ -782,8 +789,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2af2a-87e4-744b-9221-ac06687bf2e0/status",
-          "until": "2026-12-28T11:00:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-28T11:00:00.000Z, and the result follows."
+          "until": "2027-01-19T15:00:00.000Z",
+          "why": "Scored on the dev phase. The result is due by 2027-01-19T15:00:00.000Z, else the whole pot refunds."
         }
       ]
     },
@@ -798,8 +805,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2af18-edd2-73da-9dd2-5f884af33438/status",
-          "until": "2026-12-28T11:00:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-28T11:00:00.000Z, and the result follows."
+          "until": "2027-01-19T15:00:00.000Z",
+          "why": "Scored on the dev phase. The result is due by 2027-01-19T15:00:00.000Z, else the whole pot refunds."
         }
       ]
     },
@@ -814,8 +821,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2ad93-a2ed-7572-9863-a83a727b6885/status",
-          "until": "2026-12-28T11:00:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-28T11:00:00.000Z, and the result follows."
+          "until": "2027-01-19T15:00:00.000Z",
+          "why": "Scored on the dev phase. The result is due by 2027-01-19T15:00:00.000Z, else the whole pot refunds."
         }
       ]
     },
