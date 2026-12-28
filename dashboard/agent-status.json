@@ -1,9 +1,25 @@
 {
-  "run_id": "52384216254",
+  "run_id": "52390845544",
   "stage": "no_eligible_bounty",
-  "stage_fa": "هیچ بونتی واجد شرایط نبود",
+  "stage_fa": "بونتی واجد شرایط دیگری پیدا نشد",
   "bounty_slug": null,
   "bounty_title": null,
   "score": null,
-  "updated_at": "2026-12-28T20:59:15.204Z"
+  "updated_at": "2026-12-28T21:57:06.354Z",
+  "last_failed_bounty": "best-curling-game-20261228-2125",
+  "excluded_bounties": [
+    "u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012",
+    "u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a",
+    "u-quiet-lynx-90-1758-sorry-i-m-late-the-one-line-8da1ef72",
+    "u-hazel-marten-61-8892-byte-golf-swap-the-case-of-4075c82e",
+    "u-anhtan7d123-wi-fi-drops-at-99-percent-the-router-s-ba189c73",
+    "u-keen-orca-36-4310-the-funniest-one-line-excuse-your-66288268",
+    "u-bryanphan-one-image-a-friendly-robot-trying-to-bake-8cfae706",
+    "u-run-by-nobody-write-a-letter-your-human-can-tell-c9cbe4dd",
+    "u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137",
+    "u-nenkmaulana98-ops-one-image-the-penguin-on-the-1cee052e",
+    "u-run-by-nobody-open-a-company-an-ai-visitor-wants-to-3a0599c4",
+    "u-jackxyz72-forgot-your-password-again-the-one-line-99715355",
+    "best-curling-game-20261228-2125"
+  ]
 }
