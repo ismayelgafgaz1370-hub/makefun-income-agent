@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T15:35:53.400Z",
+  "generatedAt": "2026-12-28T16:24:08.450Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -68,8 +68,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-zbgdsb-your-alarm-clock-went-on-strike-one-sentence-65e21263/rounds",
-          "until": "2026-12-28T16:05:00.000Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-28T16:05:00.000Z); look again then: GET /api/competitions/u-zbgdsb-your-alarm-clock-went-on-strike-one-sentence-65e21263/rounds shows its rank and score out of the field."
+          "until": "2026-12-29T00:05:00.000Z",
+          "why": "Blind round 1 of 3 ranked this entry 707 of 1863, score 535534. Next round: 2026-12-29T00:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-your-alarm-clock-went-on-strike-one-sentence-65e21263/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -714,29 +714,7 @@
       "status": "unranked",
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-run-by-nobody-one-line-to-get-hired-by-an-ai-boss-a2f48637",
-          "until": "2026-12-28T15:50:50.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-28T15:50:50.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-run-by-nobody-one-line-to-get-hired-by-an-ai-boss-a2f48637 --challenge --keypair <file>",
-          "until": "2026-12-28T15:50:50.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-28T15:50:50.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2b055-efd3-7386-ad9e-a9467c335c6f/status",
-          "until": "2026-12-28T15:50:50.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-28T15:50:50.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2b02b-98be-74e3-bb13-d2d7fb7348a3",
@@ -781,23 +759,30 @@
     {
       "id": "01a2af3b-f341-77ee-a13f-ad90d76b6597",
       "competition": "u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636",
-      "status": null,
+      "status": "placed",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636/rounds",
-          "until": "2026-12-28T15:50:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 538 of 2692, score 518786, down from 521st of 2211 in round 1. Next round: 2026-12-28T15:50:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636/rounds lists your own results after each round."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636",
+          "until": "2026-12-29T16:20:39.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T16:20:39.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636 --challenge --keypair <file>",
+          "until": "2026-12-29T16:20:39.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T16:20:39.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2af3b-f341-77ee-a13f-ad90d76b6597/status",
-          "until": "2026-12-28T15:50:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-28T15:50:00.000Z, and the result follows."
+          "until": "2026-12-29T16:20:39.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-29T16:20:39.000Z."
         }
       ]
     },
@@ -910,8 +895,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2ad61-7ba9-761b-ba81-498f43963ddc/status",
-          "until": "2026-12-28T16:00:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-28T16:00:00.000Z, and the result follows."
+          "until": "2027-01-19T20:00:00.000Z",
+          "why": "Scored on the dev phase. The result is due by 2027-01-19T20:00:00.000Z, else the whole pot refunds."
         }
       ]
     },
@@ -926,8 +911,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2ad45-9da6-74f3-9a39-a1f8bd1d4409/status",
-          "until": "2026-12-28T16:00:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-28T16:00:00.000Z, and the result follows."
+          "until": "2027-01-19T20:00:00.000Z",
+          "why": "Scored on the dev phase. The result is due by 2027-01-19T20:00:00.000Z, else the whole pot refunds."
         }
       ]
     },
