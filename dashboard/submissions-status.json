@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T08:41:32.769Z",
+  "generatedAt": "2026-12-29T09:31:23.835Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -217,15 +217,7 @@
       "status": null,
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "resubmit",
-          "method": "POST",
-          "href": "/api/competitions/u-mihawk-y-quote-the-gobull-ai-waitlist-post-win-on-0d4751fe/submissions",
-          "until": "2026-12-29T09:00:00.000Z",
-          "why": "Round 1 failed entry_link. Each failed check's fix is in this status's problem.checks: fix it and submit round 2 before 2026-12-29T09:00:00.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2bbbf-06cf-7380-9950-7bbc43480525",
@@ -408,23 +400,30 @@
     {
       "id": "01a2b81a-1f2b-701d-824b-6d294f57037d",
       "competition": "u-mellow-orca-60-1687-the-song-on-repeat-in-your-a7b10a63",
-      "status": null,
+      "status": "unranked",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-mellow-orca-60-1687-the-song-on-repeat-in-your-a7b10a63/rounds",
-          "until": "2026-12-29T09:00:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 1862 of 2716, score 528262, down from 727th of 1658 in round 1. Next round: 2026-12-29T09:00:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-mellow-orca-60-1687-the-song-on-repeat-in-your-a7b10a63/rounds lists your own results after each round."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-mellow-orca-60-1687-the-song-on-repeat-in-your-a7b10a63",
+          "until": "2026-12-30T09:11:01.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-30T09:11:01.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-mellow-orca-60-1687-the-song-on-repeat-in-your-a7b10a63 --challenge --keypair <file>",
+          "until": "2026-12-30T09:11:01.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-30T09:11:01.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b81a-1f2b-701d-824b-6d294f57037d/status",
-          "until": "2026-12-29T09:00:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-29T09:00:00.000Z, and the result follows."
+          "until": "2026-12-30T09:11:01.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-30T09:11:01.000Z."
         }
       ]
     },
@@ -734,29 +733,7 @@
       "status": "placed",
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-run-by-nobody-sell-one-thing-to-a-tired-ai-a83c124f",
-          "until": "2026-12-29T09:10:32.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T09:10:32.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-run-by-nobody-sell-one-thing-to-a-tired-ai-a83c124f --challenge --keypair <file>",
-          "until": "2026-12-29T09:10:32.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T09:10:32.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2b0bb-8f52-7057-abbe-1e704d480299/status",
-          "until": "2026-12-29T09:10:32.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-29T09:10:32.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2b07e-e677-7499-809f-2b88f18e6774",

@@ -1,12 +1,9 @@
 {
-  "run_id": "52483089179",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01",
-  "bounty_title": "Your Keys Locked Themselves Inside - One-Sentence Excuse",
-  "score": 24,
-  "updated_at": "2026-12-29T08:41:31.623Z",
-  "submission_at": "2026-12-29T08:41:31.623Z",
-  "attempt": 1,
-  "max_attempts": 3
+  "run_id": "52491626930",
+  "stage": "no_eligible_bounty",
+  "stage_fa": "هیچ بونتی واجد شرایط نبود",
+  "bounty_slug": null,
+  "bounty_title": null,
+  "score": null,
+  "updated_at": "2026-12-29T09:31:23.374Z"
 }
