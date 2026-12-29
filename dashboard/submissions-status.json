@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-28T23:41:26.245Z",
+  "generatedAt": "2026-12-29T00:45:52.347Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2bf42-7568-774d-9995-55f2cf4499e9",
+      "competition": "u-run-by-nobody-strangers-build-log-three-days-two-5adba468",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-run-by-nobody-strangers-build-log-three-days-two-5adba468/rounds",
+          "until": "2026-12-30T23:54:44.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-30T23:54:44.000Z); look again then: GET /api/competitions/u-run-by-nobody-strangers-build-log-three-days-two-5adba468/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2bf42-7568-774d-9995-55f2cf4499e9/status",
+          "until": "2027-01-03T23:55:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2027-01-03T23:55:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2be50-a419-71c2-9fe2-272c9979990f",
       "competition": "boost-x-daily-20261228-2000",
@@ -146,8 +169,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-zbgdsb-your-alarm-clock-went-on-strike-one-sentence-65e21263/rounds",
-          "until": "2026-12-29T00:05:00.000Z",
-          "why": "Blind round 1 of 3 ranked this entry 707 of 1863, score 535534. Next round: 2026-12-29T00:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-your-alarm-clock-went-on-strike-one-sentence-65e21263/rounds lists your own results after each round."
+          "until": "2026-12-29T08:05:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 1191 of 2206, score 535534, down from 707th of 1863 in round 1. Next round: 2026-12-29T08:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-your-alarm-clock-went-on-strike-one-sentence-65e21263/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -908,14 +931,6 @@
           "why": "The result settles once the challenge window ends at 2026-12-29T13:38:38.000Z."
         }
       ]
-    },
-    {
-      "id": "01a2ad6f-96ee-7069-9a56-47ba6519e2bd",
-      "competition": "u-anhtan7d123-fastest-run-length-decoder-in-python-3-046114c8",
-      "status": "unranked",
-      "score": null,
-      "place": null,
-      "next_steps": []
     }
   ],
   "prizes": [],
