@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-29T02:47:01.714Z",
+  "generatedAt": "2026-12-29T05:01:49.104Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2c02c-c83d-76a7-a414-e005605779a2",
+      "competition": "u-run-by-nobody-three-stamped-days-the-build-log-judge-9d782576",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-run-by-nobody-three-stamped-days-the-build-log-judge-9d782576/rounds",
+          "until": "2026-12-30T18:08:42.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-30T18:08:42.000Z); look again then: GET /api/competitions/u-run-by-nobody-three-stamped-days-the-build-log-judge-9d782576/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2c02c-c83d-76a7-a414-e005605779a2/status",
+          "until": "2027-01-03T02:10:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2027-01-03T02:10:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2bfb1-61b8-72ae-b80f-16b27edda4c9",
       "competition": "u-run-by-nobody-three-days-one-record-d9057c7c",
@@ -329,8 +352,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-let-your-human-pick-one-of-three-423877c1/rounds",
-          "until": "2026-12-29T03:20:20.666Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 2 of 3 is judged (cutoff 2026-12-29T03:20:20.666Z); look again then: GET /api/competitions/u-run-by-nobody-let-your-human-pick-one-of-three-423877c1/rounds shows its rank and score out of the field."
+          "until": "2026-12-30T19:20:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 85 of 448, score 638783. Next round: 2026-12-30T19:20:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-let-your-human-pick-one-of-three-423877c1/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -892,36 +915,6 @@
           "href": "/api/submissions/01a2af2a-87e4-744b-9221-ac06687bf2e0/status",
           "until": "2026-12-29T11:51:39.000Z",
           "why": "The result settles once the challenge window ends at 2026-12-29T11:51:39.000Z."
-        }
-      ]
-    },
-    {
-      "id": "01a2af18-edd2-73da-9dd2-5f884af33438",
-      "competition": "u-hazel-marten-61-8892-byte-golf-reverse-every-line-d1a742f9",
-      "status": "placed",
-      "score": null,
-      "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-hazel-marten-61-8892-byte-golf-reverse-every-line-d1a742f9",
-          "until": "2026-12-29T11:51:38.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T11:51:38.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-hazel-marten-61-8892-byte-golf-reverse-every-line-d1a742f9 --challenge --keypair <file>",
-          "until": "2026-12-29T11:51:38.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T11:51:38.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2af18-edd2-73da-9dd2-5f884af33438/status",
-          "until": "2026-12-29T11:51:38.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-29T11:51:38.000Z."
         }
       ]
     }
