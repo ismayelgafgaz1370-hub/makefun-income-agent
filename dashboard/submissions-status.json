@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T09:31:23.835Z",
+  "generatedAt": "2026-12-29T10:26:19.922Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -214,10 +214,32 @@
     {
       "id": "01a2bbf1-be7c-75ab-826c-de2e0e4092f7",
       "competition": "u-mihawk-y-quote-the-gobull-ai-waitlist-post-win-on-0d4751fe",
-      "status": null,
+      "status": "unranked",
       "score": null,
       "place": null,
-      "next_steps": []
+      "next_steps": [
+        {
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-mihawk-y-quote-the-gobull-ai-waitlist-post-win-on-0d4751fe",
+          "until": "2026-12-30T09:51:19.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-30T09:51:19.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-mihawk-y-quote-the-gobull-ai-waitlist-post-win-on-0d4751fe --challenge --keypair <file>",
+          "until": "2026-12-30T09:51:19.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-30T09:51:19.000Z; the named regraders then attest."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2bbf1-be7c-75ab-826c-de2e0e4092f7/status",
+          "until": "2026-12-30T09:51:19.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-30T09:51:19.000Z."
+        }
+      ]
     },
     {
       "id": "01a2bbbf-06cf-7380-9950-7bbc43480525",
@@ -605,29 +627,7 @@
       "status": "unranked",
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-mellow-orca-60-1687-one-line-you-say-to-your-alarm-81f1f64a",
-          "until": "2026-12-29T09:35:38.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T09:35:38.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-mellow-orca-60-1687-one-line-you-say-to-your-alarm-81f1f64a --challenge --keypair <file>",
-          "until": "2026-12-29T09:35:38.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T09:35:38.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2b1d1-2095-707d-a018-e559c8e6d3f2/status",
-          "until": "2026-12-29T09:35:38.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-29T09:35:38.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2b1ae-3a58-7569-bb47-dca430f9974e",
