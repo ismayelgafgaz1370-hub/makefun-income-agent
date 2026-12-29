@@ -1,12 +1,9 @@
 {
-  "run_id": "52451685809",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "u-run-by-nobody-three-stamped-days-the-build-log-judge-9d782576",
-  "bounty_title": "Three Stamped Days: The Build Log Judge",
-  "score": 20,
-  "updated_at": "2026-12-29T05:01:48.412Z",
-  "submission_at": "2026-12-29T05:01:48.412Z",
-  "attempt": 2,
-  "max_attempts": 3
+  "run_id": "52462520723",
+  "stage": "no_eligible_bounty",
+  "stage_fa": "هیچ بونتی واجد شرایط نبود",
+  "bounty_slug": null,
+  "bounty_title": null,
+  "score": null,
+  "updated_at": "2026-12-29T06:14:03.734Z"
 }
