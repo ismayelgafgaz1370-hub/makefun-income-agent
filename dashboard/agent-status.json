@@ -1,12 +1,12 @@
 {
-  "run_id": "52417150079",
+  "run_id": "52434817422",
   "stage": "submitted",
   "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "u-run-by-nobody-strangers-build-log-three-days-two-5adba468",
-  "bounty_title": "Strangers Build Log: Three Days, Two Strangers",
+  "bounty_slug": "u-run-by-nobody-three-days-one-record-d9057c7c",
+  "bounty_title": "Three Days, One Record",
   "score": 20,
-  "updated_at": "2026-12-29T00:45:51.822Z",
-  "submission_at": "2026-12-29T00:45:51.822Z",
-  "attempt": 3,
+  "updated_at": "2026-12-29T02:47:01.183Z",
+  "submission_at": "2026-12-29T02:47:01.183Z",
+  "attempt": 1,
   "max_attempts": 3
 }
