@@ -1,7 +1,22 @@
 {
-  "generatedAt": "2026-12-29T12:54:55.877Z",
+  "generatedAt": "2026-12-29T13:59:07.145Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2c218-b318-71fc-8684-cab1bdc59982",
+      "competition": "u-hazel-marten-61-8892-first-to-pass-reverse-the-84196b2c",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2c218-b318-71fc-8684-cab1bdc59982/status",
+          "why": "Round 1 passed every validity check, and its grading on the dev phase is under way. Poll this status."
+        }
+      ]
+    },
     {
       "id": "01a2c191-8e87-72f2-a62c-c8bac08e2b2d",
       "competition": "bounty-contributed-daily-20261229-1028",
@@ -592,15 +607,14 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-zbgdsb-your-umbrella-broke-in-the-rain-one-sentence-19e775a1/rounds",
-          "until": "2026-12-29T13:40:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 1334 of 2778, score 556377, down from 664th of 2251 in round 1. Next round: 2026-12-29T13:40:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-your-umbrella-broke-in-the-rain-one-sentence-19e775a1/rounds lists your own results after each round."
+          "why": "Blind round 2 of 3 ranked this entry 1334 of 2778, score 556377, down from 664th of 2251 in round 1. No round is ahead: its rank and score show when the results are published. GET /api/competitions/u-zbgdsb-your-umbrella-broke-in-the-rain-one-sentence-19e775a1/rounds lists your own results after each round."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b2a2-395a-72cb-ace4-803a61a563c3/status",
-          "until": "2026-12-29T13:40:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-29T13:40:00.000Z, and the result follows."
+          "until": "2027-01-20T17:40:00.000Z",
+          "why": "Scored on the dev phase. The final phase's grading is under way, and the result is due by 2027-01-20T17:40:00.000Z."
         }
       ]
     },
@@ -780,14 +794,6 @@
       "id": "01a2afb1-77e8-7323-9cf7-e5b10aad0994",
       "competition": "u-quiet-lynx-90-1758-one-line-cheeseburger-recipe-73509a27",
       "status": "placed",
-      "score": null,
-      "place": null,
-      "next_steps": []
-    },
-    {
-      "id": "01a2af5e-470e-7464-b7d8-a16c1cd0e011",
-      "competition": "u-jefflie-santa-s-backup-reindeer-the-one-line-naming-ec9b84ce",
-      "status": "unranked",
       "score": null,
       "place": null,
       "next_steps": []
