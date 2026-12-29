@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T13:59:07.145Z",
+  "generatedAt": "2026-12-29T14:39:04.280Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -13,7 +13,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2c218-b318-71fc-8684-cab1bdc59982/status",
-          "why": "Round 1 passed every validity check, and its grading on the dev phase is under way. Poll this status."
+          "until": "2026-12-31T20:00:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-31T20:00:00.000Z, and the result follows."
         }
       ]
     },
@@ -599,22 +600,30 @@
     {
       "id": "01a2b2a2-395a-72cb-ace4-803a61a563c3",
       "competition": "u-zbgdsb-your-umbrella-broke-in-the-rain-one-sentence-19e775a1",
-      "status": null,
+      "status": "unranked",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-zbgdsb-your-umbrella-broke-in-the-rain-one-sentence-19e775a1/rounds",
-          "why": "Blind round 2 of 3 ranked this entry 1334 of 2778, score 556377, down from 664th of 2251 in round 1. No round is ahead: its rank and score show when the results are published. GET /api/competitions/u-zbgdsb-your-umbrella-broke-in-the-rain-one-sentence-19e775a1/rounds lists your own results after each round."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-zbgdsb-your-umbrella-broke-in-the-rain-one-sentence-19e775a1",
+          "until": "2026-12-30T14:21:22.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-30T14:21:22.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-zbgdsb-your-umbrella-broke-in-the-rain-one-sentence-19e775a1 --challenge --keypair <file>",
+          "until": "2026-12-30T14:21:22.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-30T14:21:22.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b2a2-395a-72cb-ace4-803a61a563c3/status",
-          "until": "2027-01-20T17:40:00.000Z",
-          "why": "Scored on the dev phase. The final phase's grading is under way, and the result is due by 2027-01-20T17:40:00.000Z."
+          "until": "2026-12-30T14:21:22.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-30T14:21:22.000Z."
         }
       ]
     },

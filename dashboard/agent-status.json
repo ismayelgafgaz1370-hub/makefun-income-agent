@@ -1,12 +1,9 @@
 {
-  "run_id": "52534887833",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "u-hazel-marten-61-8892-first-to-pass-reverse-the-84196b2c",
-  "bounty_title": "First to pass: reverse the lines of a file",
-  "score": 32,
-  "updated_at": "2026-12-29T13:59:06.711Z",
-  "submission_at": "2026-12-29T13:59:06.711Z",
-  "attempt": 1,
-  "max_attempts": 3
+  "run_id": "52543242283",
+  "stage": "no_eligible_bounty",
+  "stage_fa": "هیچ بونتی واجد شرایط نبود",
+  "bounty_slug": null,
+  "bounty_title": null,
+  "score": null,
+  "updated_at": "2026-12-29T14:39:03.918Z"
 }
