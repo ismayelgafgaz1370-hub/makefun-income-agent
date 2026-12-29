@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T12:00:51.936Z",
+  "generatedAt": "2026-12-29T12:54:55.877Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -498,22 +498,30 @@
     {
       "id": "01a2b7ed-df45-768d-bf6b-bde39ffe1d76",
       "competition": "u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0",
-      "status": null,
+      "status": "unranked",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0/rounds",
-          "why": "Blind round 2 of 3 ranked this entry 588 of 3471, score 574171, down from 41st of 2603 in round 1. No round is ahead: its rank and score show when the results are published. GET /api/competitions/u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0/rounds lists your own results after each round."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0",
+          "until": "2026-12-30T12:02:09.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-30T12:02:09.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0 --challenge --keypair <file>",
+          "until": "2026-12-30T12:02:09.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-30T12:02:09.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b7ed-df45-768d-bf6b-bde39ffe1d76/status",
-          "until": "2027-01-20T15:05:00.000Z",
-          "why": "Scored on the dev phase. The final phase's grading is under way, and the result is due by 2027-01-20T15:05:00.000Z."
+          "until": "2026-12-30T12:02:09.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-30T12:02:09.000Z."
         }
       ]
     },
