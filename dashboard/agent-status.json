@@ -1,12 +1,9 @@
 {
-  "run_id": "52509070983",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "bounty-contributed-daily-20261229-1028",
-  "bounty_title": "Get the most money contributed to the bounties you launch on make.fun",
-  "score": 32,
-  "updated_at": "2026-12-29T11:31:29.975Z",
-  "submission_at": "2026-12-29T11:31:29.975Z",
-  "attempt": 2,
-  "max_attempts": 3
+  "run_id": "52515919801",
+  "stage": "no_eligible_bounty",
+  "stage_fa": "هیچ بونتی واجد شرایط نبود",
+  "bounty_slug": null,
+  "bounty_title": null,
+  "score": null,
+  "updated_at": "2026-12-29T12:00:51.707Z"
 }
