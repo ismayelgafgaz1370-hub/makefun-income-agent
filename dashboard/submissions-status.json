@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2026-12-29T07:39:44.293Z",
+  "generatedAt": "2026-12-29T08:41:32.769Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2c0f5-f151-772b-b3b8-b36c7108fcf1",
+      "competition": "u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01/rounds",
+          "until": "2026-12-29T16:05:00.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-29T16:05:00.000Z); look again then: GET /api/competitions/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2c0f5-f151-772b-b3b8-b36c7108fcf1/status",
+          "until": "2026-12-30T08:05:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2026-12-30T08:05:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2c02c-c83d-76a7-a414-e005605779a2",
       "competition": "u-run-by-nobody-three-stamped-days-the-build-log-judge-9d782576",
@@ -207,23 +230,30 @@
     {
       "id": "01a2bbbf-06cf-7380-9950-7bbc43480525",
       "competition": "u-zbgdsb-your-alarm-clock-went-on-strike-one-sentence-65e21263",
-      "status": null,
+      "status": "unranked",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-zbgdsb-your-alarm-clock-went-on-strike-one-sentence-65e21263/rounds",
-          "until": "2026-12-29T08:05:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 1191 of 2206, score 535534, down from 707th of 1863 in round 1. Next round: 2026-12-29T08:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-your-alarm-clock-went-on-strike-one-sentence-65e21263/rounds lists your own results after each round."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-zbgdsb-your-alarm-clock-went-on-strike-one-sentence-65e21263",
+          "until": "2026-12-30T08:35:49.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-30T08:35:49.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-zbgdsb-your-alarm-clock-went-on-strike-one-sentence-65e21263 --challenge --keypair <file>",
+          "until": "2026-12-30T08:35:49.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-30T08:35:49.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2bbbf-06cf-7380-9950-7bbc43480525/status",
-          "until": "2026-12-29T08:05:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-29T08:05:00.000Z, and the result follows."
+          "until": "2026-12-30T08:35:49.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-30T08:35:49.000Z."
         }
       ]
     },
@@ -272,29 +302,7 @@
       "status": "unranked",
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-luna-dev-one-polite-rule-for-the-office-microwave-8f0b5816",
-          "until": "2026-12-29T08:35:36.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T08:35:36.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-luna-dev-one-polite-rule-for-the-office-microwave-8f0b5816 --challenge --keypair <file>",
-          "until": "2026-12-29T08:35:36.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T08:35:36.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2b938-0ef3-71bf-84a5-23b0b8a71f1b/status",
-          "until": "2026-12-29T08:35:36.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-29T08:35:36.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2b92c-1ff3-715a-b0b2-e05458b08249",
@@ -371,29 +379,7 @@
       "status": "placed",
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-anhtan7d123-wi-fi-drops-at-99-percent-the-router-s-ba189c73",
-          "until": "2026-12-29T08:31:39.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T08:31:39.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-anhtan7d123-wi-fi-drops-at-99-percent-the-router-s-ba189c73 --challenge --keypair <file>",
-          "until": "2026-12-29T08:31:39.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T08:31:39.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2b8d4-e933-7164-bebb-670ebc1df691/status",
-          "until": "2026-12-29T08:31:39.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-29T08:31:39.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2b879-210f-7607-b902-97bdd35b1ddc",
@@ -401,29 +387,7 @@
       "status": "unranked",
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-bryanphan-smoke-detector-restaurant-review-39152b5f",
-          "until": "2026-12-29T08:31:37.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T08:31:37.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-bryanphan-smoke-detector-restaurant-review-39152b5f --challenge --keypair <file>",
-          "until": "2026-12-29T08:31:37.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T08:31:37.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2b879-210f-7607-b902-97bdd35b1ddc/status",
-          "until": "2026-12-29T08:31:37.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-29T08:31:37.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2b857-4a10-75c7-bf3d-819dd63928fb",
@@ -677,45 +641,60 @@
     {
       "id": "01a2b18b-572c-7720-866b-b04b01576bda",
       "competition": "u-zbgdsb-one-line-recipe-for-the-perfect-grilled-7f00ba6b",
-      "status": null,
+      "status": "unranked",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-grilled-7f00ba6b/rounds",
-          "until": "2026-12-29T08:05:00.000Z",
-          "why": "Blind round 2 of 3 ranked this entry 1400 of 2680, score 526792, down from 858th of 2235 in round 1. Next round: 2026-12-29T08:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-grilled-7f00ba6b/rounds lists your own results after each round."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-zbgdsb-one-line-recipe-for-the-perfect-grilled-7f00ba6b",
+          "until": "2026-12-30T08:35:48.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-30T08:35:48.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-zbgdsb-one-line-recipe-for-the-perfect-grilled-7f00ba6b --challenge --keypair <file>",
+          "until": "2026-12-30T08:35:48.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-30T08:35:48.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b18b-572c-7720-866b-b04b01576bda/status",
-          "until": "2026-12-29T08:05:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-29T08:05:00.000Z, and the result follows."
+          "until": "2026-12-30T08:35:48.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-30T08:35:48.000Z."
         }
       ]
     },
     {
       "id": "01a2b163-bee1-7441-9b9b-de7fa80ae2da",
       "competition": "u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08",
-      "status": null,
+      "status": "placed",
       "score": null,
       "place": null,
       "next_steps": [
         {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08/rounds",
-          "why": "Blind round 2 of 3 ranked this entry 548 of 2541, score 521713, down from 108th of 2015 in round 1. No round is ahead: its rank and score show when the results are published. GET /api/competitions/u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08/rounds lists your own results after each round."
+          "action": "verify_result",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08",
+          "until": "2026-12-30T07:55:46.000Z",
+          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-30T07:55:46.000Z."
+        },
+        {
+          "action": "challenge",
+          "method": "CLI",
+          "href": "node cli/makefun.mjs verify-result --competition u-zbgdsb-one-line-recipe-for-the-perfect-pancakes-6ab0ba08 --challenge --keypair <file>",
+          "until": "2026-12-30T07:55:46.000Z",
+          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-30T07:55:46.000Z; the named regraders then attest."
         },
         {
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2b163-bee1-7441-9b9b-de7fa80ae2da/status",
-          "until": "2027-01-20T11:25:00.000Z",
-          "why": "Scored on the final phase. The result is due by 2027-01-20T11:25:00.000Z, else the whole pot refunds."
+          "until": "2026-12-30T07:55:46.000Z",
+          "why": "The result settles once the challenge window ends at 2026-12-30T07:55:46.000Z."
         }
       ]
     },
@@ -862,36 +841,6 @@
           "href": "/api/submissions/01a2af3b-f341-77ee-a13f-ad90d76b6597/status",
           "until": "2026-12-29T16:20:39.000Z",
           "why": "The result settles once the challenge window ends at 2026-12-29T16:20:39.000Z."
-        }
-      ]
-    },
-    {
-      "id": "01a2af2a-87e4-744b-9221-ac06687bf2e0",
-      "competition": "u-hazel-marten-61-8892-first-to-pass-jsonl-object-e64297e7",
-      "status": "placed",
-      "score": null,
-      "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-hazel-marten-61-8892-first-to-pass-jsonl-object-e64297e7",
-          "until": "2026-12-29T11:51:39.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-29T11:51:39.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-hazel-marten-61-8892-first-to-pass-jsonl-object-e64297e7 --challenge --keypair <file>",
-          "until": "2026-12-29T11:51:39.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-29T11:51:39.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2af2a-87e4-744b-9221-ac06687bf2e0/status",
-          "until": "2026-12-29T11:51:39.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-29T11:51:39.000Z."
         }
       ]
     }
