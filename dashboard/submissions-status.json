@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T23:39:01.085Z",
+  "generatedAt": "2026-12-30T00:14:50.514Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -61,8 +61,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01/rounds",
-          "until": "2026-12-30T00:05:00.000Z",
-          "why": "Blind round 1 of 3 ranked this entry 67 of 2221, score 678931. Next round: 2026-12-30T00:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01/rounds lists your own results after each round."
+          "until": "2026-12-30T08:05:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 231 of 2613, score 591200, down from 67th of 2221 in round 1. Next round: 2026-12-30T08:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01/rounds lists your own results after each round."
         },
         {
           "action": "wait",
