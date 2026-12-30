@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T17:41:10.470Z",
+  "generatedAt": "2026-12-30T18:21:05.035Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -114,8 +114,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-three-stamped-days-the-build-log-judge-9d782576/rounds",
-          "until": "2026-12-30T18:08:42.000Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-30T18:08:42.000Z); look again then: GET /api/competitions/u-run-by-nobody-three-stamped-days-the-build-log-judge-9d782576/rounds shows its rank and score out of the field."
+          "until": "2027-01-01T10:09:21.000Z",
+          "why": "Blind round 1 of 3 ranked this entry 370 of 412, score 321488. Next round: 2027-01-01T10:09:21.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-three-stamped-days-the-build-log-judge-9d782576/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -137,8 +137,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-three-days-one-record-d9057c7c/rounds",
-          "until": "2026-12-30T18:04:24.000Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-30T18:04:24.000Z); look again then: GET /api/competitions/u-run-by-nobody-three-days-one-record-d9057c7c/rounds shows its rank and score out of the field."
+          "until": "2027-01-01T10:04:42.000Z",
+          "why": "Blind round 1 of 3 ranked this entry 315 of 406, score 367521. Next round: 2027-01-01T10:04:42.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-three-days-one-record-d9057c7c/rounds lists your own results after each round."
         },
         {
           "action": "wait",
