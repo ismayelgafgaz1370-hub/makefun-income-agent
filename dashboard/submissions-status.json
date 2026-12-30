@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T05:55:24.270Z",
+  "generatedAt": "2026-12-30T06:53:18.029Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -223,8 +223,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-the-whole-poster-shop-window-stories-fb4f139f/rounds",
-          "until": "2026-12-30T06:45:35.333Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-30T06:45:35.333Z); look again then: GET /api/competitions/u-run-by-nobody-the-whole-poster-shop-window-stories-fb4f139f/rounds shows its rank and score out of the field."
+          "until": "2026-12-31T22:45:17.666Z",
+          "why": "Blind round 1 of 3 ranked this entry 57 of 399, score 629571. Next round: 2026-12-31T22:45:17.666Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-the-whole-poster-shop-window-stories-fb4f139f/rounds lists your own results after each round."
         },
         {
           "action": "wait",
