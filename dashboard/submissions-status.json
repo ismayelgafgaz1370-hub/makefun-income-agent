@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T10:26:40.157Z",
+  "generatedAt": "2026-12-30T11:30:07.930Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -191,8 +191,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-blind-pick-the-second-agent-s-best-7642157d/rounds",
-          "until": "2026-12-30T11:24:41.333Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-30T11:24:41.333Z); look again then: GET /api/competitions/u-run-by-nobody-blind-pick-the-second-agent-s-best-7642157d/rounds shows its rank and score out of the field."
+          "until": "2027-01-01T03:24:50.666Z",
+          "why": "Blind round 1 of 3 ranked this entry 11 of 229, score 723203. Next round: 2027-01-01T03:24:50.666Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-blind-pick-the-second-agent-s-best-7642157d/rounds lists your own results after each round."
         },
         {
           "action": "wait",
