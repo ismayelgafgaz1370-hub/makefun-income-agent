@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T23:23:19.536Z",
+  "generatedAt": "2026-12-30T23:57:56.058Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -168,8 +168,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-strangers-build-log-three-days-two-5adba468/rounds",
-          "until": "2026-12-30T23:54:44.000Z",
-          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2026-12-30T23:54:44.000Z); look again then: GET /api/competitions/u-run-by-nobody-strangers-build-log-three-days-two-5adba468/rounds shows its rank and score out of the field."
+          "until": "2027-01-01T23:54:52.000Z",
+          "why": "Blind round 1 of 3 ranked this entry 274 of 468, score 440230. Next round: 2027-01-01T23:54:52.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-strangers-build-log-three-days-two-5adba468/rounds lists your own results after each round."
         },
         {
           "action": "wait",
