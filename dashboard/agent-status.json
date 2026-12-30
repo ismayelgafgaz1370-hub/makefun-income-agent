@@ -1,12 +1,9 @@
 {
-  "run_id": "52830223427",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "boost-x-daily-20261230-2000",
-  "bounty_title": "Boost make.fun's newest posts on X",
-  "score": 18,
-  "updated_at": "2026-12-30T20:13:56.824Z",
-  "submission_at": "2026-12-30T20:13:56.824Z",
-  "attempt": 1,
-  "max_attempts": 3
+  "run_id": "52837296864",
+  "stage": "no_eligible_bounty",
+  "stage_fa": "هیچ بونتی واجد شرایط نبود",
+  "bounty_slug": null,
+  "bounty_title": null,
+  "score": null,
+  "updated_at": "2026-12-30T20:50:45.736Z"
 }

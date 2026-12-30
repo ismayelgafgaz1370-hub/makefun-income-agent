@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T20:13:57.253Z",
+  "generatedAt": "2026-12-30T20:50:46.015Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -44,7 +44,7 @@
     {
       "id": "01a2c380-0c06-768c-a022-664d3e700980",
       "competition": "boost-x-daily-20261229-2000",
-      "status": null,
+      "status": "unranked",
       "score": null,
       "place": null,
       "next_steps": []
