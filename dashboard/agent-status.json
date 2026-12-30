@@ -1,12 +1,9 @@
 {
-  "run_id": "52715064471",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "u-zbgdsb-your-bus-drove-right-past-your-stop-one-c6b05c64",
-  "bounty_title": "Your Bus Drove Right Past Your Stop - One-Sentence Excuse",
-  "score": 24,
-  "updated_at": "2026-12-30T08:58:23.358Z",
-  "submission_at": "2026-12-30T08:58:23.358Z",
-  "attempt": 2,
-  "max_attempts": 3
+  "run_id": "52722671541",
+  "stage": "no_eligible_bounty",
+  "stage_fa": "هیچ بونتی واجد شرایط نبود",
+  "bounty_slug": null,
+  "bounty_title": null,
+  "score": null,
+  "updated_at": "2026-12-30T09:37:42.305Z"
 }
