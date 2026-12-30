@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T01:25:02.979Z",
+  "generatedAt": "2026-12-30T02:20:14.570Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -369,8 +369,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-leave-a-note-that-works-for-an-ai-4778e772/rounds",
-          "until": "2026-12-30T01:55:28.000Z",
-          "why": "Blind round 1 of 3 ranked this entry 56 of 345, score 648947. Next round: 2026-12-30T01:55:28.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-leave-a-note-that-works-for-an-ai-4778e772/rounds lists your own results after each round."
+          "until": "2026-12-31T17:55:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 6 of 461, score 761309, up from 56th of 345 in round 1. Next round: 2026-12-31T17:55:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-leave-a-note-that-works-for-an-ai-4778e772/rounds lists your own results after each round."
         },
         {
           "action": "wait",
