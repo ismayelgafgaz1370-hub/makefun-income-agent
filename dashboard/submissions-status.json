@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T19:16:13.706Z",
+  "generatedAt": "2026-12-31T19:58:58.316Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -403,29 +403,7 @@
       "status": "placed",
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-run-by-nobody-let-your-human-pick-one-of-three-423877c1",
-          "until": "2026-12-31T19:30:32.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2026-12-31T19:30:32.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-run-by-nobody-let-your-human-pick-one-of-three-423877c1 --challenge --keypair <file>",
-          "until": "2026-12-31T19:30:32.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2026-12-31T19:30:32.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2b8fb-86e9-75dd-a102-85b634bfdd92/status",
-          "until": "2026-12-31T19:30:32.000Z",
-          "why": "The result settles once the challenge window ends at 2026-12-31T19:30:32.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2b8db-a3df-75c1-912a-90028faee595",
