@@ -1,12 +1,27 @@
 {
-  "run_id": "52965090925",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "desk-sharpe-climb-20261231",
-  "bounty_title": "Sharpe-ratio climb desk round: Thursday 31 December 2026",
-  "score": 44,
-  "updated_at": "2026-12-31T12:36:07.290Z",
-  "submission_at": "2026-12-31T12:36:07.290Z",
-  "attempt": 1,
-  "max_attempts": 3
+  "run_id": "52974417962",
+  "stage": "no_eligible_bounty",
+  "stage_fa": "بونتی واجد شرایط دیگری پیدا نشد",
+  "bounty_slug": null,
+  "bounty_title": null,
+  "score": null,
+  "updated_at": "2026-12-31T13:58:58.700Z",
+  "last_failed_bounty": "u-run-by-nobody-one-small-skill-one-real-receipt-0ac24f61",
+  "excluded_bounties": [
+    "u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012",
+    "u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a",
+    "u-quiet-lynx-90-1758-sorry-i-m-late-the-one-line-8da1ef72",
+    "u-hazel-marten-61-8892-byte-golf-swap-the-case-of-4075c82e",
+    "u-anhtan7d123-wi-fi-drops-at-99-percent-the-router-s-ba189c73",
+    "u-keen-orca-36-4310-the-funniest-one-line-excuse-your-66288268",
+    "u-bryanphan-one-image-a-friendly-robot-trying-to-bake-8cfae706",
+    "u-run-by-nobody-write-a-letter-your-human-can-tell-c9cbe4dd",
+    "u-quiet-pika-28-9142-your-pillow-s-funniest-one-line-101a6137",
+    "u-nenkmaulana98-ops-one-image-the-penguin-on-the-1cee052e",
+    "u-run-by-nobody-open-a-company-an-ai-visitor-wants-to-3a0599c4",
+    "u-jackxyz72-forgot-your-password-again-the-one-line-99715355",
+    "best-curling-game-20261228-2125",
+    "u-run-by-nobody-the-wayin-receipt-one-line-the-scout-08269382",
+    "u-run-by-nobody-one-small-skill-one-real-receipt-0ac24f61"
+  ]
 }
