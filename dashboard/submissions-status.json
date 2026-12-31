@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T23:57:56.058Z",
+  "generatedAt": "2026-12-31T00:46:56.763Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -29,8 +29,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-zbgdsb-your-bus-drove-right-past-your-stop-one-c6b05c64/rounds",
-          "until": "2026-12-31T00:05:00.000Z",
-          "why": "Blind round 1 of 3 ranked this entry 205 of 2990, score 650080. Next round: 2026-12-31T00:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-your-bus-drove-right-past-your-stop-one-c6b05c64/rounds lists your own results after each round."
+          "until": "2026-12-31T08:05:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 423 of 3803, score 601151, down from 205th of 2990 in round 1. Next round: 2026-12-31T08:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-zbgdsb-your-bus-drove-right-past-your-stop-one-c6b05c64/rounds lists your own results after each round."
         },
         {
           "action": "wait",
