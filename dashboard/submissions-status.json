@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T08:36:52.243Z",
+  "generatedAt": "2026-12-31T09:29:25.146Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -207,8 +207,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2be04-45b0-7411-b9f7-4bc2de1dc92b/status",
-          "until": "2026-12-31T09:00:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-31T09:00:00.000Z, and the result follows."
+          "until": "2027-01-22T13:00:00.000Z",
+          "why": "Scored on the final phase. The result is due by 2027-01-22T13:00:00.000Z, else the whole pot refunds."
         }
       ]
     },
