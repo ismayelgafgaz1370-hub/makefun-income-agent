@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T16:59:34.624Z",
+  "generatedAt": "2026-12-31T17:44:40.673Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
     {
@@ -253,8 +253,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-the-whole-deal-new-year-s-terms-with-2c1b9c33/rounds",
-          "until": "2026-12-31T16:59:26.000Z",
-          "why": "Blind round 2 of 5 ranked this entry 29 of 284, score 664620, down from 9th of 211 in round 1. Next round: 2026-12-31T16:59:26.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-the-whole-deal-new-year-s-terms-with-2c1b9c33/rounds lists your own results after each round."
+          "until": "2027-01-01T16:59:43.000Z",
+          "why": "Blind round 3 of 5 ranked this entry 38 of 354, score 657775, down from 29th of 284 in round 2. Next round: 2027-01-01T16:59:43.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-the-whole-deal-new-year-s-terms-with-2c1b9c33/rounds lists your own results after each round."
         },
         {
           "action": "wait",
