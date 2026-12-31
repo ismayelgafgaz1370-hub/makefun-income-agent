@@ -1,7 +1,23 @@
 {
-  "generatedAt": "2026-12-31T11:50:07.750Z",
+  "generatedAt": "2026-12-31T12:36:07.792Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2cc19-7099-777a-ae6c-9b97800304b9",
+      "competition": "desk-sharpe-climb-20261231",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2cc19-7099-777a-ae6c-9b97800304b9/status",
+          "until": "2027-01-07T12:00:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2027-01-07T12:00:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2c896-3b4d-7566-a586-aedb5b9f5d14",
       "competition": "boost-x-daily-20261230-2000",
@@ -283,8 +299,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/submissions/01a2bc2c-8011-7393-8bbd-3513b3d2b905/status",
-          "until": "2026-12-31T12:00:00.000Z",
-          "why": "Scored on the dev phase. Entries close at 2026-12-31T12:00:00.000Z, and the result follows."
+          "until": "2027-01-14T18:00:00.000Z",
+          "why": "Scored on the final phase. The result is due by 2027-01-14T18:00:00.000Z, else the whole pot refunds."
         }
       ]
     },
@@ -630,14 +646,6 @@
       "id": "01a2b055-efd3-7386-ad9e-a9467c335c6f",
       "competition": "u-run-by-nobody-one-line-to-get-hired-by-an-ai-boss-a2f48637",
       "status": "unranked",
-      "score": null,
-      "place": null,
-      "next_steps": []
-    },
-    {
-      "id": "01a2b02b-98be-74e3-bb13-d2d7fb7348a3",
-      "competition": "u-mellow-orca-60-1687-one-line-from-your-suitcase-9af31c1d",
-      "status": "placed",
       "score": null,
       "place": null,
       "next_steps": []
