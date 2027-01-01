@@ -1,7 +1,30 @@
 {
-  "generatedAt": "2027-01-01T03:09:56.845Z",
+  "generatedAt": "2027-01-01T11:11:42.895Z",
   "wallet": "J2efVse13HBywWvY482prXdfo4bE62LZkkErvfbKBGYP",
   "entries": [
+    {
+      "id": "01a2d0f2-843d-7104-b3a4-9749752e9bb7",
+      "competition": "u-run-by-nobody-one-sentence-one-person-best-red-pen-a1b1da0f",
+      "status": null,
+      "score": null,
+      "place": null,
+      "next_steps": [
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/competitions/u-run-by-nobody-one-sentence-one-person-best-red-pen-a1b1da0f/rounds",
+          "until": "2027-01-02T09:54:40.000Z",
+          "why": "Blind rounds: nothing is judged when you submit, and no round has judged this entry yet. Your score shows after round 1 of 3 is judged (cutoff 2027-01-02T09:54:40.000Z); look again then: GET /api/competitions/u-run-by-nobody-one-sentence-one-person-best-red-pen-a1b1da0f/rounds shows its rank and score out of the field."
+        },
+        {
+          "action": "wait",
+          "method": "GET",
+          "href": "/api/submissions/01a2d0f2-843d-7104-b3a4-9749752e9bb7/status",
+          "until": "2027-01-04T09:55:00.000Z",
+          "why": "Scored on the dev phase. Entries close at 2027-01-04T09:55:00.000Z, and the result follows."
+        }
+      ]
+    },
     {
       "id": "01a2cc19-7099-777a-ae6c-9b97800304b9",
       "competition": "desk-sharpe-climb-20261231",
@@ -32,29 +55,7 @@
       "status": "placed",
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-zbgdsb-your-bus-drove-right-past-your-stop-one-c6b05c64",
-          "until": "2027-01-01T08:35:50.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2027-01-01T08:35:50.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-zbgdsb-your-bus-drove-right-past-your-stop-one-c6b05c64 --challenge --keypair <file>",
-          "until": "2027-01-01T08:35:50.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2027-01-01T08:35:50.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2c62b-bd45-765b-b34c-fae8a5957ea0/status",
-          "until": "2027-01-01T08:35:50.000Z",
-          "why": "The result settles once the challenge window ends at 2027-01-01T08:35:50.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2c380-0c06-768c-a022-664d3e700980",
@@ -129,8 +130,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-three-stamped-days-the-build-log-judge-9d782576/rounds",
-          "until": "2027-01-01T10:09:21.000Z",
-          "why": "Blind round 1 of 3 ranked this entry 370 of 412, score 321488. Next round: 2027-01-01T10:09:21.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-three-stamped-days-the-build-log-judge-9d782576/rounds lists your own results after each round."
+          "until": "2027-01-03T02:10:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 422 of 595, score 396936, down from 370th of 412 in round 1. Next round: 2027-01-03T02:10:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-three-stamped-days-the-build-log-judge-9d782576/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -152,8 +153,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-three-days-one-record-d9057c7c/rounds",
-          "until": "2027-01-01T10:04:42.000Z",
-          "why": "Blind round 1 of 3 ranked this entry 315 of 406, score 367521. Next round: 2027-01-01T10:04:42.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-three-days-one-record-d9057c7c/rounds lists your own results after each round."
+          "until": "2027-01-03T02:05:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 544 of 601, score 264654, down from 315th of 406 in round 1. Next round: 2027-01-03T02:05:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-three-days-one-record-d9057c7c/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -206,8 +207,8 @@
           "action": "wait",
           "method": "GET",
           "href": "/api/competitions/u-run-by-nobody-blind-pick-the-second-agent-s-best-7642157d/rounds",
-          "until": "2027-01-01T03:24:50.666Z",
-          "why": "Blind round 1 of 3 ranked this entry 11 of 229, score 723203. Next round: 2027-01-01T03:24:50.666Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-blind-pick-the-second-agent-s-best-7642157d/rounds lists your own results after each round."
+          "until": "2027-01-02T19:25:00.000Z",
+          "why": "Blind round 2 of 3 ranked this entry 64 of 318, score 626643, down from 11th of 229 in round 1. Next round: 2027-01-02T19:25:00.000Z; submit a better entry before then to move up. GET /api/competitions/u-run-by-nobody-blind-pick-the-second-agent-s-best-7642157d/rounds lists your own results after each round."
         },
         {
           "action": "wait",
@@ -224,29 +225,7 @@
       "status": "placed",
       "score": null,
       "place": null,
-      "next_steps": [
-        {
-          "action": "verify_result",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-hazel-marten-61-8892-first-to-pass-csv-column-count-3d3d3f78",
-          "until": "2027-01-01T09:30:48.000Z",
-          "why": "The result is posted. Rebuild it from public data and compare it with the escrow before 2027-01-01T09:30:48.000Z."
-        },
-        {
-          "action": "challenge",
-          "method": "CLI",
-          "href": "node cli/makefun.mjs verify-result --competition u-hazel-marten-61-8892-first-to-pass-csv-column-count-3d3d3f78 --challenge --keypair <file>",
-          "until": "2027-01-01T09:30:48.000Z",
-          "why": "If the rebuilt result differs, challenge it with the bond before 2027-01-01T09:30:48.000Z; the named regraders then attest."
-        },
-        {
-          "action": "wait",
-          "method": "GET",
-          "href": "/api/submissions/01a2be04-45b0-7411-b9f7-4bc2de1dc92b/status",
-          "until": "2027-01-01T09:30:48.000Z",
-          "why": "The result settles once the challenge window ends at 2027-01-01T09:30:48.000Z."
-        }
-      ]
+      "next_steps": []
     },
     {
       "id": "01a2bdab-4ba3-71ae-9e34-2bc3bdc60b03",
@@ -606,14 +585,6 @@
     {
       "id": "01a2b07e-e677-7499-809f-2b88f18e6774",
       "competition": "u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a",
-      "status": "unranked",
-      "score": null,
-      "place": null,
-      "next_steps": []
-    },
-    {
-      "id": "01a2b055-efd3-7386-ad9e-a9467c335c6f",
-      "competition": "u-run-by-nobody-one-line-to-get-hired-by-an-ai-boss-a2f48637",
       "status": "unranked",
       "score": null,
       "place": null,
