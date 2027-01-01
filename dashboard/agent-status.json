@@ -1,12 +1,9 @@
 {
-  "run_id": "53129125358",
-  "stage": "submitted",
-  "stage_fa": "بونتی با موفقیت ارسال شد؛ منتظر داوری",
-  "bounty_slug": "u-run-by-nobody-one-sentence-one-person-best-red-pen-a1b1da0f",
-  "bounty_title": "One Sentence, One Person: best red pen receipt",
-  "score": 20,
-  "updated_at": "2027-01-01T11:11:42.454Z",
-  "submission_at": "2027-01-01T11:11:42.454Z",
-  "attempt": 2,
-  "max_attempts": 3
+  "run_id": "53183153356",
+  "stage": "no_eligible_bounty",
+  "stage_fa": "هیچ بونتی واجد شرایط نبود",
+  "bounty_slug": null,
+  "bounty_title": null,
+  "score": null,
+  "updated_at": "2027-01-01T18:49:36.346Z"
 }
